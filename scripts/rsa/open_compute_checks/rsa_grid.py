@@ -4,7 +4,8 @@ grid theory, or report (docs/auto_open/RSA_GRID.md). No agents, no Prolific; the
     python scripts/rsa/open_compute_checks/rsa_grid.py corpus --studies studies.yaml --out corpus.json
     python -m src.rsa_open.grid grid/                        # the 36 theory files and their manifest
     python scripts/rsa/open_compute_checks/rsa_grid.py fit --corpus corpus.json --grid grid --index $i --out fits
-    python scripts/rsa/open_compute_checks/rsa_grid.py export-scores --corpus corpus.json --fits fits --out scores
+    python scripts/rsa/open_compute_checks/rsa_grid.py export-scores --corpus corpus.json --fits fits --out scores \
+        [--grid grid] [--extra data/rsa_open/grid/discovered]   # only the theories these manifests list
     python scripts/rsa/open_compute_checks/rsa_grid.py report --corpus corpus.json --grid grid --out fits \
         [--extra data/rsa_open/grid/discovered]               # seeds and discovered theories, fitted into fits/ too
     (fit them with `fit --grid data/rsa_open/grid/discovered --index $i --out fits`)
@@ -353,7 +354,14 @@ def main(argv=None) -> None:
     elif a.mode == "fit":
         fit_one(a.corpus, a.grid, a.index, a.out, a.folds, a.warmup, a.samples, a.target_accept)
     elif a.mode == "export-scores":
-        export_scores(a.corpus, a.fits, a.out)
+        names = None
+        if a.grid or a.extra:  # only the theories these manifests list (the fits folder may hold others)
+            listed = (grid_names(a.grid) if a.grid else []) + [n for d in a.extra for n in grid_names(d)]
+            names = [n for n in listed if (a.fits / f"{n}.npz").exists()]
+            absent = [n for n in listed if n not in names]
+            if absent:
+                print(f"[grid export] listed but not fitted, not exported: {absent}")
+        export_scores(a.corpus, a.fits, a.out, names)
     else:
         report(a.corpus, a.grid, a.out, a.extra)
 
