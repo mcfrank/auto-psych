@@ -4,6 +4,7 @@ grid theory, or report (docs/auto_open/RSA_GRID.md). No agents, no Prolific; the
     python scripts/rsa/open_compute_checks/rsa_grid.py corpus --studies studies.yaml --out corpus.json
     python -m src.rsa_open.grid grid/                        # the 36 theory files and their manifest
     python scripts/rsa/open_compute_checks/rsa_grid.py fit --corpus corpus.json --grid grid --index $i --out fits
+    python scripts/rsa/open_compute_checks/rsa_grid.py export-scores --corpus corpus.json --fits fits --out scores
     python scripts/rsa/open_compute_checks/rsa_grid.py report --corpus corpus.json --grid grid --out fits \
         [--extra data/rsa_open/grid/discovered]               # seeds and discovered theories, fitted into fits/ too
     (fit them with `fit --grid data/rsa_open/grid/discovered --index $i --out fits`)
@@ -17,6 +18,7 @@ grid theory, or report (docs/auto_open/RSA_GRID.md). No agents, no Prolific; the
       - {path: <corpus.json>, prefix: pilot1}
       - {path: <corpus.json>, prefix: s1_open}
       - {path: <corpus.json>, prefix: s1_fixed, merge: true}   # merge: the corpus's live blocks as one block
+    drop_second: [<block>, ...]              # two-measure blocks reduced to their first measure (optional)
 
 Every trial keeps its study (a block's `sources`), so scores are reported per study as well as pooled.
 """
@@ -91,10 +93,35 @@ def build_corpus(studies_path: Path, out: Path) -> Path:
                                     tuple(name for _ in b.units), b.fixed))
     if not blocks:
         raise ValueError(f"{studies_path} names no study")
+    blocks = drop_second_measures(blocks, spec.get("drop_second", []))
     write_corpus(Path(out), blocks)
     for b in blocks:
         print(f"[grid corpus] {b.name}: {b.n} trials, {len(set(b.units))} units, studies {sorted(set(b.sources))}")
     return Path(out)
+
+
+def drop_second_measures(blocks, names) -> list:
+    """The blocks with the named two-measure blocks reduced to their first measure: the first part's link, each
+    response without its ``second``. Units, and so the cross-validation folds, are unchanged. Raises on a name that
+    is not a block, or a block without a second measure."""
+    from src.rsa_open.corpus import Block
+    from src.rsa_open.links import PairLikelihood
+
+    names = list(names)
+    by_name = {b.name: b for b in blocks}
+    unknown = sorted(set(names) - set(by_name))
+    if unknown:
+        raise ValueError(f"drop_second names blocks the corpus does not have: {unknown}; it has {sorted(by_name)}")
+    out = []
+    for b in blocks:
+        if b.name in names:
+            if not isinstance(b.link, PairLikelihood):
+                raise ValueError(f"{b.name} has one measure ({b.link.name}); there is no second to drop")
+            b = Block(b.name, b.link.first, b.contexts, tuple({k: v for k, v in r.items() if k != "second"}
+                                                             for r in b.responses), b.units, b.sources, b.fixed)
+            print(f"[grid corpus] {b.name}: second measure dropped, first ({b.link.name}) kept")
+        out.append(b)
+    return out
 
 
 def grid_names(grid_dir: Path) -> List[str]:
@@ -103,23 +130,100 @@ def grid_names(grid_dir: Path) -> List[str]:
     return [e["name"] for e in yaml.safe_load((Path(grid_dir) / "models_manifest.yaml").read_text())["models"]]
 
 
-def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, warmup: int, samples: int) -> None:
+def fold_summary(fitted) -> Dict:
+    """One fold's posterior: each fitted parameter's mean, sd, 5% and 95% quantiles, R-hat and bulk ESS (theory and
+    link parameters), and the fit's convergence problems."""
+    import arviz as az
+
+    table = az.summary(fitted.idata, var_names=list(fitted.param_names), stat_focus="mean", hdi_prob=0.9)
+    q = fitted.idata.posterior
+    params = {}
+    for row, r in table.iterrows():
+        site = row.split("[")[0]
+        draws = np.asarray(q[site]).reshape(-1) if "[" not in row else None
+        params[row] = {"mean": float(r["mean"]), "sd": float(r["sd"]), "r_hat": float(r["r_hat"]),
+                       "ess_bulk": float(r["ess_bulk"]),
+                       **({"q05": float(np.quantile(draws, 0.05)), "q95": float(np.quantile(draws, 0.95))}
+                          if draws is not None else {})}
+    return {"converged": not fitted.convergence_problems, "problems": list(fitted.convergence_problems),
+            "params": params}
+
+
+def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, warmup: int, samples: int,
+            target_accept: float = 0.9) -> None:
     from src.rsa.fit import FitSettings
-    from src.rsa_open.corpus import assign_folds, cv_corpus
+    from src.rsa_open.corpus import assign_folds, cv_corpus, fit_corpus
     from src.rsa_open.fit import TheoryModel
     from src.rsa_open.loop.fitting import read_corpus
 
     name = grid_names(grid_dir)[index]
     blocks = read_corpus(corpus)
     t = time.time()
+    per_fold = []
+
+    def fit_and_summarise(theory, train, settings):  # the same fit, with each fold's posterior kept
+        fitted = fit_corpus(theory, train, settings)
+        per_fold.append(fold_summary(fitted))
+        return fitted
+
+    settings = FitSettings(num_warmup=warmup, num_samples=samples, num_chains=4, dense_mass=True, seed=0,
+                           target_accept=target_accept)
     cv = cv_corpus(TheoryModel(Path(grid_dir) / f"{name}.py", name=name), blocks,
                    {b.name: assign_folds(b, folds, seed=0) for b in blocks}, folds,
-                   settings=FitSettings(num_warmup=warmup, num_samples=samples, num_chains=4, dense_mass=True, seed=0))
+                   fit_fn=fit_and_summarise, settings=settings)
     out.mkdir(parents=True, exist_ok=True)
     np.savez(out / f"{name}.npz", **{b.name: cv.pointwise[b.name] for b in blocks})
     (out / f"{name}.json").write_text(json.dumps({"name": name, "converged": bool(cv.converged),
-                                                  "seconds": time.time() - t}, indent=1))
+                                                  "seconds": time.time() - t,
+                                                  "settings": {"warmup": warmup, "samples": samples, "chains": 4,
+                                                               "target_accept": target_accept, "folds": folds},
+                                                  "folds": per_fold}, indent=1))
     print(f"[grid fit] {name}: converged {cv.converged}, {(time.time() - t) / 60:.1f} min", flush=True)
+
+
+# Sources without a licence (fetched on Sherlock, docs/auto_rsa/DATASETS.md): their trial-level data, and anything
+# that reveals a trial's response, are never committed. Their scores are exported summed per unit (display or
+# condition: an aggregate over people), which is all the elpd sums and clustered SEs need.
+RESTRICTED_STUDIES = ("mayn_demberg_2022", "mayn_demberg_2023")
+
+
+def export_scores(corpus: Path, fits: Path, out: Path, theories=None) -> None:
+    """Every fitted theory's out-of-fold scores in a portable form: `index.json.gz` (each block's per-trial study
+    and unit labels, and the restricted studies' unit names) and `<theory>.npz` (float32: per trial, key
+    ``<block>``; per restricted unit, key ``<block>__unit_sums``)."""
+    import gzip
+
+    from src.rsa_open.loop.fitting import read_corpus
+
+    blocks = read_corpus(corpus)
+    index, masks = {}, {}
+    for b in blocks:
+        studies = study_labels(b)
+        units = np.asarray([str(u) for u in b.units])
+        restricted = np.isin(studies, RESTRICTED_STUDIES) | np.asarray([s.startswith(RESTRICTED_STUDIES) for s in studies])
+        unit_names = sorted(set(units[restricted]))
+        masks[b.name] = (restricted, units, unit_names)
+        index[b.name] = {"n_trials": int(b.n), "trial_study": studies[~restricted].tolist(),
+                         "trial_unit": units[~restricted].tolist(), "unit_sum_names": unit_names,
+                         "unit_sum_study": [studies[restricted][units[restricted] == u][0] for u in unit_names]}
+    out.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out / "index.json.gz", "wt") as f:
+        json.dump({"restricted_studies": list(RESTRICTED_STUDIES), "blocks": index}, f)
+    names = theories or sorted(p.stem for p in Path(fits).glob("*.npz"))
+    for n in names:
+        lpd = dict(np.load(Path(fits) / f"{n}.npz"))
+        arrays = {}
+        for b in blocks:
+            restricted, units, unit_names = masks[b.name]
+            v = lpd[b.name]
+            if len(v) != b.n:
+                raise ValueError(f"{n}: {b.name} has {len(v)} scores for {b.n} trials: not this corpus")
+            arrays[b.name] = v[~restricted].astype(np.float32)
+            if unit_names:
+                arrays[f"{b.name}__unit_sums"] = np.asarray([v[restricted & (units == u)].sum() for u in unit_names],
+                                                            dtype=np.float32)
+        np.savez_compressed(out / f"{n}.npz", **arrays)
+    print(f"[grid export] {len(names)} theories -> {out}")
 
 
 def study_labels(block) -> np.ndarray:
@@ -230,7 +334,7 @@ def main(argv=None) -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("mode", choices=["corpus", "fit", "report"])
+    ap.add_argument("mode", choices=["corpus", "fit", "report", "export-scores"])
     ap.add_argument("--studies", type=Path)
     ap.add_argument("--corpus", type=Path)
     ap.add_argument("--grid", type=Path)
@@ -241,11 +345,15 @@ def main(argv=None) -> None:
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--warmup", type=int, default=1000)
     ap.add_argument("--samples", type=int, default=1000)
+    ap.add_argument("--target-accept", type=float, default=0.9)
+    ap.add_argument("--fits", type=Path, help="export-scores: the folder of fitted .npz files")
     a = ap.parse_args(argv)
     if a.mode == "corpus":
         build_corpus(a.studies, a.out)
     elif a.mode == "fit":
-        fit_one(a.corpus, a.grid, a.index, a.out, a.folds, a.warmup, a.samples)
+        fit_one(a.corpus, a.grid, a.index, a.out, a.folds, a.warmup, a.samples, a.target_accept)
+    elif a.mode == "export-scores":
+        export_scores(a.corpus, a.fits, a.out)
     else:
         report(a.corpus, a.grid, a.out, a.extra)
 

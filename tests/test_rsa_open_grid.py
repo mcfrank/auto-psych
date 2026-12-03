@@ -141,3 +141,72 @@ def test_report_splits_pragmods_prior_experiments_under_either_source_name(sourc
     block = SimpleNamespace(name="E", n=3, sources=(source, source, "sikos_2021"),
                             units=(f"{source}:x|E5_baserate|1", f"{source}:x|E1_dv|2", "sikos_2021:y|z"))
     assert list(study_labels(block)) == ["pragmods_prior", "pragmods_trials", "sikos_2021"]
+
+
+def _pair_block(name="pilot1_exp2"):
+    from src.rsa_open.corpus import Block
+    from src.rsa_open.links import likelihood
+
+    contexts = tuple(_pool(4))
+    link = likelihood("pair", first={"name": "choice"}, second={"name": "rating", "scale_points": 7})
+    responses = tuple({"choice": 0, "second": {"probe": 0, "rating": 3}} for _ in contexts)
+    return Block(name, link, contexts, responses, tuple(f"u{i}" for i in range(len(contexts))),
+                 tuple(name for _ in contexts), ())
+
+
+def test_drop_second_keeps_the_first_measure_and_the_units():
+    import sys
+
+    sys.path.insert(0, "scripts/rsa/open_compute_checks")
+    from rsa_grid import drop_second_measures
+
+    block = _pair_block()
+    (out,) = drop_second_measures([block], ["pilot1_exp2"])
+    assert out.link.name == "choice" and all("second" not in r for r in out.responses)
+    assert out.units == block.units and out.contexts == block.contexts
+    assert drop_second_measures([block], []) == [block]
+
+
+def test_drop_second_refuses_unknown_blocks_and_single_measures():
+    import sys
+
+    sys.path.insert(0, "scripts/rsa/open_compute_checks")
+    from rsa_grid import drop_second_measures
+
+    block = _pair_block()
+    with pytest.raises(ValueError, match="does not have"):
+        drop_second_measures([block], ["nope"])
+    (single,) = drop_second_measures([block], ["pilot1_exp2"])
+    with pytest.raises(ValueError, match="no second"):
+        drop_second_measures([single], ["pilot1_exp2"])
+
+
+def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path):
+    """Sources without a licence (Mayn & Demberg 2022, 2023) leave only per-unit sums, which still give every elpd
+    sum and clustered SE; every other study keeps its per-trial scores."""
+    import gzip
+    import json
+    import sys
+
+    sys.path.insert(0, "scripts/rsa/open_compute_checks")
+    from rsa_grid import export_scores
+    from src.rsa_open.corpus import Block
+    from src.rsa_open.links import likelihood
+    from src.rsa_open.loop.fitting import write_corpus
+
+    contexts = tuple(_pool(6))
+    sources = ("sikos_2021", "sikos_2021", "mayn_demberg_2022", "mayn_demberg_2022", "mayn_demberg_2023", "sikos_2021")
+    units = ("a", "b", "m1", "m1", "m2", "c")
+    block = Block("E", likelihood("choice"), contexts, tuple({"choice": 0} for _ in contexts), units, sources, ())
+    write_corpus(tmp_path / "corpus.json", [block])
+    (tmp_path / "fits").mkdir()
+    lpd = np.array([-1.0, -2.0, -0.5, -0.25, -3.0, -4.0])
+    np.savez(tmp_path / "fits" / "t.npz", E=lpd)
+    export_scores(tmp_path / "corpus.json", tmp_path / "fits", tmp_path / "out")
+    scores = dict(np.load(tmp_path / "out" / "t.npz"))
+    index = json.load(gzip.open(tmp_path / "out" / "index.json.gz", "rt"))["blocks"]["E"]
+    assert index["trial_study"] == ["sikos_2021", "sikos_2021", "sikos_2021"]
+    np.testing.assert_allclose(scores["E"], [-1.0, -2.0, -4.0])
+    assert index["unit_sum_names"] == ["m1", "m2"]
+    np.testing.assert_allclose(scores["E__unit_sums"], [-0.75, -3.0])
+    assert np.isclose(scores["E"].sum() + scores["E__unit_sums"].sum(), lpd.sum())
