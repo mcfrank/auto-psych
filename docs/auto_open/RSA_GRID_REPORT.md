@@ -90,7 +90,7 @@ Per-study cells are in `grid_report.md` and on the page.
 | `grid_d0_lstsingleton_graded_nocost` (literal listener, singleton prior, graded) | +1,887 (184) | +1,798 | no | 1.7 |
 | `open2_…`, `open3_…`, `competitor_confusion_speaker` | +1,752 to +1,787 | | no | |
 | `open1_extension_noisy_graded_semantics_l2` | +664 (345) | +507 | yes | 4.1 |
-| feature-count grid theories, depths 0-3 (12) | +363 to +419 | | | |
+| feature-count grid theories, depths 1-3 (12) | +363 to +419 | | | |
 | plain RSA and the other no-salience theories, depths 1-3 | 0 to −30 | | | |
 | `grid_d0_nosal_bool_nocost` (literal listener) | −4,727 (333) | −4,407 | yes | 1.8 |
 | `closed_c2e1`, `c2e2`, `c2e3` (closed chain 2) | −10,335 to −10,962 (≈2,150) | | | |
@@ -136,13 +136,13 @@ contrast.
 How this compares with the literature-only run (`RSA_GRID.md`, three committed sources):
 
 1. **Singleton salience dominates even more.** It is worth about 2,000 nats here against about 400 there. It helps on
-   nearly every study, not only Sikos 2021.
+   nearly every study (the best grid theory beats plain RSA on 22 of 24 columns), not only Sikos 2021.
 2. **Feature-count salience now helps:** +420, in 12 of 12 pairs, where on the literature it lost in every pair.
    The closed campaign's and stage 1's displays carry that signal.
 3. **Depth beyond 1 adds nothing.**
    - The negative means for 2 − 1 and 3 − 2 come from pairs with a flagged fit.
    - The converged pairs are level.
-   - The two depth-3 theories with a shared singleton prior score 400-550 nats below their depth-2 neighbours. That is
+   - The two depth-3 theories with a shared singleton prior score 380-505 nats below their depth-2 neighbours. That is
      the same fitting failure the literature run found: a prior repeated through four levels makes the salience
      weight and alpha hard to separate.
 4. **Graded meanings no longer help a depth-1 listener.**
@@ -202,8 +202,8 @@ How this compares with the literature-only run (`RSA_GRID.md`, three committed s
 
 What stands out:
 - **The fixed arm's final (`fixed3`) is the best theory on 14 of the 24 study columns.** Three are its own chain's
-  experiments. The other 11 are data its makers never saw: eight closed chain experiments, the closed final, Mayn &
-  Demberg 2022 and plain pragmods. That is the same theory
+  experiments. Nine are data its makers never saw: eight closed chain experiments and the closed final. The other two, Mayn &
+  Demberg 2022 and plain pragmods, are literature its makers had. (Corrected 2026-12-03: this first said 11 unseen.) That is the same theory
   whose cross-refit fit was flagged, and whose re-fit converged (`CROSS_REFIT_REPORT.md`). It converged here.
 - **On production, a literal listener's speaker beats plain RSA by 347 nats.** Only the open arm's final does better.
 - **On the dual-rating experiment, no campaign theory beats the grid.**
