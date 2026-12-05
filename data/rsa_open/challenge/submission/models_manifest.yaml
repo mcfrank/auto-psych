@@ -1,0 +1,22 @@
+# The challenge's one submission (docs/auto_open/CHALLENGE.md). Written by Claude (cloud session); not reviewed by a person.
+models:
+- name: challenge_similar_crowd_noisy_speaker
+  group: challenge
+  origin: data/rsa_open/challenge/submission/challenge_similar_crowd_noisy_speaker.py
+  rationale: A speaker picks a word for an object by how few similar objects share it (every object the word is true of
+    crowds it by exp(-blur * the number of words on which the two objects differ); the word's fit is that crowd to the
+    power -alpha), and with probability noise says any word true of the object. The listener inverts that speaker by
+    Bayes' rule from a salience prior (an object with no identical twin stands out; so does one that differs from the
+    others on more words; a good or bad framing moves choices toward or away from objects with more features). With no
+    word heard the same salience decides, and the object with the most features draws choices as well. Written by the
+    cloud session with every study of the corpus, every other theory and their scores in view.
+  seen:
+    literature: all
+    studies:
+    - closed_*
+    - pilot1_exp1
+    - pilot1_exp2
+    - s1_open_exp*
+    - s1_fixed_exp*
+  hand_set_numbers: 0
+  sha256: 49d205f05e6b93e6146c214d8fcac30ac63b151a42bad41000b4f660f8d61cf6

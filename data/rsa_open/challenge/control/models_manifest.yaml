@@ -1,0 +1,16 @@
+# The challenge's control (docs/auto_open/CHALLENGE.md): the closed campaign's best theory with its own speaker exposed.
+# Written by Claude (cloud session); not reviewed by a person.
+models:
+- name: challenge_control_c1e2_own_speaker
+  group: challenge control
+  origin: data/rsa_open/challenge/variants/v01_c1e2_own_speaker.py
+  rationale: closed_c1e2_contrastive_extremity_noisy_speaker unchanged, except that it exposes the speaker its listener
+    reasons about, so production data are scored on that speaker and not on the listener reversed. The control for how
+    much of the submission's margin is only that.
+  seen:
+    literature: plain
+    studies:
+    - closed_c1e1
+    - closed_c1e2
+  hand_set_numbers: 1
+  sha256: 5f650e45546fbe13fbb7c974bbfb643aff0df253231933bc19f7bce16a2e9a13

@@ -1,0 +1,95 @@
+{
+ "name": "v01_c1e2_own_speaker",
+ "theory_params_without_block": {
+  "E": {
+   "alpha": 4.7095,
+   "epsilon": 0.306,
+   "lambda_sim": 0.209,
+   "w_singleton": 0.5824,
+   "w_distinct": 0.1259,
+   "w_features": 0.1463,
+   "w_extremity": 0.0666,
+   "w_color": 0.5731,
+   "w_familiar": 1.4807
+  },
+  "closed": {
+   "alpha": 4.6598,
+   "epsilon": 0.2371,
+   "lambda_sim": 0.1536,
+   "w_singleton": 0.6751,
+   "w_distinct": 0.1801,
+   "w_features": 0.0975,
+   "w_extremity": 0.025,
+   "w_color": 0.5596,
+   "w_familiar": 1.5375
+  },
+  "pilot1_exp1": {
+   "alpha": 5.1652,
+   "epsilon": 0.2788,
+   "lambda_sim": 0.2118,
+   "w_singleton": 0.6725,
+   "w_distinct": 0.1391,
+   "w_features": 0.1328,
+   "w_extremity": 0.0615,
+   "w_color": 0.5502,
+   "w_familiar": 1.5422
+  },
+  "pilot1_exp2": {
+   "alpha": 5.2341,
+   "epsilon": 0.2815,
+   "lambda_sim": 0.2094,
+   "w_singleton": 0.6652,
+   "w_distinct": 0.1368,
+   "w_features": 0.139,
+   "w_extremity": 0.061,
+   "w_color": 0.5186,
+   "w_familiar": 1.5463
+  },
+  "s1_open_exp1": {
+   "alpha": 5.1556,
+   "epsilon": 0.2764,
+   "lambda_sim": 0.2048,
+   "w_singleton": 0.659,
+   "w_distinct": 0.1362,
+   "w_features": 0.1602,
+   "w_extremity": 0.0404,
+   "w_color": 0.5258,
+   "w_familiar": 1.4728
+  },
+  "s1_open_exp2": {
+   "alpha": 4.9866,
+   "epsilon": 0.2658,
+   "lambda_sim": 0.2124,
+   "w_singleton": 0.6458,
+   "w_distinct": 0.1431,
+   "w_features": 0.1444,
+   "w_extremity": 0.0573,
+   "w_color": 0.5476,
+   "w_familiar": 1.5281
+  },
+  "s1_open_exp3": {
+   "alpha": 6.8571,
+   "epsilon": 0.2855,
+   "lambda_sim": 0.6563,
+   "w_singleton": 0.6285,
+   "w_distinct": 0.1238,
+   "w_features": 0.133,
+   "w_extremity": 0.0611,
+   "w_color": 0.5438,
+   "w_familiar": 1.4841
+  },
+  "s1_fixed": {
+   "alpha": 4.8433,
+   "epsilon": 0.2605,
+   "lambda_sim": 0.1994,
+   "w_singleton": 0.6685,
+   "w_distinct": 0.148,
+   "w_features": 0.1695,
+   "w_extremity": 0.059,
+   "w_color": 0.5681,
+   "w_familiar": 1.4828
+  }
+ },
+ "seconds": 78.87604808807373,
+ "total": -108712.73700828943
+}

@@ -1,0 +1,95 @@
+{
+ "name": "closed_c1e2_contrastive_extremity_noisy_speaker",
+ "theory_params_without_block": {
+  "E": {
+   "alpha": 5.7447,
+   "epsilon": 0.3352,
+   "lambda_sim": 0.2936,
+   "w_singleton": 0.5393,
+   "w_distinct": 0.1063,
+   "w_features": 0.1601,
+   "w_extremity": 0.0446,
+   "w_color": 0.5604,
+   "w_familiar": 1.4432
+  },
+  "closed": {
+   "alpha": 5.9152,
+   "epsilon": 0.297,
+   "lambda_sim": 0.1567,
+   "w_singleton": 0.5331,
+   "w_distinct": 0.1285,
+   "w_features": 0.1473,
+   "w_extremity": -0.003,
+   "w_color": 0.5578,
+   "w_familiar": 1.4699
+  },
+  "pilot1_exp1": {
+   "alpha": 6.098,
+   "epsilon": 0.3135,
+   "lambda_sim": 0.271,
+   "w_singleton": 0.6095,
+   "w_distinct": 0.1135,
+   "w_features": 0.1493,
+   "w_extremity": 0.0418,
+   "w_color": 0.5453,
+   "w_familiar": 1.531
+  },
+  "pilot1_exp2": {
+   "alpha": 6.1411,
+   "epsilon": 0.3135,
+   "lambda_sim": 0.2613,
+   "w_singleton": 0.6019,
+   "w_distinct": 0.1125,
+   "w_features": 0.1556,
+   "w_extremity": 0.041,
+   "w_color": 0.5393,
+   "w_familiar": 1.5335
+  },
+  "s1_open_exp1": {
+   "alpha": 5.9262,
+   "epsilon": 0.3047,
+   "lambda_sim": 0.2519,
+   "w_singleton": 0.6033,
+   "w_distinct": 0.1139,
+   "w_features": 0.175,
+   "w_extremity": 0.0221,
+   "w_color": 0.5261,
+   "w_familiar": 1.4797
+  },
+  "s1_open_exp2": {
+   "alpha": 5.8612,
+   "epsilon": 0.3007,
+   "lambda_sim": 0.2731,
+   "w_singleton": 0.5878,
+   "w_distinct": 0.1176,
+   "w_features": 0.1595,
+   "w_extremity": 0.0383,
+   "w_color": 0.5008,
+   "w_familiar": 1.5416
+  },
+  "s1_open_exp3": {
+   "alpha": 6.8281,
+   "epsilon": 0.285,
+   "lambda_sim": 0.6552,
+   "w_singleton": 0.6287,
+   "w_distinct": 0.1238,
+   "w_features": 0.133,
+   "w_extremity": 0.0608,
+   "w_color": 0.5438,
+   "w_familiar": 1.4662
+  },
+  "s1_fixed": {
+   "alpha": 5.8196,
+   "epsilon": 0.308,
+   "lambda_sim": 0.261,
+   "w_singleton": 0.5994,
+   "w_distinct": 0.1083,
+   "w_features": 0.1891,
+   "w_extremity": 0.0301,
+   "w_color": 0.5632,
+   "w_familiar": 1.4474
+  }
+ },
+ "seconds": 62.28980851173401,
+ "total": -108901.96414696239
+}

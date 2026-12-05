@@ -1,0 +1,409 @@
+{
+ "gain_over_plain_rsa": {
+  "challenge_similar_crowd_noisy_speaker": {
+   "E": 673.3,
+   "closed": 1905.9,
+   "pilot1_exp1": 81.6,
+   "pilot1_exp2": 205.5,
+   "s1_open_exp1": 69.8,
+   "s1_open_exp2": 39.8,
+   "s1_open_exp3": 35.6,
+   "s1_fixed": 1069.0,
+   "all": 4080.5
+  },
+  "closed_c1e2_contrastive_extremity_noisy_speaker": {
+   "E": 536.7,
+   "closed": 1863.9,
+   "pilot1_exp1": 86.2,
+   "pilot1_exp2": 192.8,
+   "s1_open_exp1": 0.7,
+   "s1_open_exp2": 36.9,
+   "s1_open_exp3": -181.5,
+   "s1_fixed": 958.8,
+   "all": 3494.5
+  },
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": {
+   "E": -410.0,
+   "closed": 1631.9,
+   "pilot1_exp1": 81.8,
+   "pilot1_exp2": 172.7,
+   "s1_open_exp1": 43.7,
+   "s1_open_exp2": 26.6,
+   "s1_open_exp3": -566.7,
+   "s1_fixed": 941.3,
+   "all": 1921.3
+  },
+  "fixed2_contrastive_anchor_decision_l2": {
+   "E": 371.1,
+   "closed": 1934.1,
+   "pilot1_exp1": 52.1,
+   "pilot1_exp2": 196.1,
+   "s1_open_exp1": 163.7,
+   "s1_open_exp2": 33.6,
+   "s1_open_exp3": -791.6,
+   "s1_fixed": 1189.1,
+   "all": 3148.2
+  },
+  "fixed3_sole_exclusion_shadowing_heuristic": {
+   "E": 611.2,
+   "closed": 2210.8,
+   "pilot1_exp1": -435.6,
+   "pilot1_exp2": 118.6,
+   "s1_open_exp1": 161.1,
+   "s1_open_exp2": -546.3,
+   "s1_open_exp3": -555.3,
+   "s1_fixed": 1325.6,
+   "all": 2890.1
+  },
+  "grid_d1_lstsingleton_bool_nocost": {
+   "E": 416.7,
+   "closed": 1100.8,
+   "pilot1_exp1": -4.7,
+   "pilot1_exp2": 80.4,
+   "s1_open_exp1": 14.9,
+   "s1_open_exp2": 40.1,
+   "s1_open_exp3": -183.1,
+   "s1_fixed": 706.9,
+   "all": 2172.0
+  },
+  "grid_d1_nosal_bool_nocost": {
+   "E": 0.0,
+   "closed": 0.0,
+   "pilot1_exp1": 0.0,
+   "pilot1_exp2": 0.0,
+   "s1_open_exp1": 0.0,
+   "s1_open_exp2": 0.0,
+   "s1_open_exp3": 0.0,
+   "s1_fixed": 0.0,
+   "all": 0.0
+  },
+  "open3_complexity_gated_retrieval_decision_l2": {
+   "E": 537.9,
+   "closed": 942.2,
+   "pilot1_exp1": -774.0,
+   "pilot1_exp2": 168.2,
+   "s1_open_exp1": 238.1,
+   "s1_open_exp2": -432.2,
+   "s1_open_exp3": 486.2,
+   "s1_fixed": 759.8,
+   "all": 1926.2
+  },
+  "v01_c1e2_own_speaker": {
+   "E": 553.1,
+   "closed": 1759.4,
+   "pilot1_exp1": 74.6,
+   "pilot1_exp2": 193.1,
+   "s1_open_exp1": 24.5,
+   "s1_open_exp2": 37.6,
+   "s1_open_exp3": 46.8,
+   "s1_fixed": 994.6,
+   "all": 3683.7
+  }
+ },
+ "entry_minus": {
+  "closed_c1e2_contrastive_extremity_noisy_speaker": {
+   "E": [
+    136.6,
+    80.1
+   ],
+   "closed": [
+    41.9,
+    23.1
+   ],
+   "pilot1_exp1": [
+    -4.6,
+    8.5
+   ],
+   "pilot1_exp2": [
+    12.8,
+    11.4
+   ],
+   "s1_open_exp1": [
+    69.1,
+    15.3
+   ],
+   "s1_open_exp2": [
+    3.0,
+    7.5
+   ],
+   "s1_open_exp3": [
+    217.1,
+    110.4
+   ],
+   "s1_fixed": [
+    110.3,
+    28.0
+   ],
+   "all": [
+    586.2,
+    142.8
+   ]
+  },
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": {
+   "E": [
+    1083.3,
+    169.6
+   ],
+   "closed": [
+    274.0,
+    43.9
+   ],
+   "pilot1_exp1": [
+    -0.2,
+    10.9
+   ],
+   "pilot1_exp2": [
+    32.8,
+    24.8
+   ],
+   "s1_open_exp1": [
+    26.1,
+    36.4
+   ],
+   "s1_open_exp2": [
+    13.2,
+    28.2
+   ],
+   "s1_open_exp3": [
+    602.3,
+    180.3
+   ],
+   "s1_fixed": [
+    127.7,
+    42.5
+   ],
+   "all": [
+    2159.2,
+    260.5
+   ]
+  },
+  "fixed2_contrastive_anchor_decision_l2": {
+   "E": [
+    302.1,
+    143.8
+   ],
+   "closed": [
+    -28.3,
+    38.8
+   ],
+   "pilot1_exp1": [
+    29.5,
+    17.4
+   ],
+   "pilot1_exp2": [
+    9.5,
+    25.9
+   ],
+   "s1_open_exp1": [
+    -93.9,
+    22.3
+   ],
+   "s1_open_exp2": [
+    6.2,
+    12.7
+   ],
+   "s1_open_exp3": [
+    827.2,
+    186.7
+   ],
+   "s1_fixed": [
+    -120.0,
+    29.5
+   ],
+   "all": [
+    932.3,
+    244.0
+   ]
+  },
+  "fixed3_sole_exclusion_shadowing_heuristic": {
+   "E": [
+    62.1,
+    80.8
+   ],
+   "closed": [
+    -305.0,
+    46.1
+   ],
+   "pilot1_exp1": [
+    517.3,
+    207.4
+   ],
+   "pilot1_exp2": [
+    86.9,
+    59.9
+   ],
+   "s1_open_exp1": [
+    -91.3,
+    25.3
+   ],
+   "s1_open_exp2": [
+    586.2,
+    268.1
+   ],
+   "s1_open_exp3": [
+    590.9,
+    170.9
+   ],
+   "s1_fixed": [
+    -256.5,
+    40.4
+   ],
+   "all": [
+    1190.6,
+    398.2
+   ]
+  },
+  "grid_d1_lstsingleton_bool_nocost": {
+   "E": [
+    256.6,
+    72.4
+   ],
+   "closed": [
+    805.1,
+    65.1
+   ],
+   "pilot1_exp1": [
+    86.4,
+    34.0
+   ],
+   "pilot1_exp2": [
+    125.1,
+    40.2
+   ],
+   "s1_open_exp1": [
+    54.9,
+    18.3
+   ],
+   "s1_open_exp2": [
+    -0.2,
+    6.5
+   ],
+   "s1_open_exp3": [
+    218.7,
+    158.6
+   ],
+   "s1_fixed": [
+    362.1,
+    48.5
+   ],
+   "all": [
+    1908.7,
+    200.3
+   ]
+  },
+  "grid_d1_nosal_bool_nocost": {
+   "E": [
+    673.3,
+    121.1
+   ],
+   "closed": [
+    1905.9,
+    145.7
+   ],
+   "pilot1_exp1": [
+    81.6,
+    33.2
+   ],
+   "pilot1_exp2": [
+    205.5,
+    62.4
+   ],
+   "s1_open_exp1": [
+    69.8,
+    30.5
+   ],
+   "s1_open_exp2": [
+    39.8,
+    22.0
+   ],
+   "s1_open_exp3": [
+    35.6,
+    125.4
+   ],
+   "s1_fixed": [
+    1069.0,
+    120.2
+   ],
+   "all": [
+    4080.5,
+    269.2
+   ]
+  },
+  "open3_complexity_gated_retrieval_decision_l2": {
+   "E": [
+    135.4,
+    71.5
+   ],
+   "closed": [
+    963.7,
+    73.4
+   ],
+   "pilot1_exp1": [
+    855.6,
+    127.5
+   ],
+   "pilot1_exp2": [
+    37.3,
+    53.7
+   ],
+   "s1_open_exp1": [
+    -168.3,
+    35.5
+   ],
+   "s1_open_exp2": [
+    472.0,
+    176.7
+   ],
+   "s1_open_exp3": [
+    -450.6,
+    91.6
+   ],
+   "s1_fixed": [
+    309.2,
+    58.5
+   ],
+   "all": [
+    2154.3,
+    271.9
+   ]
+  },
+  "v01_c1e2_own_speaker": {
+   "E": [
+    120.2,
+    76.5
+   ],
+   "closed": [
+    146.5,
+    22.6
+   ],
+   "pilot1_exp1": [
+    7.1,
+    8.4
+   ],
+   "pilot1_exp2": [
+    12.5,
+    12.1
+   ],
+   "s1_open_exp1": [
+    45.3,
+    11.5
+   ],
+   "s1_open_exp2": [
+    2.2,
+    6.6
+   ],
+   "s1_open_exp3": [
+    -11.2,
+    24.9
+   ],
+   "s1_fixed": [
+    74.4,
+    23.3
+   ],
+   "all": [
+    397.0,
+    88.9
+   ]
+  }
+ }
+}

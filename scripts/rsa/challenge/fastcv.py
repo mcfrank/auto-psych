@@ -68,13 +68,23 @@ def official_folds(index: Dict, block_name: str) -> Dict[str, int]:
 
 
 class Scorer:
-    def __init__(self, corpus: Path):
+    def __init__(self, corpus: Path, assign: bool = False):
+        """``assign``: take each block's folds from `assign_folds` itself, for a corpus the official index does not
+        describe (the complete corpus on Sherlock, or one with a further block); no official scores then."""
         from rsa_grid import study_labels
         from src.rsa_open.loop.fitting import read_corpus
 
         self.blocks = read_corpus(corpus)
-        self.index = json.load(gzip.open(OFFICIAL / "index.json.gz", "rt"))
         self.units, self.studies, self.folds = {}, {}, {}
+        if assign:
+            from src.rsa_open.corpus import assign_folds
+
+            for b in self.blocks:
+                self.units[b.name] = np.asarray(b.units)
+                self.studies[b.name] = study_labels(b)
+                self.folds[b.name] = assign_folds(b, FOLDS, seed=0)
+            return
+        self.index = json.load(gzip.open(OFFICIAL / "index.json.gz", "rt"))
         for b in self.blocks:
             fold_of = official_folds(self.index, b.name)
             self.units[b.name] = np.asarray([norm_unit(u) for u in b.units])

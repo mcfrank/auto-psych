@@ -1,0 +1,39 @@
+{
+ "name": "fixed2_contrastive_anchor_decision_l2",
+ "theory_params_without_block": {
+  "E": {
+   "alpha": 0.0699,
+   "w_dec": 0.6683
+  },
+  "closed": {
+   "alpha": 0.4068,
+   "w_dec": 0.7301
+  },
+  "pilot1_exp1": {
+   "alpha": 0.3581,
+   "w_dec": 0.8154
+  },
+  "pilot1_exp2": {
+   "alpha": 0.3612,
+   "w_dec": 0.8099
+  },
+  "s1_open_exp1": {
+   "alpha": 0.3536,
+   "w_dec": 0.8193
+  },
+  "s1_open_exp2": {
+   "alpha": 0.3651,
+   "w_dec": 0.8115
+  },
+  "s1_open_exp3": {
+   "alpha": 0.405,
+   "w_dec": 0.9627
+  },
+  "s1_fixed": {
+   "alpha": 0.3731,
+   "w_dec": 0.7976
+  }
+ },
+ "seconds": 74.88463139533997,
+ "total": -109248.20240028948
+}

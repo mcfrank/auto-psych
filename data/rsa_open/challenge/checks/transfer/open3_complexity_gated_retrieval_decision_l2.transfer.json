@@ -1,0 +1,39 @@
+{
+ "name": "open3_complexity_gated_retrieval_decision_l2",
+ "theory_params_without_block": {
+  "E": {
+   "alpha": 0.7052,
+   "w_salience": 0.5314
+  },
+  "closed": {
+   "alpha": 0.8973,
+   "w_salience": 0.6071
+  },
+  "pilot1_exp1": {
+   "alpha": 0.7858,
+   "w_salience": 0.5912
+  },
+  "pilot1_exp2": {
+   "alpha": 0.8474,
+   "w_salience": 0.5874
+  },
+  "s1_open_exp1": {
+   "alpha": 0.8538,
+   "w_salience": 0.5939
+  },
+  "s1_open_exp2": {
+   "alpha": 0.8385,
+   "w_salience": 0.5975
+  },
+  "s1_open_exp3": {
+   "alpha": 0.8416,
+   "w_salience": 0.5897
+  },
+  "s1_fixed": {
+   "alpha": 0.8607,
+   "w_salience": 0.5643
+  }
+ },
+ "seconds": 55.057238817214966,
+ "total": -110470.09899532888
+}

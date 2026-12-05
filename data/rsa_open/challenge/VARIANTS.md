@@ -65,6 +65,10 @@ Written by `scripts/rsa/challenge/variant_log.py` (the cloud session; not review
 | `v102_no_distinct` | v102: v90 without the distinctiveness term. | 6 | 4066 | +3871 | 237 |
 | `v103_no_richest` | v103: v90 without the pull toward the richest object. | 6 | 4023 | +3709 | 231 |
 | `v104_no_noise` | v104: v90 without the noisy speaker. | 7 | 4236 | +4212 | 237 |
+| `v110_fixed2_own_speaker` | v110: the fixed chain's experiment-2 theory (contrastive anchor decision, depth 2), unchanged, except that its speaker is exposed: production data are scored on the speaker its depth-2 listener reasons about, not on the listener reversed. A control, like v01 for the closed theory: how would it score with the entry's advantage on production? | 2 | 12582 | +3758 | 251 |
+| `v111_spoken_alpha` | v111: the entry with the speaker people are (production data) allowed its own rationality, apart from the speaker the listener assumes. | 8 | 4319 | +4454 | 241 |
+| `v112_spoken_alpha_blur` | v112: v111 with the spoken speaker's own similarity blur as well. | 9 | 4451 | +4530 | 239 |
+| `v113_spoken_noise` | v113: the entry with the spoken speaker's own noise, apart from the noise the listener assumes. | 8 | 4270 | +4461 | 241 |
 | `challenge_similar_crowd_noisy_speaker` | Similar-crowd noisy speaker with a salience prior (the cloud session's challenge entry, 2026-12-05). | 7 | 4188 | +4452 | 241 |
 | `closed_c1e2_contrastive_extremity_noisy_speaker` | closed campaign's best (c1e2) | 9 | 4727 | +3736 | 218 |
 | `closed_c2e3_competition_endpoint_binding_lapse_l` | closed chain 2, experiment 3 | 13 | 10181 | +3376 | 206 |

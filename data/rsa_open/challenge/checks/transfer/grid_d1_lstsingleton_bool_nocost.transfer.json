@@ -1,0 +1,39 @@
+{
+ "name": "grid_d1_lstsingleton_bool_nocost",
+ "theory_params_without_block": {
+  "E": {
+   "alpha": 0.4837,
+   "w_salience": 0.9452
+  },
+  "closed": {
+   "alpha": 0.7984,
+   "w_salience": 1.0425
+  },
+  "pilot1_exp1": {
+   "alpha": 0.7204,
+   "w_salience": 1.1221
+  },
+  "pilot1_exp2": {
+   "alpha": 0.7387,
+   "w_salience": 1.1405
+  },
+  "s1_open_exp1": {
+   "alpha": 0.7776,
+   "w_salience": 1.1564
+  },
+  "s1_open_exp2": {
+   "alpha": 0.7409,
+   "w_salience": 1.1157
+  },
+  "s1_open_exp3": {
+   "alpha": 0.5954,
+   "w_salience": 1.1823
+  },
+  "s1_fixed": {
+   "alpha": 0.8485,
+   "w_salience": 1.141
+  }
+ },
+ "seconds": 48.66274881362915,
+ "total": -110224.44763851352
+}
