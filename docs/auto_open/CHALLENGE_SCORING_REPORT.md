@@ -18,7 +18,8 @@ still fitting, and any of them could change "the best other theory".
   - Both of the cloud session's estimates hold, a little larger.
 - **On held-out data the entry ties plain RSA.** On open pilot 1's experiment 3 (a slider task no theory had seen) it
   ties plain RSA, `closed_c1e2`, its control and the best grid theory, all within about 1 nat. It beats `fixed2`,
-  `cons_d2` and `fixed3` by 279-515.
+  `cons_d2`, `fixed3` and `closed_c0e3` by 279-741. `closed_c0e3`, the best other theory in-sample, transfers worst
+  (entry +741, 5.2 SE).
 - **Both challenge fits converge** in every fold.
 - **Its Halstead volume is 4,188.** That is 11% below `closed_c1e2` (4,727), a third of `closed_c0e3`, `cons_d2`,
   `fixed2` and `fixed3` (11,257-13,838), and 1.8 times the best grid theory (2,371).
@@ -90,6 +91,8 @@ combines its nine studies as independent.
   - On the choice-only blocks `closed_c0e3` is ahead by 168.
   - **So the 441 margin rests on a fit that is not converged, in exactly the studies where that matters.** I count it
     as positive but not yet clear. A second-seed fit of `closed_c0e3` would settle it (a few hours to a day).
+  - The held-out test points the same way as the in-sample margin: on pilot 1's experiment 3 the entry beats
+    `closed_c0e3` by 741 (5.2 SE, MAP fits, C4).
 - **Against `fixed2` and `fixed3`, the fixed arm's incumbents.**
   - The entry's whole lead comes from the open-ended blocks: production (+1,071 and +884), and for `fixed3` also stage
     1 open experiment 2 and the bets.
@@ -152,18 +155,19 @@ The PI approved spending it on 2026-12-05.
 | `fixed2` | −19,179.6 | +279 (191) | +1.5 | 25 / 30 |
 | `cons_d2` | −19,294.7 | +395 (121) | +3.3 | 18 / 30 |
 | `fixed3` | −19,414.8 | +515 (123) | +4.2 | 28 / 30 |
-| `closed_c0e3` (the clean table's best other theory) | *pending* | | | |
+| `closed_c0e3` (the clean table's best other theory) | −19,641.3 | +741 (144) | +5.2 | 22 / 30 |
 
 - **The five theories at the top tie to within about 1 nat.** Their trial-level scores differ by about 0.04 nats.
   - On this slider, what separates the leading theories elsewhere does not show.
   - The answers are noisy: the SD within a kind of trial is 22-32 points.
-- **Three of the larger theories transfer worse.** The margins over `fixed3` and the superset are clear, over
-  `fixed2` not (1.5 SE).
+- **The four large theories transfer worse.** The margins over `closed_c0e3`, `fixed3` and the superset are clear
+  (3.3-5.2 SE), over `fixed2` not (1.5 SE). `closed_c0e3` was fitted by MAP here, so its stuck chain under NUTS plays
+  no part in this number.
   - A possible reason, not checked: they give the probed referent extreme probabilities that the slider does not
     support.
 - **The held-out test does not support the claim that the entry captures human reference better than plain RSA.** It
-  supports a narrower one: the entry transfers as well as the simplest theories, and better than the three large
-  fixed and closed theories.
+  supports a narrower one: the entry transfers as well as the simplest theories, and better than the four large
+  fixed and closed theories, including the one that comes closest to it in-sample.
 - **Caveats.** These are MAP fits, not NUTS. The clustering is on design units, not people. The block is now spent.
 
 ## C5. Notes for the model that verifies the entry
@@ -172,7 +176,8 @@ The PI approved spending it on 2026-12-05.
 frozen submission (sha in C1, frozen at b64e6397), the selection over 65 variants on the same folds, and the
 asymmetry that the entry was designed with every study and every other theory in view. Two additions from this run:
 - **The entry's margin over the best other theory depends on a flagged fit.** That fit is `closed_c0e3`, and the
-  margin's location matches where that fit's stuck chain sits. Check this before calling the challenge won.
+  margin's location matches where that fit's stuck chain sits. Check this before calling the challenge won. (On the
+  held-out block the entry beats that theory clearly, C4.)
 - **The win is located in the open-ended studies** (production, ratings, bets). On the forced-choice studies the
   fixed arm's theories beat it, and on the one held-out study it ties plain RSA. Since the entry was designed with
   all studies in view, the in-sample pooled score is its most optimistic number. The held-out tie is the cleanest.
