@@ -1,0 +1,19 @@
+# What the all-studies corpus was built from (rsa_grid.py corpus). Paths are described, not real: <...> is a place.
+literature:
+  - <Sherlock copy of the five literature sources' trials in one CSV; Mayn & Demberg 2022 and 2023 are not in the repo>
+closed:  # each experiment's modelled trials; de-identified copies are in data/rsa_shared/
+  c0e1: <closed chain 0, experiment 1, data/modelled.csv>
+  c0e2: <closed chain 0, experiment 2, data/modelled.csv>
+  c0e3: <closed chain 0, experiment 3, data/modelled.csv>
+  c1e1: <closed chain 1, experiment 1, data/modelled.csv>
+  c1e2: <closed chain 1, experiment 2, data/modelled.csv>
+  c1e3: <closed chain 1, experiment 3, data/modelled.csv>
+  c2e1: <closed chain 2, experiment 1, data/modelled.csv>
+  c2e2: <closed chain 2, experiment 2, data/modelled.csv>
+  c2e3: <closed chain 2, experiment 3, data/modelled.csv>
+  final: <the closed campaign's pre-registered final, data/modelled.csv>
+corpora:
+  - {path: <open pilot 1, experiment2/corpus.json>, prefix: pilot1}
+  - {path: <stage 1 open chain, experiment3/corpus.json>, prefix: s1_open}
+  - {path: <stage 1 fixed chain, experiment3/corpus.json>, prefix: s1_fixed, merge: true}
+drop_second: [pilot1_exp2]  # fix B (December 2026 refit): open pilot 1 experiment 2 keeps its choices, not its probed rating
