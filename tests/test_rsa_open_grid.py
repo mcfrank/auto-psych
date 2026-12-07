@@ -210,3 +210,39 @@ def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path):
     assert index["unit_sum_names"] == ["m1", "m2"]
     np.testing.assert_allclose(scores["E__unit_sums"], [-0.75, -3.0])
     assert np.isclose(scores["E"].sum() + scores["E__unit_sums"].sum(), lpd.sum())
+
+
+def test_fit_seed_changes_only_the_sampler_seed(tmp_path, monkeypatch):
+    """`fit --seed` reruns a theory with another sampler seed on the same folds (fold assignment stays at seed 0),
+    and the fit's json records the seed, so a second-seed fit is comparable fold for fold with the first."""
+    import json
+    import sys
+    from types import SimpleNamespace
+
+    sys.path.insert(0, "scripts/rsa/open_compute_checks")
+    import rsa_grid
+    import src.rsa_open.corpus as corpus_mod
+    import src.rsa_open.fit as fit_mod
+    import src.rsa_open.loop.fitting as fitting_mod
+
+    seen = {"fold_seeds": []}
+    block = SimpleNamespace(name="E")
+    monkeypatch.setattr(rsa_grid, "grid_names", lambda d: ["t"])
+    monkeypatch.setattr(fitting_mod, "read_corpus", lambda p: [block])
+    monkeypatch.setattr(fit_mod, "TheoryModel", lambda path, name: name)
+
+    def fake_assign(b, folds, seed):
+        seen["fold_seeds"].append(seed)
+        return np.zeros(3, dtype=int)
+
+    def fake_cv(theory, blocks, fold_ids, folds, fit_fn, settings):
+        seen["settings"] = settings
+        return SimpleNamespace(converged=True, pointwise={"E": np.zeros(3)})
+
+    monkeypatch.setattr(corpus_mod, "assign_folds", fake_assign)
+    monkeypatch.setattr(corpus_mod, "cv_corpus", fake_cv)
+    rsa_grid.main(["fit", "--corpus", str(tmp_path / "c.json"), "--grid", str(tmp_path), "--out", str(tmp_path / "o"),
+                   "--seed", "1"])
+    assert seen["settings"].seed == 1
+    assert seen["fold_seeds"] == [0]
+    assert json.loads((tmp_path / "o" / "t.json").read_text())["settings"]["seed"] == 1

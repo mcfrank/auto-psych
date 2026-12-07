@@ -151,7 +151,9 @@ def fold_summary(fitted) -> Dict:
 
 
 def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, warmup: int, samples: int,
-            target_accept: float = 0.9) -> None:
+            target_accept: float = 0.9, seed: int = 0) -> None:
+    """`seed` is the sampler's seed only: the folds are always assigned with seed 0, so fits at two seeds are
+    comparable fold for fold."""
     from src.rsa.fit import FitSettings
     from src.rsa_open.corpus import assign_folds, cv_corpus, fit_corpus
     from src.rsa_open.fit import TheoryModel
@@ -167,7 +169,7 @@ def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, war
         per_fold.append(fold_summary(fitted))
         return fitted
 
-    settings = FitSettings(num_warmup=warmup, num_samples=samples, num_chains=4, dense_mass=True, seed=0,
+    settings = FitSettings(num_warmup=warmup, num_samples=samples, num_chains=4, dense_mass=True, seed=seed,
                            target_accept=target_accept)
     cv = cv_corpus(TheoryModel(Path(grid_dir) / f"{name}.py", name=name), blocks,
                    {b.name: assign_folds(b, folds, seed=0) for b in blocks}, folds,
@@ -177,7 +179,8 @@ def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, war
     (out / f"{name}.json").write_text(json.dumps({"name": name, "converged": bool(cv.converged),
                                                   "seconds": time.time() - t,
                                                   "settings": {"warmup": warmup, "samples": samples, "chains": 4,
-                                                               "target_accept": target_accept, "folds": folds},
+                                                               "target_accept": target_accept, "folds": folds,
+                                                               "seed": seed},
                                                   "folds": per_fold}, indent=1))
     print(f"[grid fit] {name}: converged {cv.converged}, {(time.time() - t) / 60:.1f} min", flush=True)
 
@@ -347,12 +350,13 @@ def main(argv=None) -> None:
     ap.add_argument("--warmup", type=int, default=1000)
     ap.add_argument("--samples", type=int, default=1000)
     ap.add_argument("--target-accept", type=float, default=0.9)
+    ap.add_argument("--seed", type=int, default=0, help="fit: the sampler's seed (the folds stay at seed 0)")
     ap.add_argument("--fits", type=Path, help="export-scores: the folder of fitted .npz files")
     a = ap.parse_args(argv)
     if a.mode == "corpus":
         build_corpus(a.studies, a.out)
     elif a.mode == "fit":
-        fit_one(a.corpus, a.grid, a.index, a.out, a.folds, a.warmup, a.samples, a.target_accept)
+        fit_one(a.corpus, a.grid, a.index, a.out, a.folds, a.warmup, a.samples, a.target_accept, a.seed)
     elif a.mode == "export-scores":
         names = None
         if a.grid or a.extra:  # only the theories these manifests list (the fits folder may hold others)
