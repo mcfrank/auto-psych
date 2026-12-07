@@ -1,0 +1,2307 @@
+{
+ "entry": "challenge_similar_crowd_noisy_speaker",
+ "what": "entry minus each theory, summed out-of-fold log predictive density (nats) on the clean refit (fix B corpus, grouped 5-fold CV, 4 chains x 1,000 + 1,000, sampler seed 0)",
+ "se": "per study: unit-clustered SE of the per-trial differences (src.models.clustered_se.cluster_dse); pooled rows combine studies as independent (square root of the summed variances)",
+ "subsets": {
+  "all": "all 24 study columns",
+  "no_production": "without block s1_open_exp3",
+  "choice_only": "blocks E, closed and s1_fixed"
+ },
+ "converged": {
+  "closed_c0e3_boundary_avoidable_ambiguity_listener": false,
+  "closed_c1e2_contrastive_extremity_noisy_speaker": true,
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": false,
+  "fixed2_contrastive_anchor_decision_l2": true,
+  "fixed3_sole_exclusion_shadowing_heuristic": false,
+  "challenge_control_c1e2_own_speaker": true,
+  "grid_d1_lstsingleton_bool_nocost": true,
+  "grid_d1_nosal_bool_nocost": true
+ },
+ "pooled_over_plain_rsa": {
+  "challenge_similar_crowd_noisy_speaker": 4545.1,
+  "closed_c0e3_boundary_avoidable_ambiguity_listener": 4104.2,
+  "closed_c1e2_contrastive_extremity_noisy_speaker": 3786.3,
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": 3879.3,
+  "fixed2_contrastive_anchor_decision_l2": 3786.9,
+  "fixed3_sole_exclusion_shadowing_heuristic": 3149.5,
+  "challenge_control_c1e2_own_speaker": 4217.9,
+  "grid_d1_lstsingleton_bool_nocost": 2327.3,
+  "grid_d1_nosal_bool_nocost": 0.0
+ },
+ "best_other": "closed_c0e3_boundary_avoidable_ambiguity_listener",
+ "best_grid": "grid_d1_lstsingleton_bool_nocost",
+ "entry_minus": {
+  "closed_c0e3_boundary_avoidable_ambiguity_listener": {
+   "all": {
+    "diff": 440.9,
+    "se": 175.5,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -60.8,
+      16.0
+     ],
+     "mayn_demberg_2023": [
+      -107.2,
+      13.9
+     ],
+     "mayn_demberg_2026": [
+      -50.1,
+      17.7
+     ],
+     "pragmods_prior": [
+      -3.0,
+      19.4
+     ],
+     "pragmods_trials": [
+      -75.1,
+      25.8
+     ],
+     "sikos_2021": [
+      114.0,
+      31.5
+     ],
+     "closed_c0e1": [
+      -11.8,
+      9.0
+     ],
+     "closed_c0e2": [
+      3.6,
+      11.4
+     ],
+     "closed_c0e3": [
+      -5.9,
+      14.9
+     ],
+     "closed_c1e1": [
+      8.3,
+      8.4
+     ],
+     "closed_c1e2": [
+      -3.4,
+      8.1
+     ],
+     "closed_c1e3": [
+      -13.8,
+      10.7
+     ],
+     "closed_c2e1": [
+      6.2,
+      8.9
+     ],
+     "closed_c2e2": [
+      -7.8,
+      8.9
+     ],
+     "closed_c2e3": [
+      -7.2,
+      7.9
+     ],
+     "closed_final": [
+      9.2,
+      22.6
+     ],
+     "pilot1_exp1": [
+      124.4,
+      47.7
+     ],
+     "pilot1_exp2": [
+      -5.9,
+      20.8
+     ],
+     "s1_open_exp1": [
+      -40.4,
+      30.5
+     ],
+     "s1_open_exp2": [
+      216.3,
+      110.2
+     ],
+     "s1_open_exp3": [
+      314.3,
+      99.5
+     ],
+     "s1_fixed_exp1": [
+      27.2,
+      22.8
+     ],
+     "s1_fixed_exp2": [
+      17.4,
+      17.1
+     ],
+     "s1_fixed_exp3": [
+      -7.7,
+      10.6
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 126.6,
+    "se": 144.6,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -60.8,
+      16.0
+     ],
+     "mayn_demberg_2023": [
+      -107.2,
+      13.9
+     ],
+     "mayn_demberg_2026": [
+      -50.1,
+      17.7
+     ],
+     "pragmods_prior": [
+      -3.0,
+      19.4
+     ],
+     "pragmods_trials": [
+      -75.1,
+      25.8
+     ],
+     "sikos_2021": [
+      114.0,
+      31.5
+     ],
+     "closed_c0e1": [
+      -11.8,
+      9.0
+     ],
+     "closed_c0e2": [
+      3.6,
+      11.4
+     ],
+     "closed_c0e3": [
+      -5.9,
+      14.9
+     ],
+     "closed_c1e1": [
+      8.3,
+      8.4
+     ],
+     "closed_c1e2": [
+      -3.4,
+      8.1
+     ],
+     "closed_c1e3": [
+      -13.8,
+      10.7
+     ],
+     "closed_c2e1": [
+      6.2,
+      8.9
+     ],
+     "closed_c2e2": [
+      -7.8,
+      8.9
+     ],
+     "closed_c2e3": [
+      -7.2,
+      7.9
+     ],
+     "closed_final": [
+      9.2,
+      22.6
+     ],
+     "pilot1_exp1": [
+      124.4,
+      47.7
+     ],
+     "pilot1_exp2": [
+      -5.9,
+      20.8
+     ],
+     "s1_open_exp1": [
+      -40.4,
+      30.5
+     ],
+     "s1_open_exp2": [
+      216.3,
+      110.2
+     ],
+     "s1_fixed_exp1": [
+      27.2,
+      22.8
+     ],
+     "s1_fixed_exp2": [
+      17.4,
+      17.1
+     ],
+     "s1_fixed_exp3": [
+      -7.7,
+      10.6
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": -167.8,
+    "se": 71.7,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -60.8,
+      16.0
+     ],
+     "mayn_demberg_2023": [
+      -107.2,
+      13.9
+     ],
+     "mayn_demberg_2026": [
+      -50.1,
+      17.7
+     ],
+     "pragmods_prior": [
+      -3.0,
+      19.4
+     ],
+     "pragmods_trials": [
+      -75.1,
+      25.8
+     ],
+     "sikos_2021": [
+      114.0,
+      31.5
+     ],
+     "closed_c0e1": [
+      -11.8,
+      9.0
+     ],
+     "closed_c0e2": [
+      3.6,
+      11.4
+     ],
+     "closed_c0e3": [
+      -5.9,
+      14.9
+     ],
+     "closed_c1e1": [
+      8.3,
+      8.4
+     ],
+     "closed_c1e2": [
+      -3.4,
+      8.1
+     ],
+     "closed_c1e3": [
+      -13.8,
+      10.7
+     ],
+     "closed_c2e1": [
+      6.2,
+      8.9
+     ],
+     "closed_c2e2": [
+      -7.8,
+      8.9
+     ],
+     "closed_c2e3": [
+      -7.2,
+      7.9
+     ],
+     "closed_final": [
+      9.2,
+      22.6
+     ],
+     "s1_fixed_exp1": [
+      27.2,
+      22.8
+     ],
+     "s1_fixed_exp2": [
+      17.4,
+      17.1
+     ],
+     "s1_fixed_exp3": [
+      -7.7,
+      10.6
+     ]
+    }
+   }
+  },
+  "closed_c1e2_contrastive_extremity_noisy_speaker": {
+   "all": {
+    "diff": 758.9,
+    "se": 124.6,
+    "per_study": {
+     "mayn_demberg_2022": [
+      20.9,
+      9.1
+     ],
+     "mayn_demberg_2023": [
+      3.5,
+      8.9
+     ],
+     "mayn_demberg_2026": [
+      -23.7,
+      9.1
+     ],
+     "pragmods_prior": [
+      60.4,
+      65.4
+     ],
+     "pragmods_trials": [
+      -5.9,
+      24.4
+     ],
+     "sikos_2021": [
+      101.4,
+      29.0
+     ],
+     "closed_c0e1": [
+      3.1,
+      4.8
+     ],
+     "closed_c0e2": [
+      -0.0,
+      5.7
+     ],
+     "closed_c0e3": [
+      0.8,
+      8.0
+     ],
+     "closed_c1e1": [
+      3.1,
+      4.4
+     ],
+     "closed_c1e2": [
+      -1.2,
+      5.5
+     ],
+     "closed_c1e3": [
+      3.7,
+      7.0
+     ],
+     "closed_c2e1": [
+      9.8,
+      6.9
+     ],
+     "closed_c2e2": [
+      6.0,
+      6.3
+     ],
+     "closed_c2e3": [
+      5.0,
+      5.8
+     ],
+     "closed_final": [
+      14.0,
+      13.9
+     ],
+     "pilot1_exp1": [
+      -3.0,
+      8.6
+     ],
+     "pilot1_exp2": [
+      7.4,
+      11.0
+     ],
+     "s1_open_exp1": [
+      58.4,
+      14.7
+     ],
+     "s1_open_exp2": [
+      3.0,
+      7.4
+     ],
+     "s1_open_exp3": [
+      427.2,
+      90.2
+     ],
+     "s1_fixed_exp1": [
+      41.7,
+      14.5
+     ],
+     "s1_fixed_exp2": [
+      19.1,
+      14.3
+     ],
+     "s1_fixed_exp3": [
+      4.3,
+      6.6
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 331.7,
+    "se": 86.0,
+    "per_study": {
+     "mayn_demberg_2022": [
+      20.9,
+      9.1
+     ],
+     "mayn_demberg_2023": [
+      3.5,
+      8.9
+     ],
+     "mayn_demberg_2026": [
+      -23.7,
+      9.1
+     ],
+     "pragmods_prior": [
+      60.4,
+      65.4
+     ],
+     "pragmods_trials": [
+      -5.9,
+      24.4
+     ],
+     "sikos_2021": [
+      101.4,
+      29.0
+     ],
+     "closed_c0e1": [
+      3.1,
+      4.8
+     ],
+     "closed_c0e2": [
+      -0.0,
+      5.7
+     ],
+     "closed_c0e3": [
+      0.8,
+      8.0
+     ],
+     "closed_c1e1": [
+      3.1,
+      4.4
+     ],
+     "closed_c1e2": [
+      -1.2,
+      5.5
+     ],
+     "closed_c1e3": [
+      3.7,
+      7.0
+     ],
+     "closed_c2e1": [
+      9.8,
+      6.9
+     ],
+     "closed_c2e2": [
+      6.0,
+      6.3
+     ],
+     "closed_c2e3": [
+      5.0,
+      5.8
+     ],
+     "closed_final": [
+      14.0,
+      13.9
+     ],
+     "pilot1_exp1": [
+      -3.0,
+      8.6
+     ],
+     "pilot1_exp2": [
+      7.4,
+      11.0
+     ],
+     "s1_open_exp1": [
+      58.4,
+      14.7
+     ],
+     "s1_open_exp2": [
+      3.0,
+      7.4
+     ],
+     "s1_fixed_exp1": [
+      41.7,
+      14.5
+     ],
+     "s1_fixed_exp2": [
+      19.1,
+      14.3
+     ],
+     "s1_fixed_exp3": [
+      4.3,
+      6.6
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": 265.9,
+    "se": 83.3,
+    "per_study": {
+     "mayn_demberg_2022": [
+      20.9,
+      9.1
+     ],
+     "mayn_demberg_2023": [
+      3.5,
+      8.9
+     ],
+     "mayn_demberg_2026": [
+      -23.7,
+      9.1
+     ],
+     "pragmods_prior": [
+      60.4,
+      65.4
+     ],
+     "pragmods_trials": [
+      -5.9,
+      24.4
+     ],
+     "sikos_2021": [
+      101.4,
+      29.0
+     ],
+     "closed_c0e1": [
+      3.1,
+      4.8
+     ],
+     "closed_c0e2": [
+      -0.0,
+      5.7
+     ],
+     "closed_c0e3": [
+      0.8,
+      8.0
+     ],
+     "closed_c1e1": [
+      3.1,
+      4.4
+     ],
+     "closed_c1e2": [
+      -1.2,
+      5.5
+     ],
+     "closed_c1e3": [
+      3.7,
+      7.0
+     ],
+     "closed_c2e1": [
+      9.8,
+      6.9
+     ],
+     "closed_c2e2": [
+      6.0,
+      6.3
+     ],
+     "closed_c2e3": [
+      5.0,
+      5.8
+     ],
+     "closed_final": [
+      14.0,
+      13.9
+     ],
+     "s1_fixed_exp1": [
+      41.7,
+      14.5
+     ],
+     "s1_fixed_exp2": [
+      19.1,
+      14.3
+     ],
+     "s1_fixed_exp3": [
+      4.3,
+      6.6
+     ]
+    }
+   }
+  },
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": {
+   "all": {
+    "diff": 665.8,
+    "se": 126.7,
+    "per_study": {
+     "mayn_demberg_2022": [
+      29.4,
+      12.1
+     ],
+     "mayn_demberg_2023": [
+      -8.2,
+      10.6
+     ],
+     "mayn_demberg_2026": [
+      -14.9,
+      6.4
+     ],
+     "pragmods_prior": [
+      93.3,
+      51.7
+     ],
+     "pragmods_trials": [
+      -24.8,
+      22.6
+     ],
+     "sikos_2021": [
+      102.3,
+      31.3
+     ],
+     "closed_c0e1": [
+      2.1,
+      7.7
+     ],
+     "closed_c0e2": [
+      0.8,
+      9.6
+     ],
+     "closed_c0e3": [
+      -6.3,
+      13.6
+     ],
+     "closed_c1e1": [
+      11.5,
+      8.7
+     ],
+     "closed_c1e2": [
+      -1.5,
+      7.1
+     ],
+     "closed_c1e3": [
+      -12.7,
+      10.7
+     ],
+     "closed_c2e1": [
+      14.2,
+      10.3
+     ],
+     "closed_c2e2": [
+      12.8,
+      11.2
+     ],
+     "closed_c2e3": [
+      2.2,
+      9.9
+     ],
+     "closed_final": [
+      44.5,
+      21.5
+     ],
+     "pilot1_exp1": [
+      12.3,
+      11.7
+     ],
+     "pilot1_exp2": [
+      6.0,
+      17.8
+     ],
+     "s1_open_exp1": [
+      -0.8,
+      32.4
+     ],
+     "s1_open_exp2": [
+      1.8,
+      22.4
+     ],
+     "s1_open_exp3": [
+      337.1,
+      85.3
+     ],
+     "s1_fixed_exp1": [
+      30.7,
+      21.9
+     ],
+     "s1_fixed_exp2": [
+      28.1,
+      16.3
+     ],
+     "s1_fixed_exp3": [
+      5.9,
+      13.5
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 328.7,
+    "se": 93.6,
+    "per_study": {
+     "mayn_demberg_2022": [
+      29.4,
+      12.1
+     ],
+     "mayn_demberg_2023": [
+      -8.2,
+      10.6
+     ],
+     "mayn_demberg_2026": [
+      -14.9,
+      6.4
+     ],
+     "pragmods_prior": [
+      93.3,
+      51.7
+     ],
+     "pragmods_trials": [
+      -24.8,
+      22.6
+     ],
+     "sikos_2021": [
+      102.3,
+      31.3
+     ],
+     "closed_c0e1": [
+      2.1,
+      7.7
+     ],
+     "closed_c0e2": [
+      0.8,
+      9.6
+     ],
+     "closed_c0e3": [
+      -6.3,
+      13.6
+     ],
+     "closed_c1e1": [
+      11.5,
+      8.7
+     ],
+     "closed_c1e2": [
+      -1.5,
+      7.1
+     ],
+     "closed_c1e3": [
+      -12.7,
+      10.7
+     ],
+     "closed_c2e1": [
+      14.2,
+      10.3
+     ],
+     "closed_c2e2": [
+      12.8,
+      11.2
+     ],
+     "closed_c2e3": [
+      2.2,
+      9.9
+     ],
+     "closed_final": [
+      44.5,
+      21.5
+     ],
+     "pilot1_exp1": [
+      12.3,
+      11.7
+     ],
+     "pilot1_exp2": [
+      6.0,
+      17.8
+     ],
+     "s1_open_exp1": [
+      -0.8,
+      32.4
+     ],
+     "s1_open_exp2": [
+      1.8,
+      22.4
+     ],
+     "s1_fixed_exp1": [
+      30.7,
+      21.9
+     ],
+     "s1_fixed_exp2": [
+      28.1,
+      16.3
+     ],
+     "s1_fixed_exp3": [
+      5.9,
+      13.5
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": 309.3,
+    "se": 82.2,
+    "per_study": {
+     "mayn_demberg_2022": [
+      29.4,
+      12.1
+     ],
+     "mayn_demberg_2023": [
+      -8.2,
+      10.6
+     ],
+     "mayn_demberg_2026": [
+      -14.9,
+      6.4
+     ],
+     "pragmods_prior": [
+      93.3,
+      51.7
+     ],
+     "pragmods_trials": [
+      -24.8,
+      22.6
+     ],
+     "sikos_2021": [
+      102.3,
+      31.3
+     ],
+     "closed_c0e1": [
+      2.1,
+      7.7
+     ],
+     "closed_c0e2": [
+      0.8,
+      9.6
+     ],
+     "closed_c0e3": [
+      -6.3,
+      13.6
+     ],
+     "closed_c1e1": [
+      11.5,
+      8.7
+     ],
+     "closed_c1e2": [
+      -1.5,
+      7.1
+     ],
+     "closed_c1e3": [
+      -12.7,
+      10.7
+     ],
+     "closed_c2e1": [
+      14.2,
+      10.3
+     ],
+     "closed_c2e2": [
+      12.8,
+      11.2
+     ],
+     "closed_c2e3": [
+      2.2,
+      9.9
+     ],
+     "closed_final": [
+      44.5,
+      21.5
+     ],
+     "s1_fixed_exp1": [
+      30.7,
+      21.9
+     ],
+     "s1_fixed_exp2": [
+      28.1,
+      16.3
+     ],
+     "s1_fixed_exp3": [
+      5.9,
+      13.5
+     ]
+    }
+   }
+  },
+  "fixed2_contrastive_anchor_decision_l2": {
+   "all": {
+    "diff": 758.2,
+    "se": 191.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -80.0,
+      17.8
+     ],
+     "mayn_demberg_2023": [
+      2.2,
+      18.4
+     ],
+     "mayn_demberg_2026": [
+      30.9,
+      38.2
+     ],
+     "pragmods_prior": [
+      -32.3,
+      17.5
+     ],
+     "pragmods_trials": [
+      -66.7,
+      33.9
+     ],
+     "sikos_2021": [
+      10.9,
+      14.8
+     ],
+     "closed_c0e1": [
+      -2.2,
+      8.5
+     ],
+     "closed_c0e2": [
+      5.0,
+      11.2
+     ],
+     "closed_c0e3": [
+      -16.7,
+      10.3
+     ],
+     "closed_c1e1": [
+      1.3,
+      8.3
+     ],
+     "closed_c1e2": [
+      -0.1,
+      10.9
+     ],
+     "closed_c1e3": [
+      -4.3,
+      14.1
+     ],
+     "closed_c2e1": [
+      -4.8,
+      10.0
+     ],
+     "closed_c2e2": [
+      6.1,
+      8.8
+     ],
+     "closed_c2e3": [
+      -5.4,
+      6.9
+     ],
+     "closed_final": [
+      -6.4,
+      23.4
+     ],
+     "pilot1_exp1": [
+      33.4,
+      19.1
+     ],
+     "pilot1_exp2": [
+      8.3,
+      24.2
+     ],
+     "s1_open_exp1": [
+      -87.0,
+      21.4
+     ],
+     "s1_open_exp2": [
+      6.6,
+      12.5
+     ],
+     "s1_open_exp3": [
+      1071.2,
+      170.6
+     ],
+     "s1_fixed_exp1": [
+      -67.3,
+      11.0
+     ],
+     "s1_fixed_exp2": [
+      -36.0,
+      16.1
+     ],
+     "s1_fixed_exp3": [
+      -8.5,
+      22.9
+     ]
+    }
+   },
+   "no_production": {
+    "diff": -313.0,
+    "se": 87.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -80.0,
+      17.8
+     ],
+     "mayn_demberg_2023": [
+      2.2,
+      18.4
+     ],
+     "mayn_demberg_2026": [
+      30.9,
+      38.2
+     ],
+     "pragmods_prior": [
+      -32.3,
+      17.5
+     ],
+     "pragmods_trials": [
+      -66.7,
+      33.9
+     ],
+     "sikos_2021": [
+      10.9,
+      14.8
+     ],
+     "closed_c0e1": [
+      -2.2,
+      8.5
+     ],
+     "closed_c0e2": [
+      5.0,
+      11.2
+     ],
+     "closed_c0e3": [
+      -16.7,
+      10.3
+     ],
+     "closed_c1e1": [
+      1.3,
+      8.3
+     ],
+     "closed_c1e2": [
+      -0.1,
+      10.9
+     ],
+     "closed_c1e3": [
+      -4.3,
+      14.1
+     ],
+     "closed_c2e1": [
+      -4.8,
+      10.0
+     ],
+     "closed_c2e2": [
+      6.1,
+      8.8
+     ],
+     "closed_c2e3": [
+      -5.4,
+      6.9
+     ],
+     "closed_final": [
+      -6.4,
+      23.4
+     ],
+     "pilot1_exp1": [
+      33.4,
+      19.1
+     ],
+     "pilot1_exp2": [
+      8.3,
+      24.2
+     ],
+     "s1_open_exp1": [
+      -87.0,
+      21.4
+     ],
+     "s1_open_exp2": [
+      6.6,
+      12.5
+     ],
+     "s1_fixed_exp1": [
+      -67.3,
+      11.0
+     ],
+     "s1_fixed_exp2": [
+      -36.0,
+      16.1
+     ],
+     "s1_fixed_exp3": [
+      -8.5,
+      22.9
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": -274.3,
+    "se": 78.5,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -80.0,
+      17.8
+     ],
+     "mayn_demberg_2023": [
+      2.2,
+      18.4
+     ],
+     "mayn_demberg_2026": [
+      30.9,
+      38.2
+     ],
+     "pragmods_prior": [
+      -32.3,
+      17.5
+     ],
+     "pragmods_trials": [
+      -66.7,
+      33.9
+     ],
+     "sikos_2021": [
+      10.9,
+      14.8
+     ],
+     "closed_c0e1": [
+      -2.2,
+      8.5
+     ],
+     "closed_c0e2": [
+      5.0,
+      11.2
+     ],
+     "closed_c0e3": [
+      -16.7,
+      10.3
+     ],
+     "closed_c1e1": [
+      1.3,
+      8.3
+     ],
+     "closed_c1e2": [
+      -0.1,
+      10.9
+     ],
+     "closed_c1e3": [
+      -4.3,
+      14.1
+     ],
+     "closed_c2e1": [
+      -4.8,
+      10.0
+     ],
+     "closed_c2e2": [
+      6.1,
+      8.8
+     ],
+     "closed_c2e3": [
+      -5.4,
+      6.9
+     ],
+     "closed_final": [
+      -6.4,
+      23.4
+     ],
+     "s1_fixed_exp1": [
+      -67.3,
+      11.0
+     ],
+     "s1_fixed_exp2": [
+      -36.0,
+      16.1
+     ],
+     "s1_fixed_exp3": [
+      -8.5,
+      22.9
+     ]
+    }
+   }
+  },
+  "fixed3_sole_exclusion_shadowing_heuristic": {
+   "all": {
+    "diff": 1395.7,
+    "se": 373.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -128.6,
+      22.2
+     ],
+     "mayn_demberg_2023": [
+      -31.0,
+      26.3
+     ],
+     "mayn_demberg_2026": [
+      129.3,
+      55.9
+     ],
+     "pragmods_prior": [
+      -25.3,
+      19.3
+     ],
+     "pragmods_trials": [
+      -80.4,
+      41.3
+     ],
+     "sikos_2021": [
+      31.8,
+      11.9
+     ],
+     "closed_c0e1": [
+      -21.6,
+      11.7
+     ],
+     "closed_c0e2": [
+      3.5,
+      13.0
+     ],
+     "closed_c0e3": [
+      -35.3,
+      11.4
+     ],
+     "closed_c1e1": [
+      3.7,
+      8.5
+     ],
+     "closed_c1e2": [
+      -19.2,
+      12.5
+     ],
+     "closed_c1e3": [
+      -9.2,
+      13.3
+     ],
+     "closed_c2e1": [
+      -21.6,
+      7.6
+     ],
+     "closed_c2e2": [
+      -18.5,
+      15.3
+     ],
+     "closed_c2e3": [
+      -22.6,
+      7.9
+     ],
+     "closed_final": [
+      -79.5,
+      29.5
+     ],
+     "pilot1_exp1": [
+      533.1,
+      206.2
+     ],
+     "pilot1_exp2": [
+      14.3,
+      33.3
+     ],
+     "s1_open_exp1": [
+      -53.0,
+      27.6
+     ],
+     "s1_open_exp2": [
+      573.5,
+      252.3
+     ],
+     "s1_open_exp3": [
+      884.4,
+      146.9
+     ],
+     "s1_fixed_exp1": [
+      -70.8,
+      22.4
+     ],
+     "s1_fixed_exp2": [
+      -48.5,
+      22.8
+     ],
+     "s1_fixed_exp3": [
+      -112.7,
+      22.6
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 511.3,
+    "se": 343.8,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -128.6,
+      22.2
+     ],
+     "mayn_demberg_2023": [
+      -31.0,
+      26.3
+     ],
+     "mayn_demberg_2026": [
+      129.3,
+      55.9
+     ],
+     "pragmods_prior": [
+      -25.3,
+      19.3
+     ],
+     "pragmods_trials": [
+      -80.4,
+      41.3
+     ],
+     "sikos_2021": [
+      31.8,
+      11.9
+     ],
+     "closed_c0e1": [
+      -21.6,
+      11.7
+     ],
+     "closed_c0e2": [
+      3.5,
+      13.0
+     ],
+     "closed_c0e3": [
+      -35.3,
+      11.4
+     ],
+     "closed_c1e1": [
+      3.7,
+      8.5
+     ],
+     "closed_c1e2": [
+      -19.2,
+      12.5
+     ],
+     "closed_c1e3": [
+      -9.2,
+      13.3
+     ],
+     "closed_c2e1": [
+      -21.6,
+      7.6
+     ],
+     "closed_c2e2": [
+      -18.5,
+      15.3
+     ],
+     "closed_c2e3": [
+      -22.6,
+      7.9
+     ],
+     "closed_final": [
+      -79.5,
+      29.5
+     ],
+     "pilot1_exp1": [
+      533.1,
+      206.2
+     ],
+     "pilot1_exp2": [
+      14.3,
+      33.3
+     ],
+     "s1_open_exp1": [
+      -53.0,
+      27.6
+     ],
+     "s1_open_exp2": [
+      573.5,
+      252.3
+     ],
+     "s1_fixed_exp1": [
+      -70.8,
+      22.4
+     ],
+     "s1_fixed_exp2": [
+      -48.5,
+      22.8
+     ],
+     "s1_fixed_exp3": [
+      -112.7,
+      22.6
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": -556.5,
+    "se": 100.7,
+    "per_study": {
+     "mayn_demberg_2022": [
+      -128.6,
+      22.2
+     ],
+     "mayn_demberg_2023": [
+      -31.0,
+      26.3
+     ],
+     "mayn_demberg_2026": [
+      129.3,
+      55.9
+     ],
+     "pragmods_prior": [
+      -25.3,
+      19.3
+     ],
+     "pragmods_trials": [
+      -80.4,
+      41.3
+     ],
+     "sikos_2021": [
+      31.8,
+      11.9
+     ],
+     "closed_c0e1": [
+      -21.6,
+      11.7
+     ],
+     "closed_c0e2": [
+      3.5,
+      13.0
+     ],
+     "closed_c0e3": [
+      -35.3,
+      11.4
+     ],
+     "closed_c1e1": [
+      3.7,
+      8.5
+     ],
+     "closed_c1e2": [
+      -19.2,
+      12.5
+     ],
+     "closed_c1e3": [
+      -9.2,
+      13.3
+     ],
+     "closed_c2e1": [
+      -21.6,
+      7.6
+     ],
+     "closed_c2e2": [
+      -18.5,
+      15.3
+     ],
+     "closed_c2e3": [
+      -22.6,
+      7.9
+     ],
+     "closed_final": [
+      -79.5,
+      29.5
+     ],
+     "s1_fixed_exp1": [
+      -70.8,
+      22.4
+     ],
+     "s1_fixed_exp2": [
+      -48.5,
+      22.8
+     ],
+     "s1_fixed_exp3": [
+      -112.7,
+      22.6
+     ]
+    }
+   }
+  },
+  "challenge_control_c1e2_own_speaker": {
+   "all": {
+    "diff": 327.3,
+    "se": 81.4,
+    "per_study": {
+     "mayn_demberg_2022": [
+      14.7,
+      6.6
+     ],
+     "mayn_demberg_2023": [
+      2.1,
+      6.7
+     ],
+     "mayn_demberg_2026": [
+      -20.5,
+      7.3
+     ],
+     "pragmods_prior": [
+      59.4,
+      63.6
+     ],
+     "pragmods_trials": [
+      -11.3,
+      24.2
+     ],
+     "sikos_2021": [
+      80.3,
+      23.7
+     ],
+     "closed_c0e1": [
+      7.8,
+      4.1
+     ],
+     "closed_c0e2": [
+      1.6,
+      5.7
+     ],
+     "closed_c0e3": [
+      8.1,
+      7.1
+     ],
+     "closed_c1e1": [
+      9.5,
+      4.6
+     ],
+     "closed_c1e2": [
+      0.0,
+      5.0
+     ],
+     "closed_c1e3": [
+      7.6,
+      6.9
+     ],
+     "closed_c2e1": [
+      16.1,
+      6.5
+     ],
+     "closed_c2e2": [
+      12.9,
+      6.1
+     ],
+     "closed_c2e3": [
+      9.8,
+      4.9
+     ],
+     "closed_final": [
+      14.2,
+      14.2
+     ],
+     "pilot1_exp1": [
+      5.3,
+      8.1
+     ],
+     "pilot1_exp2": [
+      6.5,
+      11.6
+     ],
+     "s1_open_exp1": [
+      38.0,
+      10.7
+     ],
+     "s1_open_exp2": [
+      1.2,
+      6.3
+     ],
+     "s1_open_exp3": [
+      11.5,
+      9.2
+     ],
+     "s1_fixed_exp1": [
+      32.3,
+      12.9
+     ],
+     "s1_fixed_exp2": [
+      7.5,
+      10.8
+     ],
+     "s1_fixed_exp3": [
+      12.5,
+      8.9
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 315.7,
+    "se": 80.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      14.7,
+      6.6
+     ],
+     "mayn_demberg_2023": [
+      2.1,
+      6.7
+     ],
+     "mayn_demberg_2026": [
+      -20.5,
+      7.3
+     ],
+     "pragmods_prior": [
+      59.4,
+      63.6
+     ],
+     "pragmods_trials": [
+      -11.3,
+      24.2
+     ],
+     "sikos_2021": [
+      80.3,
+      23.7
+     ],
+     "closed_c0e1": [
+      7.8,
+      4.1
+     ],
+     "closed_c0e2": [
+      1.6,
+      5.7
+     ],
+     "closed_c0e3": [
+      8.1,
+      7.1
+     ],
+     "closed_c1e1": [
+      9.5,
+      4.6
+     ],
+     "closed_c1e2": [
+      0.0,
+      5.0
+     ],
+     "closed_c1e3": [
+      7.6,
+      6.9
+     ],
+     "closed_c2e1": [
+      16.1,
+      6.5
+     ],
+     "closed_c2e2": [
+      12.9,
+      6.1
+     ],
+     "closed_c2e3": [
+      9.8,
+      4.9
+     ],
+     "closed_final": [
+      14.2,
+      14.2
+     ],
+     "pilot1_exp1": [
+      5.3,
+      8.1
+     ],
+     "pilot1_exp2": [
+      6.5,
+      11.6
+     ],
+     "s1_open_exp1": [
+      38.0,
+      10.7
+     ],
+     "s1_open_exp2": [
+      1.2,
+      6.3
+     ],
+     "s1_fixed_exp1": [
+      32.3,
+      12.9
+     ],
+     "s1_fixed_exp2": [
+      7.5,
+      10.8
+     ],
+     "s1_fixed_exp3": [
+      12.5,
+      8.9
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": 264.8,
+    "se": 78.7,
+    "per_study": {
+     "mayn_demberg_2022": [
+      14.7,
+      6.6
+     ],
+     "mayn_demberg_2023": [
+      2.1,
+      6.7
+     ],
+     "mayn_demberg_2026": [
+      -20.5,
+      7.3
+     ],
+     "pragmods_prior": [
+      59.4,
+      63.6
+     ],
+     "pragmods_trials": [
+      -11.3,
+      24.2
+     ],
+     "sikos_2021": [
+      80.3,
+      23.7
+     ],
+     "closed_c0e1": [
+      7.8,
+      4.1
+     ],
+     "closed_c0e2": [
+      1.6,
+      5.7
+     ],
+     "closed_c0e3": [
+      8.1,
+      7.1
+     ],
+     "closed_c1e1": [
+      9.5,
+      4.6
+     ],
+     "closed_c1e2": [
+      0.0,
+      5.0
+     ],
+     "closed_c1e3": [
+      7.6,
+      6.9
+     ],
+     "closed_c2e1": [
+      16.1,
+      6.5
+     ],
+     "closed_c2e2": [
+      12.9,
+      6.1
+     ],
+     "closed_c2e3": [
+      9.8,
+      4.9
+     ],
+     "closed_final": [
+      14.2,
+      14.2
+     ],
+     "s1_fixed_exp1": [
+      32.3,
+      12.9
+     ],
+     "s1_fixed_exp2": [
+      7.5,
+      10.8
+     ],
+     "s1_fixed_exp3": [
+      12.5,
+      8.9
+     ]
+    }
+   }
+  },
+  "grid_d1_lstsingleton_bool_nocost": {
+   "all": {
+    "diff": 2217.8,
+    "se": 169.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      34.7,
+      13.6
+     ],
+     "mayn_demberg_2023": [
+      -14.4,
+      10.9
+     ],
+     "mayn_demberg_2026": [
+      -2.4,
+      8.4
+     ],
+     "pragmods_prior": [
+      100.9,
+      50.4
+     ],
+     "pragmods_trials": [
+      49.5,
+      31.8
+     ],
+     "sikos_2021": [
+      38.9,
+      15.9
+     ],
+     "closed_c0e1": [
+      59.1,
+      16.3
+     ],
+     "closed_c0e2": [
+      61.0,
+      15.9
+     ],
+     "closed_c0e3": [
+      39.0,
+      13.7
+     ],
+     "closed_c1e1": [
+      65.9,
+      20.4
+     ],
+     "closed_c1e2": [
+      73.8,
+      15.9
+     ],
+     "closed_c1e3": [
+      101.3,
+      18.5
+     ],
+     "closed_c2e1": [
+      70.3,
+      18.5
+     ],
+     "closed_c2e2": [
+      75.3,
+      17.0
+     ],
+     "closed_c2e3": [
+      50.0,
+      14.7
+     ],
+     "closed_final": [
+      249.3,
+      35.7
+     ],
+     "pilot1_exp1": [
+      90.1,
+      36.0
+     ],
+     "pilot1_exp2": [
+      103.3,
+      36.2
+     ],
+     "s1_open_exp1": [
+      64.7,
+      18.2
+     ],
+     "s1_open_exp2": [
+      0.9,
+      6.1
+     ],
+     "s1_open_exp3": [
+      548.3,
+      124.9
+     ],
+     "s1_fixed_exp1": [
+      109.8,
+      26.8
+     ],
+     "s1_fixed_exp2": [
+      93.3,
+      26.8
+     ],
+     "s1_fixed_exp3": [
+      155.4,
+      28.8
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 1669.5,
+    "se": 115.1,
+    "per_study": {
+     "mayn_demberg_2022": [
+      34.7,
+      13.6
+     ],
+     "mayn_demberg_2023": [
+      -14.4,
+      10.9
+     ],
+     "mayn_demberg_2026": [
+      -2.4,
+      8.4
+     ],
+     "pragmods_prior": [
+      100.9,
+      50.4
+     ],
+     "pragmods_trials": [
+      49.5,
+      31.8
+     ],
+     "sikos_2021": [
+      38.9,
+      15.9
+     ],
+     "closed_c0e1": [
+      59.1,
+      16.3
+     ],
+     "closed_c0e2": [
+      61.0,
+      15.9
+     ],
+     "closed_c0e3": [
+      39.0,
+      13.7
+     ],
+     "closed_c1e1": [
+      65.9,
+      20.4
+     ],
+     "closed_c1e2": [
+      73.8,
+      15.9
+     ],
+     "closed_c1e3": [
+      101.3,
+      18.5
+     ],
+     "closed_c2e1": [
+      70.3,
+      18.5
+     ],
+     "closed_c2e2": [
+      75.3,
+      17.0
+     ],
+     "closed_c2e3": [
+      50.0,
+      14.7
+     ],
+     "closed_final": [
+      249.3,
+      35.7
+     ],
+     "pilot1_exp1": [
+      90.1,
+      36.0
+     ],
+     "pilot1_exp2": [
+      103.3,
+      36.2
+     ],
+     "s1_open_exp1": [
+      64.7,
+      18.2
+     ],
+     "s1_open_exp2": [
+      0.9,
+      6.1
+     ],
+     "s1_fixed_exp1": [
+      109.8,
+      26.8
+     ],
+     "s1_fixed_exp2": [
+      93.3,
+      26.8
+     ],
+     "s1_fixed_exp3": [
+      155.4,
+      28.8
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": 1410.5,
+    "se": 101.4,
+    "per_study": {
+     "mayn_demberg_2022": [
+      34.7,
+      13.6
+     ],
+     "mayn_demberg_2023": [
+      -14.4,
+      10.9
+     ],
+     "mayn_demberg_2026": [
+      -2.4,
+      8.4
+     ],
+     "pragmods_prior": [
+      100.9,
+      50.4
+     ],
+     "pragmods_trials": [
+      49.5,
+      31.8
+     ],
+     "sikos_2021": [
+      38.9,
+      15.9
+     ],
+     "closed_c0e1": [
+      59.1,
+      16.3
+     ],
+     "closed_c0e2": [
+      61.0,
+      15.9
+     ],
+     "closed_c0e3": [
+      39.0,
+      13.7
+     ],
+     "closed_c1e1": [
+      65.9,
+      20.4
+     ],
+     "closed_c1e2": [
+      73.8,
+      15.9
+     ],
+     "closed_c1e3": [
+      101.3,
+      18.5
+     ],
+     "closed_c2e1": [
+      70.3,
+      18.5
+     ],
+     "closed_c2e2": [
+      75.3,
+      17.0
+     ],
+     "closed_c2e3": [
+      50.0,
+      14.7
+     ],
+     "closed_final": [
+      249.3,
+      35.7
+     ],
+     "s1_fixed_exp1": [
+      109.8,
+      26.8
+     ],
+     "s1_fixed_exp2": [
+      93.3,
+      26.8
+     ],
+     "s1_fixed_exp3": [
+      155.4,
+      28.8
+     ]
+    }
+   }
+  },
+  "grid_d1_nosal_bool_nocost": {
+   "all": {
+    "diff": 4545.1,
+    "se": 241.3,
+    "per_study": {
+     "mayn_demberg_2022": [
+      98.4,
+      32.4
+     ],
+     "mayn_demberg_2023": [
+      2.0,
+      24.8
+     ],
+     "mayn_demberg_2026": [
+      80.6,
+      34.4
+     ],
+     "pragmods_prior": [
+      109.5,
+      49.0
+     ],
+     "pragmods_trials": [
+      103.1,
+      38.1
+     ],
+     "sikos_2021": [
+      329.9,
+      85.6
+     ],
+     "closed_c0e1": [
+      147.0,
+      35.5
+     ],
+     "closed_c0e2": [
+      143.1,
+      33.8
+     ],
+     "closed_c0e3": [
+      105.0,
+      26.8
+     ],
+     "closed_c1e1": [
+      111.4,
+      33.5
+     ],
+     "closed_c1e2": [
+      145.7,
+      31.7
+     ],
+     "closed_c1e3": [
+      167.7,
+      31.4
+     ],
+     "closed_c2e1": [
+      125.8,
+      31.7
+     ],
+     "closed_c2e2": [
+      151.4,
+      32.6
+     ],
+     "closed_c2e3": [
+      113.2,
+      27.5
+     ],
+     "closed_final": [
+      757.4,
+      87.1
+     ],
+     "pilot1_exp1": [
+      85.4,
+      34.9
+     ],
+     "pilot1_exp2": [
+      197.0,
+      57.1
+     ],
+     "s1_open_exp1": [
+      83.9,
+      31.3
+     ],
+     "s1_open_exp2": [
+      43.7,
+      22.2
+     ],
+     "s1_open_exp3": [
+      390.4,
+      88.1
+     ],
+     "s1_fixed_exp1": [
+      283.4,
+      53.2
+     ],
+     "s1_fixed_exp2": [
+      409.9,
+      68.2
+     ],
+     "s1_fixed_exp3": [
+      360.3,
+      79.6
+     ]
+    }
+   },
+   "no_production": {
+    "diff": 4154.8,
+    "se": 224.6,
+    "per_study": {
+     "mayn_demberg_2022": [
+      98.4,
+      32.4
+     ],
+     "mayn_demberg_2023": [
+      2.0,
+      24.8
+     ],
+     "mayn_demberg_2026": [
+      80.6,
+      34.4
+     ],
+     "pragmods_prior": [
+      109.5,
+      49.0
+     ],
+     "pragmods_trials": [
+      103.1,
+      38.1
+     ],
+     "sikos_2021": [
+      329.9,
+      85.6
+     ],
+     "closed_c0e1": [
+      147.0,
+      35.5
+     ],
+     "closed_c0e2": [
+      143.1,
+      33.8
+     ],
+     "closed_c0e3": [
+      105.0,
+      26.8
+     ],
+     "closed_c1e1": [
+      111.4,
+      33.5
+     ],
+     "closed_c1e2": [
+      145.7,
+      31.7
+     ],
+     "closed_c1e3": [
+      167.7,
+      31.4
+     ],
+     "closed_c2e1": [
+      125.8,
+      31.7
+     ],
+     "closed_c2e2": [
+      151.4,
+      32.6
+     ],
+     "closed_c2e3": [
+      113.2,
+      27.5
+     ],
+     "closed_final": [
+      757.4,
+      87.1
+     ],
+     "pilot1_exp1": [
+      85.4,
+      34.9
+     ],
+     "pilot1_exp2": [
+      197.0,
+      57.1
+     ],
+     "s1_open_exp1": [
+      83.9,
+      31.3
+     ],
+     "s1_open_exp2": [
+      43.7,
+      22.2
+     ],
+     "s1_fixed_exp1": [
+      283.4,
+      53.2
+     ],
+     "s1_fixed_exp2": [
+      409.9,
+      68.2
+     ],
+     "s1_fixed_exp3": [
+      360.3,
+      79.6
+     ]
+    }
+   },
+   "choice_only": {
+    "diff": 3744.8,
+    "se": 210.9,
+    "per_study": {
+     "mayn_demberg_2022": [
+      98.4,
+      32.4
+     ],
+     "mayn_demberg_2023": [
+      2.0,
+      24.8
+     ],
+     "mayn_demberg_2026": [
+      80.6,
+      34.4
+     ],
+     "pragmods_prior": [
+      109.5,
+      49.0
+     ],
+     "pragmods_trials": [
+      103.1,
+      38.1
+     ],
+     "sikos_2021": [
+      329.9,
+      85.6
+     ],
+     "closed_c0e1": [
+      147.0,
+      35.5
+     ],
+     "closed_c0e2": [
+      143.1,
+      33.8
+     ],
+     "closed_c0e3": [
+      105.0,
+      26.8
+     ],
+     "closed_c1e1": [
+      111.4,
+      33.5
+     ],
+     "closed_c1e2": [
+      145.7,
+      31.7
+     ],
+     "closed_c1e3": [
+      167.7,
+      31.4
+     ],
+     "closed_c2e1": [
+      125.8,
+      31.7
+     ],
+     "closed_c2e2": [
+      151.4,
+      32.6
+     ],
+     "closed_c2e3": [
+      113.2,
+      27.5
+     ],
+     "closed_final": [
+      757.4,
+      87.1
+     ],
+     "s1_fixed_exp1": [
+      283.4,
+      53.2
+     ],
+     "s1_fixed_exp2": [
+      409.9,
+      68.2
+     ],
+     "s1_fixed_exp3": [
+      360.3,
+      79.6
+     ]
+    }
+   }
+  }
+ }
+}

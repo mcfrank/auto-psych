@@ -1,0 +1,16 @@
+{
+ "name": "challenge_similar_crowd_noisy_speaker",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 5.3098,
+   "noise": 0.4279,
+   "blur": 0.2373,
+   "w_singleton": 0.9266,
+   "w_distinct": 0.6394,
+   "w_richest": 0.8582,
+   "w_valence": 1.0795
+  }
+ },
+ "seconds": 85.83538150787354,
+ "total": -18900.158722400665
+}

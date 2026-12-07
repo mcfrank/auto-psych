@@ -1,0 +1,10 @@
+{
+ "name": "grid_d1_nosal_bool_nocost",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 0.2093
+  }
+ },
+ "seconds": 44.599061489105225,
+ "total": -18899.00871026516
+}

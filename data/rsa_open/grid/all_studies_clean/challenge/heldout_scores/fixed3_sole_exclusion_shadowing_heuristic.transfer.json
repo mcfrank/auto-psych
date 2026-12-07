@@ -1,0 +1,10 @@
+{
+ "name": "fixed3_sole_exclusion_shadowing_heuristic",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "w_crowd": 1.1604
+  }
+ },
+ "seconds": 63.861058473587036,
+ "total": -19414.844574213028
+}

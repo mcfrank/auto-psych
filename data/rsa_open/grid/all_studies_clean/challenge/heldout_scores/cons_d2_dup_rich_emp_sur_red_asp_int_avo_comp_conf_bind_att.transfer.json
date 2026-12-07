@@ -1,0 +1,24 @@
+{
+ "name": "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 1.4799,
+   "w_dup": 0.4981,
+   "w_features": -0.0225,
+   "w_extreme": -0.0928,
+   "w_empty": 0.3261,
+   "w_surprisal": 0.2741,
+   "w_redundancy": 0.4107,
+   "p_aspect": 0.0553,
+   "w_interior": 0.3305,
+   "c_avoid": -0.4968,
+   "w_competition": 0.1324,
+   "lambda_sim": 0.1651,
+   "w_binding": 0.0,
+   "logit_p_attend": 4.5911,
+   "w_load": 1.6319
+  }
+ },
+ "seconds": 86.06702661514282,
+ "total": -19294.68858253956
+}

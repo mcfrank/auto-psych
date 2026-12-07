@@ -1,0 +1,11 @@
+{
+ "name": "grid_d1_lstsingleton_bool_nocost",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 0.7866,
+   "w_salience": 1.152
+  }
+ },
+ "seconds": 50.17393779754639,
+ "total": -18899.766699552536
+}

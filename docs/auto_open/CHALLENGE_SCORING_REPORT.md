@@ -25,6 +25,17 @@ not converged, below the entry and below `closed_c0e3`; they change nothing here
 - **Its Halstead volume is 4,188.** That is 11% below `closed_c1e2` (4,727), a third of `closed_c0e3`, `cons_d2`,
   `fixed2` and `fixed3` (11,257-13,838), and 1.8 times the best grid theory (2,371).
 
+**Second seed: which fit counts (rule fixed 2026-12-07 10:40 PT, before any second-seed result existed).**
+The PI asked for second-seed refits of the three flagged theories that matter for the challenge comparison:
+`closed_c0e3`, `cons_d2` and `fixed3` (job 55035160, sampler seed 1, the same folds, corpus, settings and theory
+files; `scripts/rsa/challenge/sherlock/seed1.sbatch`, code c6e15cd). When this rule was committed the three fits had run
+about 40 minutes and none had finished. For each of the three:
+- **if the seed-1 fit converges** (the clean refit's gate, in all five folds), it counts: its scores replace seed 0's
+  in every table and in the entry's margins, and the seed-0 fit is reported beside it;
+- **if it does not converge**, both fits are reported and seed 0's scores stay the ones that count.
+(Seed 0 converged for none of the three, so the case of two converged fits cannot arise.) The rule was proposed by
+the driver session for `closed_c0e3` and passed on by the PI; it is applied unchanged, and to all three.
+
 ## C1. Hash and gate check
 
 - The submission's sha256 matches `49d205f0…`.
@@ -196,6 +207,10 @@ asymmetry that the entry was designed with every study and every other theory in
 - **On Sherlock (`$SCRATCH/auto-psych/refits_1203/`):**
   - `clean_analysis.json`: every number in C3 and in `RSA_GRID_CLEAN_REPORT.md`, written by `clean_analysis.py`;
   - `se_new.json`: the entry's margins over `closed_c0e1` and `closed_c0e2` with SEs (`se_new.py`);
+- **Committed copies:** `data/rsa_open/grid/all_studies_clean/challenge/` holds `pairwise_differences.json` (the
+  entry's differences in C3 with their SEs, pooled, per study and per subset), `heldout_compare.json` (C4's table) and
+  `heldout_scores/` (C4's per-trial scores on `pilot1_exp3`, one `.npz` per theory, and each trial's design unit). The
+  scripts are in `scripts/rsa/challenge/sherlock/` (README there).
   - `heldout/` (the transfer scores and `heldout_compare.json`);
   - the build script `heldout_build.py`.
   - Not committed: `corpus_heldout.json` holds the unlicensed trials.

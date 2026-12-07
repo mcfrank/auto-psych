@@ -1,0 +1,18 @@
+{
+ "name": "closed_c1e2_contrastive_extremity_noisy_speaker",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 5.6394,
+   "epsilon": 0.3054,
+   "lambda_sim": 0.2833,
+   "w_singleton": 0.5916,
+   "w_distinct": 0.1165,
+   "w_features": 0.1578,
+   "w_extremity": 0.0351,
+   "w_color": 0.5679,
+   "w_familiar": 1.4144
+  }
+ },
+ "seconds": 60.35665702819824,
+ "total": -18899.5230756402
+}

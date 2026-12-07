@@ -97,9 +97,11 @@ Not converged: a fold above 0.1% divergent transitions, R-hat above 1.05, or bul
   - `grid_d3_shrfc_graded` loses 316 nats in total against its converged November fit, with column swings up to
     213. `grid_d3_shrfc_bool` moves up to 77 on a column.
   - Treat the flagged scores as lower bounds of unknown tightness.
-- **No refit was run:** the handoff says to report a failing fit's problems and stop. If the PI wants these settled,
-  a second seed for `closed_c0e3`, `fixed3` and `cons_d2` is about a day on the owner node. A second seed would not
-  plausibly fix `closed_c0e1` or `closed_c0e2`, whose chains disagree everywhere.
+- **Second seed, running.** The handoff says to report a failing fit's problems and stop; the PI then asked
+  (2026-12-07) for second-seed refits of `closed_c0e3`, `fixed3` and `cons_d2`. A second seed would not plausibly fix
+  `closed_c0e1` or `closed_c0e2`, whose chains disagree everywhere, so they were not refit. Which fit counts was fixed
+  before any result existed: the seed-1 fit if it converges in all five folds, otherwise both are reported and seed
+  0's scores stay (`CHALLENGE_SCORING_REPORT.md`, above C1, has the rule in full).
 
 ## 3. What changed and what did not
 

@@ -1,0 +1,18 @@
+{
+ "name": "challenge_control_c1e2_own_speaker",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 4.8513,
+   "epsilon": 0.2716,
+   "lambda_sim": 0.2139,
+   "w_singleton": 0.6501,
+   "w_distinct": 0.1421,
+   "w_features": 0.1418,
+   "w_extremity": 0.0546,
+   "w_color": 0.5683,
+   "w_familiar": 1.4608
+  }
+ },
+ "seconds": 88.2062177658081,
+ "total": -18899.96194911003
+}

@@ -1,0 +1,11 @@
+{
+ "name": "fixed2_contrastive_anchor_decision_l2",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 0.3799,
+   "w_dec": 0.8175
+  }
+ },
+ "seconds": 77.52923846244812,
+ "total": -19179.586686372757
+}

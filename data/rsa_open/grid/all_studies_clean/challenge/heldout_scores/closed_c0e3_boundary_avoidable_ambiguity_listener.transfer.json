@@ -1,0 +1,25 @@
+{
+ "name": "closed_c0e3_boundary_avoidable_ambiguity_listener",
+ "theory_params_without_block": {
+  "pilot1_exp3": {
+   "alpha": 0.9621,
+   "w_interior": 0.5939,
+   "c_avoid": -0.195,
+   "logit_p_base": 4.732,
+   "w_load": -0.902,
+   "w_popout": 1.0002,
+   "w_candidate": -0.4691,
+   "logit_p_outlier": -3.9057,
+   "w_inhibit_leak": -1.0612,
+   "w_typical": -0.4394,
+   "w_singleton": 0.6703,
+   "w_distinct": 0.0124,
+   "w_features": 0.3075,
+   "w_valence": 0.9906,
+   "w_color": 0.5101,
+   "w_confusion": 1.1956
+  }
+ },
+ "seconds": 94.22362852096558,
+ "total": -19641.258457422256
+}
