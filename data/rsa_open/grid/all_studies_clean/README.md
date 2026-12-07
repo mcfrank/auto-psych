@@ -1,4 +1,4 @@
-# RSA grid on every study: the clean refit (2026-12-06, provisional)
+# RSA grid on every study: the clean refit (2026-12-07, provisional)
 
 Written by Claude Opus 5.5 from the Sherlock run of `docs/auto_open/HANDOFF_auto_rsa_refits.md` (R2-R3) and
 `HANDOFF_challenge_scoring.md` (C2-C3); not reviewed by a person. Exploratory. The write-ups are
@@ -12,9 +12,9 @@ comparison with fix A had finished; A then failed its third test, so the rule wo
 
 - **What is here:**
   - the 36 grid theories;
-  - 28 of the 31 seed and discovered theories (`closed_c0e1`, `closed_c0e2` and `closed_c1e3` are still fitting);
+  - 30 of the 31 seed and discovered theories (`closed_c1e3` is still fitting);
   - the challenge entry and its control.
-- **Convergence:** 55 of 64 converge, plus both challenge fits. The nine that do not are listed in the report (§2) and
+- **Convergence:** 55 of 66 converge, plus both challenge fits. The eleven that do not are listed in the report (§2) and
   flagged in their json.
 - **Files:**
   - `grid_report.{md,json}`: each theory against plain RSA (`grid_d1_nosal_bool_nocost`), pooled and per study with

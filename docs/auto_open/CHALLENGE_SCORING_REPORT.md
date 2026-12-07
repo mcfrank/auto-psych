@@ -1,9 +1,10 @@
-# Scoring the challenge entry on Sherlock (2026-12-06, provisional)
+# Scoring the challenge entry on Sherlock (2026-12-07, provisional)
 
 Written by Claude Opus 5.5 from the Sherlock run of `HANDOFF_challenge_scoring.md` (C1-C4); not reviewed by a person.
 The entry and the challenge are described in `CHALLENGE.md`. The clean refit it is scored against is in
-`RSA_GRID_CLEAN_REPORT.md`. **Provisional:** three closed theories (`closed_c0e1`, `closed_c0e2`, `closed_c1e3`) are
-still fitting, and any of them could change "the best other theory".
+`RSA_GRID_CLEAN_REPORT.md`. **Provisional:** one closed theory (`closed_c1e3`) is still fitting
+(by 2026-12-11), and it could change "the best other theory". `closed_c0e1` and `closed_c0e2` finished on 2026-12-07,
+not converged, below the entry and below `closed_c0e3`; they change nothing here.
 
 **Bottom line.**
 - **By the challenge's measure the entry passes: it has the highest pooled score in the clean table.** It scores
@@ -53,8 +54,15 @@ still fitting, and any of them could change "the best other theory".
 | `cons_d2_dup_rich_…` (superset) | +3,879 | no (2 of 5 folds) |
 | `fixed2_contrastive_anchor_decision_l2` | +3,787 | yes |
 | `closed_c1e2_contrastive_extremity_noisy_speaker` | +3,786 | yes |
+| `closed_c0e2_prototype_typicality_bounded_listener` | +3,657 | **no** (all 5 folds) |
 | `fixed3_sole_exclusion_shadowing_heuristic` | +3,150 | no (1 of 5 folds) |
+| `closed_c0e1_candidate_load_codability_listener` | +2,370 | **no** (all 5 folds) |
 | `grid_d1_lstsingleton_bool_nocost` (best grid) | +2,327 | yes |
+
+**The two closed theories that finished last** are not in the table below. The entry leads `closed_c0e2` by 889
+(SE 151) on all columns, 254 (90) without production and 142 (63) on the choice-only blocks. It leads `closed_c0e1`
+by 2,175 (268), 1,459 (242) and 414 (76). Neither fit converged in any fold, so these margins say little about the
+theories (`RSA_GRID_CLEAN_REPORT.md` §2 and §4).
 
 **The cloud session's estimate** was +4,461 for the entry on 22 columns, against +3,743 (superset), +3,722
 (`closed_c1e2`) and +3,613 (`fixed2`). The official scores are close to those estimates on every theory.
@@ -187,6 +195,7 @@ asymmetry that the entry was designed with every study and every other theory in
 - **Theory jsons, per-trial scores, report and page:** `data/rsa_open/grid/all_studies_clean/`.
 - **On Sherlock (`$SCRATCH/auto-psych/refits_1203/`):**
   - `clean_analysis.json`: every number in C3 and in `RSA_GRID_CLEAN_REPORT.md`, written by `clean_analysis.py`;
+  - `se_new.json`: the entry's margins over `closed_c0e1` and `closed_c0e2` with SEs (`se_new.py`);
   - `heldout/` (the transfer scores and `heldout_compare.json`);
   - the build script `heldout_build.py`.
   - Not committed: `corpus_heldout.json` holds the unlicensed trials.
