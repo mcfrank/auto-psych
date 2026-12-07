@@ -11,7 +11,8 @@ licences, figure scripts) belongs to auto-rsa itself and is never touched.
 What it does, and refuses:
 - copies a curated list of sources (`RULES`), leaving out per-person trial-order files, participant lists, agent
   token logs and agent-activity reports (`EXCLUDED_NAMES`), and every simulated rehearsal or smoke run (not listed);
-- writes the 36 grid theories from `src.rsa_open.grid` and the results pages' data as `bundle.json`;
+- writes the 36 grid theories from `src.rsa_open.grid` and the results pages' data as `bundle.json` (`PAGES`: the
+  literature grid, the November all-studies fit, and the December clean refit that also scores the challenge entry);
 - redacts e-mail addresses and Prolific ids (24 hexadecimal characters) from every text file outside `data/live/`
   (the shared trial data have their own checked de-identification, `scripts/rsa/share_trials.py`);
 - then scans the result and raises on any e-mail address, any Prolific-like id outside `data/live/`, any file over
@@ -77,6 +78,14 @@ RULES = [
     ("data/rsa_open/live_v2/literature_refit", "results/open/stage1_literature_refit"),
     ("data/rsa_open/grid/literature", "results/grid/literature"),
     ("data/rsa_open/grid/all_studies", "results/grid/all_studies"),
+    # the December refit of every theory with pilot 1 experiment 2's second measure dropped (fix B), which also scores
+    # the challenge entry and its control; the paper's figures read this one
+    ("data/rsa_open/grid/all_studies_clean", "results/grid/all_studies_clean"),
+    # the challenge: a theory written by Claude (the cloud session) with every study and theory in view (PI 2026-12-04).
+    # The whole record (every variant tried, its local score, the local checks), and the two scored files as theories.
+    ("data/rsa_open/challenge", "runs/challenge"),
+    ("data/rsa_open/challenge/submission", "theories/challenge/submission"),
+    ("data/rsa_open/challenge/control", "theories/challenge/control"),
     # the decision logs, registrations and reports
     ("docs/auto_rsa", "docs/closed"),
     ("docs/auto_open", "docs/open"),
@@ -98,11 +107,13 @@ RULES = [
     ("scripts/rsa/open_compute_checks/discovered_set.py",
      "reference_code/scripts/rsa/open_compute_checks/discovered_set.py"),
     ("scripts/rsa/share_trials.py", "reference_code/scripts/rsa/share_trials.py"),
+    ("scripts/rsa/challenge", "reference_code/scripts/rsa/challenge"),
     # the results page's template (figure scripts in auto-rsa render it)
     ("scripts/rsa/open_compute_checks/grid_viz_page.html", "figures/templates/grid_viz_page.html"),
 ]
 PAGES = {"results/grid/literature/grid_viz.html": "results/grid/literature/bundle.json",
-         "results/grid/all_studies/grid_viz.html": "results/grid/all_studies/bundle.json"}
+         "results/grid/all_studies/grid_viz.html": "results/grid/all_studies/bundle.json",
+         "results/grid/all_studies_clean/grid_viz.html": "results/grid/all_studies_clean/bundle.json"}
 OWNED = ["data", "theories", "runs", "results", "docs", "reference_code", "figures/templates", "EXPORT.json"]
 EXCLUDED_NAMES = {
     "trial_lists.json",      # per-person trial orders (the shared trial data record each trial's display)
