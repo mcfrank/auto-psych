@@ -1,0 +1,986 @@
+{
+ "closed_c0e3_boundary_avoidable_ambiguity_listener": {
+  "seed0": {
+   "converged": false,
+   "folds_converged": [
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "hours": 15.19,
+   "pooled_over_rsa": 4104.3,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 159.2,
+    "mayn_demberg_2023": 109.3,
+    "mayn_demberg_2026": 130.7,
+    "pragmods_prior": 112.5,
+    "pragmods_trials": 178.2,
+    "sikos_2021": 215.8,
+    "closed_c0e1": 158.8,
+    "closed_c0e2": 139.5,
+    "closed_c0e3": 110.9,
+    "closed_c1e1": 103.1,
+    "closed_c1e2": 149.1,
+    "closed_c1e3": 181.5,
+    "closed_c2e1": 119.6,
+    "closed_c2e2": 159.2,
+    "closed_c2e3": 120.4,
+    "closed_final": 748.1,
+    "pilot1_exp1": -39.0,
+    "pilot1_exp2": 202.9,
+    "s1_open_exp1": 124.3,
+    "s1_open_exp2": -172.6,
+    "s1_open_exp3": 76.0,
+    "s1_fixed_exp1": 256.3,
+    "s1_fixed_exp2": 392.5,
+    "s1_fixed_exp3": 368.0
+   },
+   "entry_minus": {
+    "all": [
+     440.9,
+     175.5
+    ],
+    "no_production": [
+     126.6,
+     144.6
+    ],
+    "choice_only": [
+     -167.8,
+     71.7
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     -60.8,
+     16.0
+    ],
+    "mayn_demberg_2023": [
+     -107.2,
+     13.9
+    ],
+    "mayn_demberg_2026": [
+     -50.1,
+     17.7
+    ],
+    "pragmods_prior": [
+     -3.0,
+     19.4
+    ],
+    "pragmods_trials": [
+     -75.1,
+     25.8
+    ],
+    "sikos_2021": [
+     114.0,
+     31.5
+    ],
+    "closed_c0e1": [
+     -11.8,
+     9.0
+    ],
+    "closed_c0e2": [
+     3.6,
+     11.4
+    ],
+    "closed_c0e3": [
+     -5.9,
+     14.9
+    ],
+    "closed_c1e1": [
+     8.3,
+     8.4
+    ],
+    "closed_c1e2": [
+     -3.4,
+     8.1
+    ],
+    "closed_c1e3": [
+     -13.8,
+     10.7
+    ],
+    "closed_c2e1": [
+     6.2,
+     8.9
+    ],
+    "closed_c2e2": [
+     -7.8,
+     8.9
+    ],
+    "closed_c2e3": [
+     -7.2,
+     7.9
+    ],
+    "closed_final": [
+     9.2,
+     22.6
+    ],
+    "pilot1_exp1": [
+     124.4,
+     47.7
+    ],
+    "pilot1_exp2": [
+     -5.9,
+     20.8
+    ],
+    "s1_open_exp1": [
+     -40.4,
+     30.5
+    ],
+    "s1_open_exp2": [
+     216.3,
+     110.2
+    ],
+    "s1_open_exp3": [
+     314.3,
+     99.5
+    ],
+    "s1_fixed_exp1": [
+     27.2,
+     22.8
+    ],
+    "s1_fixed_exp2": [
+     17.4,
+     17.1
+    ],
+    "s1_fixed_exp3": [
+     -7.7,
+     10.6
+    ]
+   }
+  },
+  "seed1": {
+   "converged": false,
+   "folds_converged": [
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "hours": 5.89,
+   "pooled_over_rsa": 4097.8,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 160.2,
+    "mayn_demberg_2023": 109.8,
+    "mayn_demberg_2026": 132.7,
+    "pragmods_prior": 113.0,
+    "pragmods_trials": 180.8,
+    "sikos_2021": 211.1,
+    "closed_c0e1": 156.0,
+    "closed_c0e2": 141.5,
+    "closed_c0e3": 108.8,
+    "closed_c1e1": 101.1,
+    "closed_c1e2": 147.4,
+    "closed_c1e3": 179.9,
+    "closed_c2e1": 119.5,
+    "closed_c2e2": 156.0,
+    "closed_c2e3": 121.5,
+    "closed_final": 745.0,
+    "pilot1_exp1": -56.8,
+    "pilot1_exp2": 203.7,
+    "s1_open_exp1": 127.4,
+    "s1_open_exp2": -197.9,
+    "s1_open_exp3": 122.7,
+    "s1_fixed_exp1": 256.4,
+    "s1_fixed_exp2": 389.6,
+    "s1_fixed_exp3": 368.4
+   },
+   "entry_minus": {
+    "all": [
+     447.2,
+     180.2
+    ],
+    "no_production": [
+     179.6,
+     153.0
+    ],
+    "choice_only": [
+     -153.9,
+     72.9
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     -61.8,
+     16.1
+    ],
+    "mayn_demberg_2023": [
+     -107.8,
+     13.9
+    ],
+    "mayn_demberg_2026": [
+     -52.1,
+     18.3
+    ],
+    "pragmods_prior": [
+     -3.5,
+     19.3
+    ],
+    "pragmods_trials": [
+     -77.7,
+     25.8
+    ],
+    "sikos_2021": [
+     118.7,
+     32.5
+    ],
+    "closed_c0e1": [
+     -9.0,
+     9.2
+    ],
+    "closed_c0e2": [
+     1.6,
+     10.9
+    ],
+    "closed_c0e3": [
+     -3.8,
+     15.4
+    ],
+    "closed_c1e1": [
+     10.4,
+     9.3
+    ],
+    "closed_c1e2": [
+     -1.7,
+     8.5
+    ],
+    "closed_c1e3": [
+     -12.2,
+     11.0
+    ],
+    "closed_c2e1": [
+     6.3,
+     8.8
+    ],
+    "closed_c2e2": [
+     -4.6,
+     9.6
+    ],
+    "closed_c2e3": [
+     -8.3,
+     8.0
+    ],
+    "closed_final": [
+     12.3,
+     23.8
+    ],
+    "pilot1_exp1": [
+     142.2,
+     49.4
+    ],
+    "pilot1_exp2": [
+     -6.7,
+     20.9
+    ],
+    "s1_open_exp1": [
+     -43.5,
+     29.9
+    ],
+    "s1_open_exp2": [
+     241.6,
+     119.6
+    ],
+    "s1_open_exp3": [
+     267.7,
+     95.3
+    ],
+    "s1_fixed_exp1": [
+     27.1,
+     22.4
+    ],
+    "s1_fixed_exp2": [
+     20.3,
+     17.2
+    ],
+    "s1_fixed_exp3": [
+     -8.1,
+     11.0
+    ]
+   }
+  },
+  "seed1_minus_seed0_per_study": {
+   "mayn_demberg_2022": 1.0,
+   "mayn_demberg_2023": 0.5,
+   "mayn_demberg_2026": 2.0,
+   "pragmods_prior": 0.5,
+   "pragmods_trials": 2.6,
+   "sikos_2021": -4.7,
+   "closed_c0e1": -2.8,
+   "closed_c0e2": 2.0,
+   "closed_c0e3": -2.1,
+   "closed_c1e1": -2.0,
+   "closed_c1e2": -1.7,
+   "closed_c1e3": -1.6,
+   "closed_c2e1": -0.1,
+   "closed_c2e2": -3.2,
+   "closed_c2e3": 1.1,
+   "closed_final": -3.1,
+   "pilot1_exp1": -17.8,
+   "pilot1_exp2": 0.8,
+   "s1_open_exp1": 3.1,
+   "s1_open_exp2": -25.3,
+   "s1_open_exp3": 46.7,
+   "s1_fixed_exp1": 0.1,
+   "s1_fixed_exp2": -2.9,
+   "s1_fixed_exp3": 0.4
+  }
+ },
+ "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": {
+  "seed0": {
+   "converged": false,
+   "folds_converged": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "hours": 6.89,
+   "pooled_over_rsa": 3879.4,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 69.0,
+    "mayn_demberg_2023": 10.2,
+    "mayn_demberg_2026": 95.5,
+    "pragmods_prior": 16.3,
+    "pragmods_trials": 127.9,
+    "sikos_2021": 227.5,
+    "closed_c0e1": 144.8,
+    "closed_c0e2": 142.3,
+    "closed_c0e3": 111.3,
+    "closed_c1e1": 100.0,
+    "closed_c1e2": 147.2,
+    "closed_c1e3": 180.3,
+    "closed_c2e1": 111.7,
+    "closed_c2e2": 138.6,
+    "closed_c2e3": 110.9,
+    "closed_final": 712.9,
+    "pilot1_exp1": 73.1,
+    "pilot1_exp2": 191.0,
+    "s1_open_exp1": 84.7,
+    "s1_open_exp2": 41.9,
+    "s1_open_exp3": 53.3,
+    "s1_fixed_exp1": 252.8,
+    "s1_fixed_exp2": 381.8,
+    "s1_fixed_exp3": 354.4
+   },
+   "entry_minus": {
+    "all": [
+     665.8,
+     126.7
+    ],
+    "no_production": [
+     328.7,
+     93.6
+    ],
+    "choice_only": [
+     309.3,
+     82.2
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     29.4,
+     12.1
+    ],
+    "mayn_demberg_2023": [
+     -8.2,
+     10.6
+    ],
+    "mayn_demberg_2026": [
+     -14.9,
+     6.4
+    ],
+    "pragmods_prior": [
+     93.3,
+     51.7
+    ],
+    "pragmods_trials": [
+     -24.8,
+     22.6
+    ],
+    "sikos_2021": [
+     102.3,
+     31.3
+    ],
+    "closed_c0e1": [
+     2.1,
+     7.7
+    ],
+    "closed_c0e2": [
+     0.8,
+     9.6
+    ],
+    "closed_c0e3": [
+     -6.3,
+     13.6
+    ],
+    "closed_c1e1": [
+     11.5,
+     8.7
+    ],
+    "closed_c1e2": [
+     -1.5,
+     7.1
+    ],
+    "closed_c1e3": [
+     -12.7,
+     10.7
+    ],
+    "closed_c2e1": [
+     14.2,
+     10.3
+    ],
+    "closed_c2e2": [
+     12.8,
+     11.2
+    ],
+    "closed_c2e3": [
+     2.2,
+     9.9
+    ],
+    "closed_final": [
+     44.5,
+     21.5
+    ],
+    "pilot1_exp1": [
+     12.3,
+     11.7
+    ],
+    "pilot1_exp2": [
+     6.0,
+     17.8
+    ],
+    "s1_open_exp1": [
+     -0.8,
+     32.4
+    ],
+    "s1_open_exp2": [
+     1.8,
+     22.4
+    ],
+    "s1_open_exp3": [
+     337.1,
+     85.3
+    ],
+    "s1_fixed_exp1": [
+     30.7,
+     21.9
+    ],
+    "s1_fixed_exp2": [
+     28.1,
+     16.3
+    ],
+    "s1_fixed_exp3": [
+     5.9,
+     13.5
+    ]
+   }
+  },
+  "seed1": {
+   "converged": false,
+   "folds_converged": [
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hours": 23.91,
+   "pooled_over_rsa": 3824.8,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 70.3,
+    "mayn_demberg_2023": 10.9,
+    "mayn_demberg_2026": 94.1,
+    "pragmods_prior": 16.8,
+    "pragmods_trials": 127.3,
+    "sikos_2021": 224.2,
+    "closed_c0e1": 144.9,
+    "closed_c0e2": 143.4,
+    "closed_c0e3": 111.6,
+    "closed_c1e1": 101.1,
+    "closed_c1e2": 147.5,
+    "closed_c1e3": 181.6,
+    "closed_c2e1": 113.6,
+    "closed_c2e2": 137.5,
+    "closed_c2e3": 109.7,
+    "closed_final": 709.9,
+    "pilot1_exp1": 74.0,
+    "pilot1_exp2": 190.2,
+    "s1_open_exp1": 86.4,
+    "s1_open_exp2": 35.0,
+    "s1_open_exp3": 10.4,
+    "s1_fixed_exp1": 248.8,
+    "s1_fixed_exp2": 380.0,
+    "s1_fixed_exp3": 355.6
+   },
+   "entry_minus": {
+    "all": [
+     720.4,
+     130.4
+    ],
+    "no_production": [
+     340.4,
+     93.7
+    ],
+    "choice_only": [
+     316.0,
+     82.1
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     28.1,
+     11.4
+    ],
+    "mayn_demberg_2023": [
+     -8.9,
+     10.3
+    ],
+    "mayn_demberg_2026": [
+     -13.5,
+     5.9
+    ],
+    "pragmods_prior": [
+     92.8,
+     50.7
+    ],
+    "pragmods_trials": [
+     -24.2,
+     22.5
+    ],
+    "sikos_2021": [
+     105.7,
+     32.2
+    ],
+    "closed_c0e1": [
+     2.1,
+     7.9
+    ],
+    "closed_c0e2": [
+     -0.3,
+     9.5
+    ],
+    "closed_c0e3": [
+     -6.6,
+     13.5
+    ],
+    "closed_c1e1": [
+     10.4,
+     8.7
+    ],
+    "closed_c1e2": [
+     -1.8,
+     7.1
+    ],
+    "closed_c1e3": [
+     -13.9,
+     10.4
+    ],
+    "closed_c2e1": [
+     12.2,
+     10.3
+    ],
+    "closed_c2e2": [
+     13.8,
+     11.6
+    ],
+    "closed_c2e3": [
+     3.5,
+     10.1
+    ],
+    "closed_final": [
+     47.4,
+     21.7
+    ],
+    "pilot1_exp1": [
+     11.4,
+     11.7
+    ],
+    "pilot1_exp2": [
+     6.8,
+     18.2
+    ],
+    "s1_open_exp1": [
+     -2.5,
+     33.2
+    ],
+    "s1_open_exp2": [
+     8.7,
+     21.8
+    ],
+    "s1_open_exp3": [
+     380.0,
+     90.8
+    ],
+    "s1_fixed_exp1": [
+     34.6,
+     22.1
+    ],
+    "s1_fixed_exp2": [
+     29.9,
+     17.3
+    ],
+    "s1_fixed_exp3": [
+     4.7,
+     13.2
+    ]
+   }
+  },
+  "seed1_minus_seed0_per_study": {
+   "mayn_demberg_2022": 1.3,
+   "mayn_demberg_2023": 0.7,
+   "mayn_demberg_2026": -1.4,
+   "pragmods_prior": 0.5,
+   "pragmods_trials": -0.6,
+   "sikos_2021": -3.3,
+   "closed_c0e1": 0.1,
+   "closed_c0e2": 1.1,
+   "closed_c0e3": 0.3,
+   "closed_c1e1": 1.1,
+   "closed_c1e2": 0.3,
+   "closed_c1e3": 1.3,
+   "closed_c2e1": 1.9,
+   "closed_c2e2": -1.1,
+   "closed_c2e3": -1.2,
+   "closed_final": -3.0,
+   "pilot1_exp1": 0.9,
+   "pilot1_exp2": -0.8,
+   "s1_open_exp1": 1.7,
+   "s1_open_exp2": -6.9,
+   "s1_open_exp3": -42.9,
+   "s1_fixed_exp1": -4.0,
+   "s1_fixed_exp2": -1.8,
+   "s1_fixed_exp3": 1.2
+  }
+ },
+ "fixed3_sole_exclusion_shadowing_heuristic": {
+  "seed0": {
+   "converged": false,
+   "folds_converged": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "hours": 22.91,
+   "pooled_over_rsa": 3149.4,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 227.0,
+    "mayn_demberg_2023": 33.1,
+    "mayn_demberg_2026": -48.7,
+    "pragmods_prior": 134.8,
+    "pragmods_trials": 183.5,
+    "sikos_2021": 298.0,
+    "closed_c0e1": 168.6,
+    "closed_c0e2": 139.6,
+    "closed_c0e3": 140.2,
+    "closed_c1e1": 107.7,
+    "closed_c1e2": 164.9,
+    "closed_c1e3": 176.8,
+    "closed_c2e1": 147.5,
+    "closed_c2e2": 169.9,
+    "closed_c2e3": 135.8,
+    "closed_final": 836.8,
+    "pilot1_exp1": -447.7,
+    "pilot1_exp2": 182.7,
+    "s1_open_exp1": 137.0,
+    "s1_open_exp2": -529.8,
+    "s1_open_exp3": -494.0,
+    "s1_fixed_exp1": 354.3,
+    "s1_fixed_exp2": 458.4,
+    "s1_fixed_exp3": 473.0
+   },
+   "entry_minus": {
+    "all": [
+     1395.7,
+     373.9
+    ],
+    "no_production": [
+     511.3,
+     343.8
+    ],
+    "choice_only": [
+     -556.5,
+     100.7
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     -128.6,
+     22.2
+    ],
+    "mayn_demberg_2023": [
+     -31.0,
+     26.3
+    ],
+    "mayn_demberg_2026": [
+     129.3,
+     55.9
+    ],
+    "pragmods_prior": [
+     -25.3,
+     19.3
+    ],
+    "pragmods_trials": [
+     -80.4,
+     41.3
+    ],
+    "sikos_2021": [
+     31.8,
+     11.9
+    ],
+    "closed_c0e1": [
+     -21.6,
+     11.7
+    ],
+    "closed_c0e2": [
+     3.5,
+     13.0
+    ],
+    "closed_c0e3": [
+     -35.3,
+     11.4
+    ],
+    "closed_c1e1": [
+     3.7,
+     8.5
+    ],
+    "closed_c1e2": [
+     -19.2,
+     12.5
+    ],
+    "closed_c1e3": [
+     -9.2,
+     13.3
+    ],
+    "closed_c2e1": [
+     -21.6,
+     7.6
+    ],
+    "closed_c2e2": [
+     -18.5,
+     15.3
+    ],
+    "closed_c2e3": [
+     -22.6,
+     7.9
+    ],
+    "closed_final": [
+     -79.5,
+     29.5
+    ],
+    "pilot1_exp1": [
+     533.1,
+     206.2
+    ],
+    "pilot1_exp2": [
+     14.3,
+     33.3
+    ],
+    "s1_open_exp1": [
+     -53.0,
+     27.6
+    ],
+    "s1_open_exp2": [
+     573.5,
+     252.3
+    ],
+    "s1_open_exp3": [
+     884.4,
+     146.9
+    ],
+    "s1_fixed_exp1": [
+     -70.8,
+     22.4
+    ],
+    "s1_fixed_exp2": [
+     -48.5,
+     22.8
+    ],
+    "s1_fixed_exp3": [
+     -112.7,
+     22.6
+    ]
+   }
+  },
+  "seed1": {
+   "converged": true,
+   "folds_converged": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "hours": 1.47,
+   "pooled_over_rsa": 3294.0,
+   "per_study_over_rsa": {
+    "mayn_demberg_2022": 224.9,
+    "mayn_demberg_2023": 39.1,
+    "mayn_demberg_2026": -23.0,
+    "pragmods_prior": 135.9,
+    "pragmods_trials": 175.6,
+    "sikos_2021": 313.2,
+    "closed_c0e1": 170.9,
+    "closed_c0e2": 143.0,
+    "closed_c0e3": 140.6,
+    "closed_c1e1": 110.8,
+    "closed_c1e2": 168.4,
+    "closed_c1e3": 182.2,
+    "closed_c2e1": 148.2,
+    "closed_c2e2": 172.9,
+    "closed_c2e3": 138.1,
+    "closed_final": 847.9,
+    "pilot1_exp1": -436.8,
+    "pilot1_exp2": 195.7,
+    "s1_open_exp1": 168.0,
+    "s1_open_exp2": -539.4,
+    "s1_open_exp3": -489.5,
+    "s1_fixed_exp1": 364.6,
+    "s1_fixed_exp2": 459.9,
+    "s1_fixed_exp3": 482.8
+   },
+   "entry_minus": {
+    "all": [
+     1251.3,
+     384.9
+    ],
+    "no_production": [
+     371.4,
+     353.5
+    ],
+    "choice_only": [
+     -651.2,
+     95.1
+    ]
+   },
+   "entry_minus_per_study": {
+    "mayn_demberg_2022": [
+     -126.6,
+     20.5
+    ],
+    "mayn_demberg_2023": [
+     -37.1,
+     24.6
+    ],
+    "mayn_demberg_2026": [
+     103.6,
+     52.3
+    ],
+    "pragmods_prior": [
+     -26.4,
+     19.2
+    ],
+    "pragmods_trials": [
+     -72.5,
+     39.7
+    ],
+    "sikos_2021": [
+     16.6,
+     9.2
+    ],
+    "closed_c0e1": [
+     -23.9,
+     11.4
+    ],
+    "closed_c0e2": [
+     0.1,
+     13.2
+    ],
+    "closed_c0e3": [
+     -35.6,
+     11.1
+    ],
+    "closed_c1e1": [
+     0.7,
+     8.6
+    ],
+    "closed_c1e2": [
+     -22.7,
+     12.1
+    ],
+    "closed_c1e3": [
+     -14.5,
+     13.7
+    ],
+    "closed_c2e1": [
+     -22.4,
+     7.4
+    ],
+    "closed_c2e2": [
+     -21.6,
+     15.1
+    ],
+    "closed_c2e3": [
+     -24.9,
+     7.8
+    ],
+    "closed_final": [
+     -90.5,
+     28.9
+    ],
+    "pilot1_exp1": [
+     522.2,
+     207.3
+    ],
+    "pilot1_exp2": [
+     1.3,
+     32.2
+    ],
+    "s1_open_exp1": [
+     -84.1,
+     24.8
+    ],
+    "s1_open_exp2": [
+     583.1,
+     267.0
+    ],
+    "s1_open_exp3": [
+     879.9,
+     152.4
+    ],
+    "s1_fixed_exp1": [
+     -81.1,
+     18.9
+    ],
+    "s1_fixed_exp2": [
+     -50.0,
+     21.2
+    ],
+    "s1_fixed_exp3": [
+     -122.5,
+     20.6
+    ]
+   }
+  },
+  "seed1_minus_seed0_per_study": {
+   "mayn_demberg_2022": -2.1,
+   "mayn_demberg_2023": 6.0,
+   "mayn_demberg_2026": 25.7,
+   "pragmods_prior": 1.1,
+   "pragmods_trials": -7.9,
+   "sikos_2021": 15.2,
+   "closed_c0e1": 2.3,
+   "closed_c0e2": 3.4,
+   "closed_c0e3": 0.4,
+   "closed_c1e1": 3.1,
+   "closed_c1e2": 3.5,
+   "closed_c1e3": 5.4,
+   "closed_c2e1": 0.7,
+   "closed_c2e2": 3.0,
+   "closed_c2e3": 2.3,
+   "closed_final": 11.1,
+   "pilot1_exp1": 10.9,
+   "pilot1_exp2": 13.0,
+   "s1_open_exp1": 31.0,
+   "s1_open_exp2": -9.6,
+   "s1_open_exp3": 4.5,
+   "s1_fixed_exp1": 10.3,
+   "s1_fixed_exp2": 1.5,
+   "s1_fixed_exp3": 9.8
+  }
+ }
+}

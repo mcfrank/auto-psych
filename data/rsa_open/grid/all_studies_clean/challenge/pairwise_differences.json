@@ -1,6 +1,17 @@
 {
  "entry": "challenge_similar_crowd_noisy_speaker",
- "what": "entry minus each theory, summed out-of-fold log predictive density (nats) on the clean refit (fix B corpus, grouped 5-fold CV, 4 chains x 1,000 + 1,000, sampler seed 0)",
+ "what": "entry minus each theory, summed out-of-fold log predictive density (nats) on the clean refit (fix B corpus, grouped 5-fold CV, 4 chains x 1,000 + 1,000); sampler seed 0, except theories whose seed-1 refit converged, which count at seed 1 (the second-seed rule, CHALLENGE_SCORING_REPORT.md)",
+ "fits_dir": "fits_counted",
+ "seed": {
+  "closed_c0e3_boundary_avoidable_ambiguity_listener": 0,
+  "closed_c1e2_contrastive_extremity_noisy_speaker": 0,
+  "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": 0,
+  "fixed2_contrastive_anchor_decision_l2": 0,
+  "fixed3_sole_exclusion_shadowing_heuristic": 1,
+  "challenge_control_c1e2_own_speaker": 0,
+  "grid_d1_lstsingleton_bool_nocost": 0,
+  "grid_d1_nosal_bool_nocost": 0
+ },
  "se": "per study: unit-clustered SE of the per-trial differences (src.models.clustered_se.cluster_dse); pooled rows combine studies as independent (square root of the summed variances)",
  "subsets": {
   "all": "all 24 study columns",
@@ -12,7 +23,7 @@
   "closed_c1e2_contrastive_extremity_noisy_speaker": true,
   "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": false,
   "fixed2_contrastive_anchor_decision_l2": true,
-  "fixed3_sole_exclusion_shadowing_heuristic": false,
+  "fixed3_sole_exclusion_shadowing_heuristic": true,
   "challenge_control_c1e2_own_speaker": true,
   "grid_d1_lstsingleton_bool_nocost": true,
   "grid_d1_nosal_bool_nocost": true
@@ -23,7 +34,7 @@
   "closed_c1e2_contrastive_extremity_noisy_speaker": 3786.3,
   "cons_d2_dup_rich_emp_sur_red_asp_int_avo_comp_conf_bind_att": 3879.3,
   "fixed2_contrastive_anchor_decision_l2": 3786.9,
-  "fixed3_sole_exclusion_shadowing_heuristic": 3149.5,
+  "fixed3_sole_exclusion_shadowing_heuristic": 3293.8,
   "challenge_control_c1e2_own_speaker": 4217.9,
   "grid_d1_lstsingleton_bool_nocost": 2327.3,
   "grid_d1_nosal_bool_nocost": 0.0
@@ -1169,284 +1180,284 @@
   },
   "fixed3_sole_exclusion_shadowing_heuristic": {
    "all": {
-    "diff": 1395.7,
-    "se": 373.9,
+    "diff": 1251.3,
+    "se": 384.9,
     "per_study": {
      "mayn_demberg_2022": [
-      -128.6,
-      22.2
+      -126.6,
+      20.5
      ],
      "mayn_demberg_2023": [
-      -31.0,
-      26.3
+      -37.1,
+      24.6
      ],
      "mayn_demberg_2026": [
-      129.3,
-      55.9
+      103.6,
+      52.3
      ],
      "pragmods_prior": [
-      -25.3,
-      19.3
+      -26.4,
+      19.2
      ],
      "pragmods_trials": [
-      -80.4,
-      41.3
+      -72.5,
+      39.7
      ],
      "sikos_2021": [
-      31.8,
-      11.9
+      16.6,
+      9.2
      ],
      "closed_c0e1": [
-      -21.6,
-      11.7
-     ],
-     "closed_c0e2": [
-      3.5,
-      13.0
-     ],
-     "closed_c0e3": [
-      -35.3,
+      -23.9,
       11.4
      ],
+     "closed_c0e2": [
+      0.1,
+      13.2
+     ],
+     "closed_c0e3": [
+      -35.6,
+      11.1
+     ],
      "closed_c1e1": [
-      3.7,
-      8.5
+      0.7,
+      8.6
      ],
      "closed_c1e2": [
-      -19.2,
-      12.5
+      -22.7,
+      12.1
      ],
      "closed_c1e3": [
-      -9.2,
-      13.3
+      -14.5,
+      13.7
      ],
      "closed_c2e1": [
-      -21.6,
-      7.6
+      -22.4,
+      7.4
      ],
      "closed_c2e2": [
-      -18.5,
-      15.3
+      -21.6,
+      15.1
      ],
      "closed_c2e3": [
-      -22.6,
-      7.9
+      -24.9,
+      7.8
      ],
      "closed_final": [
-      -79.5,
-      29.5
+      -90.5,
+      28.9
      ],
      "pilot1_exp1": [
-      533.1,
-      206.2
+      522.2,
+      207.3
      ],
      "pilot1_exp2": [
-      14.3,
-      33.3
+      1.3,
+      32.2
      ],
      "s1_open_exp1": [
-      -53.0,
-      27.6
+      -84.1,
+      24.8
      ],
      "s1_open_exp2": [
-      573.5,
-      252.3
+      583.1,
+      267.0
      ],
      "s1_open_exp3": [
-      884.4,
-      146.9
+      879.9,
+      152.4
      ],
      "s1_fixed_exp1": [
-      -70.8,
-      22.4
+      -81.1,
+      18.9
      ],
      "s1_fixed_exp2": [
-      -48.5,
-      22.8
+      -50.0,
+      21.2
      ],
      "s1_fixed_exp3": [
-      -112.7,
-      22.6
+      -122.5,
+      20.6
      ]
     }
    },
    "no_production": {
-    "diff": 511.3,
-    "se": 343.8,
+    "diff": 371.4,
+    "se": 353.5,
     "per_study": {
      "mayn_demberg_2022": [
-      -128.6,
-      22.2
+      -126.6,
+      20.5
      ],
      "mayn_demberg_2023": [
-      -31.0,
-      26.3
+      -37.1,
+      24.6
      ],
      "mayn_demberg_2026": [
-      129.3,
-      55.9
+      103.6,
+      52.3
      ],
      "pragmods_prior": [
-      -25.3,
-      19.3
+      -26.4,
+      19.2
      ],
      "pragmods_trials": [
-      -80.4,
-      41.3
+      -72.5,
+      39.7
      ],
      "sikos_2021": [
-      31.8,
-      11.9
+      16.6,
+      9.2
      ],
      "closed_c0e1": [
-      -21.6,
-      11.7
-     ],
-     "closed_c0e2": [
-      3.5,
-      13.0
-     ],
-     "closed_c0e3": [
-      -35.3,
+      -23.9,
       11.4
      ],
+     "closed_c0e2": [
+      0.1,
+      13.2
+     ],
+     "closed_c0e3": [
+      -35.6,
+      11.1
+     ],
      "closed_c1e1": [
-      3.7,
-      8.5
+      0.7,
+      8.6
      ],
      "closed_c1e2": [
-      -19.2,
-      12.5
+      -22.7,
+      12.1
      ],
      "closed_c1e3": [
-      -9.2,
-      13.3
+      -14.5,
+      13.7
      ],
      "closed_c2e1": [
-      -21.6,
-      7.6
+      -22.4,
+      7.4
      ],
      "closed_c2e2": [
-      -18.5,
-      15.3
+      -21.6,
+      15.1
      ],
      "closed_c2e3": [
-      -22.6,
-      7.9
+      -24.9,
+      7.8
      ],
      "closed_final": [
-      -79.5,
-      29.5
+      -90.5,
+      28.9
      ],
      "pilot1_exp1": [
-      533.1,
-      206.2
+      522.2,
+      207.3
      ],
      "pilot1_exp2": [
-      14.3,
-      33.3
+      1.3,
+      32.2
      ],
      "s1_open_exp1": [
-      -53.0,
-      27.6
+      -84.1,
+      24.8
      ],
      "s1_open_exp2": [
-      573.5,
-      252.3
+      583.1,
+      267.0
      ],
      "s1_fixed_exp1": [
-      -70.8,
-      22.4
+      -81.1,
+      18.9
      ],
      "s1_fixed_exp2": [
-      -48.5,
-      22.8
+      -50.0,
+      21.2
      ],
      "s1_fixed_exp3": [
-      -112.7,
-      22.6
+      -122.5,
+      20.6
      ]
     }
    },
    "choice_only": {
-    "diff": -556.5,
-    "se": 100.7,
+    "diff": -651.2,
+    "se": 95.1,
     "per_study": {
      "mayn_demberg_2022": [
-      -128.6,
-      22.2
+      -126.6,
+      20.5
      ],
      "mayn_demberg_2023": [
-      -31.0,
-      26.3
+      -37.1,
+      24.6
      ],
      "mayn_demberg_2026": [
-      129.3,
-      55.9
+      103.6,
+      52.3
      ],
      "pragmods_prior": [
-      -25.3,
-      19.3
+      -26.4,
+      19.2
      ],
      "pragmods_trials": [
-      -80.4,
-      41.3
+      -72.5,
+      39.7
      ],
      "sikos_2021": [
-      31.8,
-      11.9
+      16.6,
+      9.2
      ],
      "closed_c0e1": [
-      -21.6,
-      11.7
-     ],
-     "closed_c0e2": [
-      3.5,
-      13.0
-     ],
-     "closed_c0e3": [
-      -35.3,
+      -23.9,
       11.4
      ],
+     "closed_c0e2": [
+      0.1,
+      13.2
+     ],
+     "closed_c0e3": [
+      -35.6,
+      11.1
+     ],
      "closed_c1e1": [
-      3.7,
-      8.5
+      0.7,
+      8.6
      ],
      "closed_c1e2": [
-      -19.2,
-      12.5
+      -22.7,
+      12.1
      ],
      "closed_c1e3": [
-      -9.2,
-      13.3
+      -14.5,
+      13.7
      ],
      "closed_c2e1": [
-      -21.6,
-      7.6
+      -22.4,
+      7.4
      ],
      "closed_c2e2": [
-      -18.5,
-      15.3
+      -21.6,
+      15.1
      ],
      "closed_c2e3": [
-      -22.6,
-      7.9
+      -24.9,
+      7.8
      ],
      "closed_final": [
-      -79.5,
-      29.5
+      -90.5,
+      28.9
      ],
      "s1_fixed_exp1": [
-      -70.8,
-      22.4
+      -81.1,
+      18.9
      ],
      "s1_fixed_exp2": [
-      -48.5,
-      22.8
+      -50.0,
+      21.2
      ],
      "s1_fixed_exp3": [
-      -112.7,
-      22.6
+      -122.5,
+      20.6
      ]
     }
    }

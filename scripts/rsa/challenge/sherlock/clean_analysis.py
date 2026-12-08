@@ -1,5 +1,5 @@
 """Numbers for RSA_GRID_CLEAN_REPORT.md and the challenge scoring report (aggregates only; no unit names).
-Run from repo_challenge: python clean_analysis.py <WD> <nov_dir>"""
+Run from repo_challenge: python clean_analysis.py <WD> <nov_dir> [<fits dir name> <output name>]"""
 import sys, json, glob, os
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,9 @@ from src.models.clustered_se import cluster_dse
 from src.rsa_open.loop.fitting import read_corpus
 from src.rsa_open.complexity import measure
 
-WD = Path(sys.argv[1]); NOV = Path(sys.argv[2]); fits = WD / "fits_clean"
+WD = Path(sys.argv[1]); NOV = Path(sys.argv[2])
+fits = WD / (sys.argv[3] if len(sys.argv) > 3 else "fits_clean")  # fits_counted: the second-seed rule applied
+OUT = WD / (sys.argv[4] if len(sys.argv) > 4 else "clean_analysis.json")
 blocks = read_corpus(WD / "corpus_drop2.json")
 ENTRY, CONTROL, REF = "challenge_similar_crowd_noisy_speaker", "challenge_control_c1e2_own_speaker", "grid_d1_nosal_bool_nocost"
 names = sorted(p.stem for p in fits.glob("*.npz"))
@@ -87,7 +89,8 @@ for n in dict.fromkeys(targets + ["closed_c0e3_boundary_avoidable_ambiguity_list
     cx[n] = {k: (round(v) if isinstance(v, float) else v) for k, v in measure(f.read_text()).items()}
 cx[ENTRY] = {k: (round(v) if isinstance(v, float) else v) for k, v in measure((Path(paths[ENTRY]) / f"{ENTRY}.py").read_text()).items()}
 out["complexity"] = cx
-json.dump(out, open(WD / "clean_analysis.json", "w"), indent=1)
+out["fits_dir"] = fits.name
+json.dump(out, open(OUT, "w"), indent=1)
 print("best_other", best_other, "best_grid", best_grid)
 for t, v in out["entry_minus"].items():
     print(t[:45], "all", v["all"]["diff"], v["all"]["se"], "| noprod", v["no_production"]["diff"], v["no_production"]["se"],

@@ -1,4 +1,4 @@
-# The clean refit of the all-studies grid (2026-12-07, provisional)
+# The clean refit of the all-studies grid (2026-12-08, provisional)
 
 Written by Claude Opus 5.5 from the Sherlock run of `HANDOFF_auto_rsa_refits.md` (R1-R3); not reviewed by a person.
 **Exploratory**, like `RSA_GRID_REPORT.md`, which this is written against. **Provisional:** one of the four closed
@@ -6,9 +6,10 @@ theories that timed out in November (`closed_c1e3`) is still fitting on the owne
 Everything else here is final. The challenge entry's scoring is in `CHALLENGE_SCORING_REPORT.md`.
 
 **Bottom line.**
-- **Convergence: 55 of 66 fits converge now, against 28 of 63 in November.** 32 of the 36 grid fits and 23 of the 30
-  seed and discovered fits converge. (The two challenge fits converge too and are not counted here.)
-- **The 11 failures look different from November's.** In 8 of them one chain of the four is stuck in one or more folds,
+- **Convergence: 56 of 66 fits converge now, against 28 of 63 in November.** 32 of the 36 grid fits and 24 of the 30
+  seed and discovered fits converge. (The two challenge fits converge too and are not counted here.) That counts
+  `fixed3` at its second seed, whose refit converged; the second seed did not fix `closed_c0e3` or `cons_d2` (§2).
+- **The 10 failures look different from November's.** In 7 of them one chain of the four is stuck in one or more folds,
   and nearly every parameter is stuck with it: the theory's own and several studies' links. That is not one nuisance
   link. `grid_d0_lstfc_bool` is a two-parameter bimodality. `closed_c0e1` and `closed_c0e2` fail worst: in every
   fold the chains disagree on nearly every parameter (R-hat up to 4.3, bulk ESS 4).
@@ -17,7 +18,7 @@ Everything else here is final. The challenge entry's scoring is in `CHALLENGE_SC
     +2,318).
   - Every axis contrast keeps its sign.
   - The campaigns' leading theories keep their order within a few nats.
-- **With `pilot1_exp2` left out, the clean scores equal November's** within 3 nats for each of the 23 theories
+- **With `pilot1_exp2` left out, the clean scores equal November's** within 3 nats for each of the 24 theories
   converged in both runs. So fix B changed that one study's column and the fitting, nothing else.
 - **New:** three of the four November timeouts have finished, none converged. `closed_c0e3` (15 hours) scores
   +4,104, above every other seed and discovered theory. `closed_c0e1` (63 hours) and `closed_c0e2` (58 hours) score
@@ -45,13 +46,17 @@ Everything else here is final. The challenge entry's scoring is in `CHALLENGE_SC
   - 24 tasks ran on the lab's owner node (`mcfrank`).
   - To finish by Monday, 45 tasks were moved to `normal`, on older sh02 nodes (35) and sh04 nodes (10), with a 2-day
     limit and requeue. That includes both challenge fits.
-  - The code and seed are the same, and nothing ran on the preemptible `owners` partition. But floating-point results
+  - The code and seed are the same (the three second-seed refits ran on the owner node, at seed 1), and nothing ran
+    on the preemptible `owners` partition. But floating-point results
     differ across CPU types, so a chain that gets stuck on one machine might not on another.
 - **Committed** in `data/rsa_open/grid/all_studies_clean/`:
   - `grid_report.{md,json}` and `grid_viz.html`;
   - one `<theory>.json` per fit, now with every fold's convergence problems and posterior summaries;
   - `per_trial/` (README there): Mayn & Demberg 2022 and 2023 as per-unit sums only. The export check passed: totals
     match the fits to 0.0001 nats, and no unit label looks like a participant id.
+  - `second_seed/`: the second-seed records and `compare_seeds.json` (§2); `challenge/`: the entry's pairwise
+    differences and the held-out test (`CHALLENGE_SCORING_REPORT.md`).
+  - `fixed3` is committed at seed 1 (the report, page, its json and per-trial scores), every other theory at seed 0.
 
 ## 2. Convergence
 
@@ -60,17 +65,16 @@ Not converged: a fold above 0.1% divergent transitions, R-hat above 1.05, or bul
 | | November | clean |
 |---|---|---|
 | grid | 12 of 36 converged | **32 of 36** |
-| seed and discovered | 16 of 27 (4 timed out) | **23 of 30** (1 still fitting) |
+| seed and discovered | 16 of 27 (4 timed out) | **24 of 30** (1 still fitting; `fixed3` at seed 1) |
 | flagged in November, converged now | | 32 |
-| converged in November, flagged now | | 5 (`closed_c2e3`, `cons_d2`, `fixed3`, `grid_d3_shrfc_bool`, `grid_d3_shrfc_graded`) |
+| converged in November, flagged now | | 4 (`closed_c2e3`, `cons_d2`, `grid_d3_shrfc_bool`, `grid_d3_shrfc_graded`) |
 
-**The eleven fits that do not converge:**
+**The ten fits that do not converge** (seed 0; `closed_c0e3` and `cons_d2` also failed at seed 1, below):
 
 | theory | hours (Nov) | failing folds | what is stuck |
 |---|---|---|---|
 | `closed_c0e1_candidate_load_codability_listener` | 62.6 (timed out) | all 5 | all 38 in every fold; R-hat 2.6-4.3, ESS 4-5 |
 | `closed_c0e2_prototype_typicality_bounded_listener` | 57.5 (timed out) | all 5 | all 40 in folds 0-3, 27 in fold 4; R-hat 1.7-4.3, ESS 4-6 |
-| `fixed3_sole_exclusion_shadowing_heuristic` | 22.9 (1.9) | 3 | all 27 parameters; R-hat 1.59, ESS 7 |
 | `closed_c0e3_boundary_avoidable_ambiguity_listener` | 15.2 (timed out) | 0, 2, 3 | 27-33 of 42 parameters |
 | `cons_d2_dup_rich_…` (superset) | 6.9 (15.3) | 1, 3 | 23-24 of 41 |
 | `closed_c2e3_competition_endpoint_binding_lapse_l2` | 5.1 (11.2) | 0 | 38 of 39; 1,000 of 4,000 transitions divergent |
@@ -84,7 +88,7 @@ Not converged: a fold above 0.1% divergent transitions, R-hat above 1.05, or bul
   divergent transitions in a fold, that chain diverges on every step.
 - **R-hat near 4 with ESS 4** (`closed_c0e1`, `closed_c0e2`) means the four chains sit in different places, not one
   chain apart from three. Nothing in those fits is identified. They are the slowest fits of the run, near three days.
-- **In the next eight, the stuck chain takes almost everything with it:**
+- **In the next seven, the stuck chain takes almost everything with it:**
   - the theory's own parameters (`alpha`, and e.g. `c_avoid`, `lambda_sim`);
   - links in several blocks: `lapse@E`, `lapse@closed`, `kappa@pilot1_exp1`, `center@s1_open_exp2`.
   - That is the same failure as fix A's third test. So the November diagnosis (one stuck nuisance link in
@@ -92,16 +96,33 @@ Not converged: a fold above 0.1% divergent transitions, R-hat above 1.05, or bul
 - **`grid_d0_lstfc_bool_nocost`** looks like a genuine second mode in two parameters of one block. It is the same in
   every fold and fits in 1.4 hours.
 - **What a failure costs in score varies:**
-  - `fixed3` and `cons_d2` score within 30 and 19 nats of their converged November fits on every study column (131
-    and 40 in total without `pilot1_exp2`). One stuck chain in one fold barely moved them.
+  - `fixed3`'s stuck seed-0 fit scored 145 nats below its converged seed-1 fit, spread over many columns (none more
+    than 31). `cons_d2` scores within 19 nats of its converged November fit on every column (40 in total without
+    `pilot1_exp2`).
   - `grid_d3_shrfc_graded` loses 316 nats in total against its converged November fit, with column swings up to
     213. `grid_d3_shrfc_bool` moves up to 77 on a column.
   - Treat the flagged scores as lower bounds of unknown tightness.
-- **Second seed, running.** The handoff says to report a failing fit's problems and stop; the PI then asked
-  (2026-12-07) for second-seed refits of `closed_c0e3`, `fixed3` and `cons_d2`. A second seed would not plausibly fix
-  `closed_c0e1` or `closed_c0e2`, whose chains disagree everywhere, so they were not refit. Which fit counts was fixed
-  before any result existed: the seed-1 fit if it converges in all five folds, otherwise both are reported and seed
-  0's scores stay (`CHALLENGE_SCORING_REPORT.md`, above C1, has the rule in full).
+- **Second seed.** The handoff says to report a failing fit's problems and stop; the PI then asked (2026-12-07) for
+  second-seed refits of `closed_c0e3`, `fixed3` and `cons_d2` (sampler seed 1, the same folds and everything else).
+  `closed_c0e1` and `closed_c0e2`, whose chains disagree everywhere, were not refit. Which fit counts was fixed before
+  any result existed: the seed-1 fit if it converges in all five folds, otherwise both are reported and seed 0's
+  scores stay (`CHALLENGE_SCORING_REPORT.md`, above C1).
+
+  | theory | seed 0: folds failing, hours, score | seed 1: folds failing, hours, score | counts |
+  |---|---|---|---|
+  | `fixed3` | 3; 22.9 h; +3,149 | **none**; 1.5 h; **+3,294** | seed 1 |
+  | `closed_c0e3` | 0, 2, 3; 15.2 h; +4,104 | 2; 5.9 h; +4,098 | seed 0 |
+  | `cons_d2` | 1, 3; 6.9 h; +3,879 | 0 (all 41 parameters); 23.9 h; +3,825 | seed 0 |
+
+  - **`fixed3` converges at seed 1, in 1.5 hours.** Without `pilot1_exp2` it scores +3,098, the same as its converged
+    November fit (+3,098). So seed 0's stuck chain cost it 145 nats.
+  - **`closed_c0e3` and `cons_d2` get stuck again, in other folds.** Every fold of `cons_d2` converged at one seed or
+    the other; fold 2 of `closed_c0e3` failed at both. A stuck chain looks like chance at the start of sampling on
+    these larger theories, not a fold that cannot be fitted (except perhaps `closed_c0e3`'s fold 2).
+  - **The two seeds' scores barely differ:** 6 nats in total for `closed_c0e3` and 55 for `cons_d2`, most of it on
+    production (`s1_open_exp3`: +47 and −43). Whichever fold the stuck chain sits in, the score moves little.
+  - Per-study scores of both seeds: `data/rsa_open/grid/all_studies_clean/second_seed/compare_seeds.json`; the
+    seed-1 fits' records are in `second_seed/seed1/`, `fixed3`'s seed-0 record in `second_seed/seed0/`.
 
 ## 3. What changed and what did not
 
@@ -116,8 +137,8 @@ Not converged: a fold above 0.1% divergent transitions, R-hat above 1.05, or bul
 | `closed_c0e2_prototype_typicality_bounded_listener` ⚑ | +3,657 | +3,480 | timed out | |
 | `cons_dup_sur_red_asp_int_comp_bind` | +3,626 | +3,430 | +3,645 | +3,460 |
 | `fixed1_prototype_tier_confusion_l2` | +3,389 | +3,189 | +3,397 | +3,188 |
+| `fixed3_sole_exclusion_shadowing_heuristic` (seed 1) | +3,294 | +3,098 | +3,224 | +3,098 |
 | `closed_c1e1_softmax_belief_listener` | +3,278 | +3,104 | +3,288 | +3,103 |
-| `fixed3_sole_exclusion_shadowing_heuristic` ⚑ | +3,150 | +2,967 | +3,224 | +3,098 |
 | `pilot1_e2_attentional_buffer_anchor_sampling` | +3,014 | +2,742 | +3,053 | +2,742 |
 | **`grid_d1_lstsingleton_bool_nocost` (best grid)** | **+2,327** | +2,234 | +2,318 | +2,233 |
 | `open3_complexity_gated_retrieval_decision_l2` | +2,114 | +1,938 | +1,774 | +1,638 |
@@ -132,9 +153,9 @@ The challenge entry (+4,545) and its control (+4,218) are in `CHALLENGE_SCORING_
   - `cons_d2`, `fixed2` and `closed_c1e2` stay within 93 nats of each other. `fixed2` and `closed_c1e2` are 0.6
     apart, as in November (6 apart).
   - `closed_c0e3` enters at the top of the seed and discovered theories, ahead of `cons_d2` by 225.
-  - `fixed3` drops below `closed_c1e1`.
+  - `fixed3` (seed 1) is 16 above `closed_c1e1`; in November it was 64 below.
   - `open3` passes most of the grid's singleton theories.
-- **Theories converged in both runs agree** with `pilot1_exp2` left out, to within 3 nats (23 theories). The changes larger than
+- **Theories converged in both runs agree** with `pilot1_exp2` left out, to within 3 nats (24 theories). The changes larger than
   that are all in theories flagged in one of the two runs. So November's flagged scores were biased low by up to
   500 nats where its fits had failed (`open3`, the depth-3 shared-singleton theories).
 - **Closed chain 2** still loses 13,000-14,000 nats on open pilot 1's bets and nothing comparable elsewhere.
@@ -167,23 +188,23 @@ trails `closed_c0e2` on `closed_c1e1` by 0.1).
 
 | study | best | over plain RSA | November's best | best grid (clean) |
 |---|---|---|---|---|
-| Mayn & Demberg 2022 | `fixed3` ⚑ | +227 | `fixed3` | d2, top singleton, Boolean, +69 |
+| Mayn & Demberg 2022 | `fixed3` | +225 | `fixed3` | d2, top singleton, Boolean, +69 |
 | Mayn & Demberg 2023 | `closed_c0e3` ⚑ | +109 | `open1` | d3, top singleton, Boolean, +19 |
 | Mayn & Demberg 2026 | `closed_c0e3` ⚑ | +131 | `closed_c1e2` | d2, top singleton, Boolean, +85 |
-| pragmods, plain | `fixed3` ⚑ | +184 | `fixed3` | `grid_d3_shrfc_graded` ⚑, +108 |
+| pragmods, plain | `closed_c0e3` ⚑ | +178 | `fixed3` | `grid_d3_shrfc_graded` ⚑, +108 |
 | pragmods, prior manipulated | `pilot1_e2` | +159 | `pilot1_e2` | d1, shared singleton, Boolean, +10 |
 | Sikos 2021 | `fixed2` | +319 | `fixed2` | d2, top singleton, Boolean, +317 |
-| closed chain experiments (9) | `fixed3` on 6, `closed_c0e3`, `cons_dup`, `closed_c0e2` ⚑ on one each | +112 to +182 | `fixed3` on 8 | depths 0-1 singleton, +48 to +101 |
-| closed final | `fixed3` ⚑ | +837 | `fixed3` | d1, top singleton, Boolean, +508 |
+| closed chain experiments (9) | `fixed3` on 7, `cons_dup` and `closed_c0e2` ⚑ on one each | +112 to +182 | `fixed3` on 8 | depths 0-1 singleton, +48 to +101 |
+| closed final | `fixed3` | +848 | `fixed3` | d1, top singleton, Boolean, +508 |
 | pilot 1 exp 1 (bets) | `pilot1_e1` | +255 | `pilot1_e1` | `grid_d3_shrfc_graded` ⚑, +253 |
 | pilot 1 exp 2 (choices only now) | `pilot1_e2` | +272 | `pilot1_e2` | d1, top singleton, graded, +97 |
 | stage 1 open exp 1 | `open3` | +247 | `open1` | d0, top singleton, graded, +40 |
 | stage 1 open exp 2 | a grid theory (d0, top singleton, graded) | +57 | a grid theory | the same |
 | stage 1 open exp 3 (production) | `open3` | +439 | `open3` | d0, no salience (literal listener), +346 |
-| stage 1 fixed exp 1-3 | `fixed3` ⚑ | +354 to +473 | `fixed3` | d0, top singleton, graded, +208 to +325 |
+| stage 1 fixed exp 1-3 | `fixed3` | +365 to +483 | `fixed3` | d0, top singleton, graded, +208 to +325 |
 
-- **`fixed3` is still the best theory on 12 of the 24 columns** (14 in November), although its fit is flagged now.
-- **`closed_c0e3` takes Mayn & Demberg 2023 and 2026 and one closed experiment.**
+- **`fixed3` is still the best theory on 12 of the 24 columns** (14 in November).
+- **`closed_c0e3` takes Mayn & Demberg 2023 and 2026 and pragmods plain.**
 - **The grid's best on pragmods and on the bets is a flagged fit** (`grid_d3_shrfc_graded`), whose stuck chain lifts
   those columns while sinking others. Read those two cells with care.
 
@@ -229,11 +250,13 @@ Fit hours from each theory's json.
 | grid, depth 1 | 10 | 2.3 / 2.9 / 20.0 | 2.5 / 3.8 | 1.5 / 3.0 / 14.4 |
 | grid, depth 2 | 10 | 2.7 / 2.9 / 4.2 | 2.9 / 4.2 | 1.8 / 2.7 / 15.5 |
 | grid, depth 3 | 10 | 1.7 / 3.0 / 25.0 | 2.8 / 4.2 | 1.9 / 3.3 / 31.9 |
-| seed and discovered | 30 | 1.1 / 2.9 / 62.6 | 2.4 / 6.1 | 1.3 / 4.0 / 33.3 |
+| seed and discovered | 30 | 1.1 / 2.8 / 62.6 | 2.2 / 6.1 | 1.3 / 4.0 / 33.3 |
 
 - **No converged fit took longer than 6.1 hours** (`closed_c2e2`). Every fit over 6.1 hours is flagged.
-- **For theories converged in both runs, the clean fit took a median 0.79 of November's time.**
-- Run time is still the cheapest early warning of a stuck chain: five of the eleven flagged fits ran 3.6-12 times
-  their November time. `closed_c0e1` and `closed_c0e2` ran 58-63 hours (November stopped them at 48). The other four
-  (`cons_d2`, `closed_c2e3`, `grid_d0_lstfc_bool` and `closed_c0e3`, which has no November time) do not show it.
+- **For theories converged in both runs, the clean fit took a median 0.81 of November's time** (24 theories).
+- Run time is still the cheapest early warning of a stuck chain. Four of the ten flagged fits ran 3.6-7.7 times their
+  November time, and `fixed3`'s stuck seed-0 fit 12 times (its converged seed-1 fit took 1.5 hours, November 1.9).
+  `closed_c0e1` and `closed_c0e2` ran 58-63 hours (November stopped them at 48). `cons_d2`'s stuck seed-1 fit took 3.5
+  times its seed-0 time. Four flagged fits (`cons_d2` and `closed_c0e3` at seed 0, `closed_c2e3`, `grid_d0_lstfc_bool`)
+  do not show it.
 - The challenge entry took 1.6 hours, its control 2.4.
