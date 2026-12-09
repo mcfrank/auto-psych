@@ -1,14 +1,14 @@
-# Scoring the challenge entry on Sherlock (2026-12-08, provisional)
+# Scoring the challenge entry on Sherlock (2026-12-09)
 
 Written by Claude Opus 5.5 from the Sherlock run of `HANDOFF_challenge_scoring.md` (C1-C4); not reviewed by a person.
 The entry and the challenge are described in `CHALLENGE.md`. The clean refit it is scored against is in
-`RSA_GRID_CLEAN_REPORT.md`. **Provisional:** one closed theory (`closed_c1e3`) is still fitting
-(by 2026-12-11), and it could change "the best other theory". `closed_c0e1` and `closed_c0e2` finished on 2026-12-07,
-not converged, below the entry and below `closed_c0e3`; they change nothing here.
+`RSA_GRID_CLEAN_REPORT.md`. Final: the last fit, `closed_c1e3`, finished on 2026-12-09, not converged, at +2,967
+(the entry is 1,578 ahead). It, `closed_c0e1` and `closed_c0e2` (finished 2026-12-07, not converged) all score
+below the entry and below `closed_c0e3`, and change nothing here.
 
 **Bottom line.**
 - **By the challenge's measure the entry passes: it has the highest pooled score in the clean table.** It scores
-  +4,545 over plain RSA, ahead of every other finished theory.
+  +4,545 over plain RSA, ahead of every other theory.
   - The nearest is `closed_c0e3`, by 441 (SE 176, 2.5 SE). Its fit is flagged as not converged, and a second-seed
     refit failed too, in another fold. But the two seeds score within 6 nats of each other, and the margin over the
     seed-1 fit is 447 (SE 180, 2.5 SE). So the margin is not an artifact of the stuck chain. It is still only 2.5 SE.

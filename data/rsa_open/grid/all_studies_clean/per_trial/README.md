@@ -2,14 +2,14 @@
 
 Written by Claude Opus 5.5; not reviewed by a person.
 
-Out-of-fold log predictive density of every trial, from the clean refit (2026-12-04 to 12-08; fix B, see
+Out-of-fold log predictive density of every trial, from the clean refit (2026-12-04 to 12-09; fix B, see
 `../README.md`; grouped 5-fold CV, 4 chains × 1,000 + 1,000, dense mass, target accept 0.9, seed 0; `fixed3` at seed 1, whose
 refit converged). It covers:
 - the 36 grid theories;
-- 30 of the 31 seed and discovered theories (`closed_c1e3_…` is still fitting);
+- the 31 seed and discovered theories;
 - the challenge entry and its control.
 
-**Ten fits are flagged as not converged** (`docs/auto_open/RSA_GRID_CLEAN_REPORT.md` §2; the flag is in each
+**Eleven fits are flagged as not converged** (`docs/auto_open/RSA_GRID_CLEAN_REPORT.md` §2; the flag is in each
 `../<theory>.json`).
 
 - `index.json.gz`: each block's per-trial study and unit labels (`rsa_grid.py export-scores`).
