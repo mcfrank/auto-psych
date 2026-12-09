@@ -1,0 +1,30 @@
+{
+ "closed_c0e1_candidate_load_codability_listener": {
+  "all": [
+   2175.2,
+   268.4
+  ],
+  "no_production": [
+   1459.4,
+   241.6
+  ],
+  "choice_only": [
+   414.0,
+   75.5
+  ]
+ },
+ "closed_c0e2_prototype_typicality_bounded_listener": {
+  "all": [
+   888.6,
+   151.0
+  ],
+  "no_production": [
+   254.3,
+   90.2
+  ],
+  "choice_only": [
+   141.9,
+   62.8
+  ]
+ }
+}
