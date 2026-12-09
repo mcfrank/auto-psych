@@ -1,0 +1,18 @@
+literature: [/scratch/users/mcfrank/auto-psych/refits_1115/data/literature_all_trials.csv]
+closed:
+  c0e1: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c0e1.csv
+  c0e2: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c0e2.csv
+  c0e3: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c0e3.csv
+  c1e1: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c1e1.csv
+  c1e2: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c1e2.csv
+  c1e3: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c1e3.csv
+  c2e1: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c2e1.csv
+  c2e2: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c2e2.csv
+  c2e3: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/c2e3.csv
+  final: /scratch/users/mcfrank/auto-psych/refits_1115/data/closed/final.csv
+corpora:
+  - {path: /scratch/users/mcfrank/auto-psych/refits_1115/data/pilot1_exp2_corpus.json, prefix: pilot1}
+  - {path: /scratch/users/mcfrank/auto-psych/refits_1115/data/open_exp3_corpus.json, prefix: s1_open}
+  - {path: /scratch/users/mcfrank/auto-psych/refits_1115/data/fixed_exp3_corpus.json, prefix: s1_fixed, merge: true}
+
+drop_second: [pilot1_exp2]
