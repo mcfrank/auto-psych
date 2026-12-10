@@ -2,15 +2,20 @@
 
 Written by Claude (cloud session); not reviewed by a person. For the local session on Sherlock.
 
+**Updated later on 2026-12-10:** the PI decided the two questions the first version left open ("Let's open the
+Redivis and add the corpus"). Steps 4 and 5 are now tasks, and step 5 makes a dataset public.
+
 **Nothing here refits a theory, runs an agent or recruits anyone.** It is one export of scores that already exist,
-three times, and some wording. About an hour of a small interactive job.
+three times, one file copied into the repository, one change of a Redivis dataset's descriptions and access, and
+some wording. About an hour of a small interactive job.
 
 ## What changed
 
 - On 2026-12-10 the author of the two GitHub repositories added CC-BY 4.0 to their READMEs:
   - `sashamayn/refgame_stimuli_methods` (Mayn & Demberg 2023), commit `1cefcf4`;
   - `sashamayn/refgame_cogsci22` (Mayn & Demberg 2022), commit `da9eb84`.
-- The PI decided that their trials can now be committed.
+- The PI decided that their trials can now be committed, and then (the same day) that the clean refit's corpus
+  goes into the repository and that its Redivis archive is made public.
 - The cloud session checked both READMEs, and that the licence commits change no data file: the files at the pinned
   commits (`d7d4aec`, `b3a2b5e`) have the pinned sha256s.
 
@@ -35,6 +40,14 @@ three times, and some wording. About an hour of a small interactive job.
 - `scripts/rsa/export_auto_rsa.py` exports the two CSVs to auto-rsa.
 - Documents: `docs/auto_rsa/DATASETS.md` (a dated update), the data README, `CLAUDE.md`, `data/rsa/README.md`.
   Documents written before 2026-12-10 are left as they were.
+
+- For step 4: `data/rsa_open/grid/corpus/README.md` (the corpus's place and description) and
+  `scripts/rsa/challenge/sherlock/check_corpus.py` (the file is the archived one, it holds only displays, numeric
+  responses and unit labels, and the committed score indexes follow its order). Tested here on a six-trial corpus
+  (`tests/test_rsa_corpus_check.py`), never on the real file.
+- For step 5: `scripts/rsa/challenge/redivis_fits_archive.py` has an `open` command and new public texts
+  (`DESCRIPTION`, `USAGE`, the `corpus` table's description). Tested here against a stand-in for the Redivis client
+  (`tests/test_rsa_redivis_archive.py`), never against Redivis: the cloud session has no token.
 
 The rule itself stays: a source without a licence commits only its pin file, and its scores are exported as
 per-unit sums. No source is one today.
@@ -90,25 +103,89 @@ studies); leave it.
 
 Each of the three `per_trial/README.md` files says the two studies have no licence, describes `E__unit_sums`, and
 says the corpus is not committed because it contains the unlicensed trials. Rewrite those paragraphs for the new
-files. Two more sentences name the old rule and are left for step 4, because they depend on the PI's decisions:
-`data/rsa_open/grid/all_studies_clean/README.md` ("They hold trial-level data of the unlicensed studies: keep the
-dataset private") and the corpus sentence itself. `challenge/README.md` says the pairwise file holds study sums
-only; that stays true.
+files. `challenge/README.md` says the pairwise file holds study sums only; that stays true.
 
-Commit (exports and READMEs) and push to `auto-psych-open`. The cloud session then exports to auto-rsa.
+### 4. Commit the corpus (PI, 2026-12-10)
 
-### 4. Two things for the PI to decide; do neither without being told
+Only `corpus_drop2.json`, the corpus every fit of the clean refit read. Its place and its README are already in
+the repository.
 
-- **The corpus.** `corpus_drop2.json` (and November's corpus) were kept off the repository only because they contain
-  these trials. They could now be committed, if under the export's 50 MB limit, which would let anyone refit a
-  theory from the repository alone. Report each corpus's size.
-- **The Redivis archive.** `mcfrank.rsa_open_clean_refit_fits` is private, and its description
-  (`scripts/rsa/challenge/redivis_fits_archive.py`) says it holds unlicensed trials and must not be shared. The
-  reason no longer holds. Whether to reword it, or make the dataset public, is the PI's call.
+```bash
+C=data/rsa_open/grid/corpus/corpus_drop2.json
+cp "$SCRATCH/auto-psych/refits_1203/corpus_drop2.json" $C
+python scripts/rsa/challenge/sherlock/check_corpus.py $C data/rsa_open/grid/all_studies_clean/redivis_manifest.csv \
+    data/rsa_open/grid/all_studies_clean/per_trial data/rsa_open/grid/all_studies/per_trial
+```
+
+Expected: 44,776,722 bytes, md5 `1b8f44f9e1bc6c760a769078914c36e5`, 123,153 trials in 8 blocks, four `ok` lines
+and `ALL OK`. The check passes against a score index made before or after step 2. (November's export is listed
+too: its corpus differs from this one only in `pilot1_exp2`'s second measure, so its index is in this order.)
+
+If any line says `FAIL`, do not commit the file: report the output, which holds counts and field names only. A
+failure of the content check on a response field that is in fact a number or a word of the display would be the
+check's mistake, not the corpus's; report it and the cloud session fixes the check.
+
+Then delete the "Status, 2026-12-10" paragraph of `data/rsa_open/grid/corpus/README.md`, correct anything in that
+README the real file contradicts, and commit the file with it.
+
+November's corpus and `corpus_heldout.json` are not asked for. Report their sizes.
+
+### 5. Open the Redivis archive (PI, 2026-12-10)
+
+After step 4's check passed: the corpus in the archive is that same file. `REDIVIS_API_TOKEN` in the environment,
+as when the archive was made; never print it.
+
+```bash
+python scripts/rsa/challenge/redivis_fits_archive.py open data/rsa_open/grid/all_studies_clean/redivis_manifest.csv
+```
+
+In this order, so that a failure leaves the dataset private:
+
+1. it checks that the released version's files are the manifest's (names, md5s, sizes) and stops if not;
+2. it replaces the three tables' descriptions (the `corpus` one says "no licence");
+3. it replaces the dataset's description (which says "PRIVATE ... do not make this dataset public") and sets its
+   usage notes (licences, citation, how to read the files) on every released version;
+4. it sets the public access level to `data` ("anyone can view, query, and download the dataset's data"), reads it
+   back, and prints `OPENED ... public access data`.
+
+It uploads and deletes nothing. Read `DESCRIPTION` and `USAGE` in the script before running it: they were written
+without the files in view, and are about to be public. Correct a wrong fact there (and say so in the commit);
+leave the wording otherwise.
+
+**If it stops at step 2** because Redivis will not change a released table (its documentation does not say): the
+dataset is still private and nothing else changed. Then, and only then:
+
+```bash
+python scripts/rsa/challenge/redivis_fits_archive.py open data/rsa_open/grid/all_studies_clean/redivis_manifest.csv --tables-in-next-version
+```
+
+which rewords the tables in a new version, checks that version's files against the manifest, releases it (the
+same files; the release notes say so) and goes on with steps 3 and 4.
+
+**If it fails anywhere else, or in a way this does not describe, stop.** Do not improvise on a dataset that is
+public or about to be. Report the lines it printed, the error, and what the dataset's page shows (access level,
+versions, description).
+
+### 6. Wording that steps 4 and 5 make untrue (only after both succeeded)
+
+- `data/rsa_open/grid/all_studies_clean/README.md`, the bullet "The fit files and corpus": the dataset is public
+  since 2026-12-10, and the corpus is also in `../corpus/`.
+- `scripts/rsa/challenge/sherlock/README.md`: the first paragraph (the corpus is "not in this repository"), the
+  `r1_corpus.sbatch` row ("Sherlock only"), the paragraph "The fits themselves" ("private ... must stay private")
+  and the note on the transfer files below it.
+- `redivis_manifest.csv` stays as it is, unless step 5 released a new version; then say which version it
+  describes wherever the version is named.
+- `RSA_GRID_CLEAN_REPORT.md` and `CHALLENGE_SCORING_REPORT.md` are dated reports. Leave their text; where a list
+  of what is committed or private is now wrong, add one dated line under it.
+
+Commit (exports, READMEs, the corpus) and push to `auto-psych-open`. The cloud session then adds the corpus to the
+export, exports to auto-rsa and updates its README.
 
 ## Report back
 
 - The two sha256 pairs of step 1, and whether the rebuild left the checkout clean.
 - For each export: the `check_export.py` output and the two largest differences of step 2.
-- The corpus sizes of step 4.
+- The `check_corpus.py` output of step 4, and the sizes of the two other corpora.
+- Every line `open` printed in step 5, whether `--tables-in-next-version` was needed, and the dataset's version
+  and access level afterwards.
 - The commit pushed.
