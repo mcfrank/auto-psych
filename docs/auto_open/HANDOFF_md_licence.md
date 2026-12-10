@@ -153,7 +153,7 @@ without the files in view, and are about to be public. Correct a wrong fact ther
 leave the wording otherwise.
 
 **If it stops at step 2** because Redivis will not change a released table (its documentation does not say): the
-dataset is still private and nothing else changed. Then, and only then:
+dataset is still private, with its old description; at most a table's description changed. Then, and only then:
 
 ```bash
 python scripts/rsa/challenge/redivis_fits_archive.py open data/rsa_open/grid/all_studies_clean/redivis_manifest.csv --tables-in-next-version
