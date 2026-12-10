@@ -9,7 +9,8 @@ de-identified, in `../rsa_shared/` (2026-11-15). A
 run's `outer_config.json`.
 
 Trial-level literature data are not here either. The CC-BY sources and pragmods are under
-`src/pipelines/outer_loop/projects/rsa_reference/data/`. Sources without a licence are fetched
+`src/pipelines/outer_loop/projects/rsa_reference/data/` (every source since 2026-12-10, when Mayn &
+Demberg 2022 and 2023 were licensed CC-BY). A source without a licence would be fetched
 into `external/` (gitignored) by `src.rsa.ingest`; `combined_trials.csv` is rebuilt by
 `src.rsa.ingest.combine` and also gitignored.
 

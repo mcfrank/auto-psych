@@ -4,8 +4,8 @@
 
 The same fit and held-out score as `rsa_grid.py fit` (`fit_corpus`, `heldout_lpd`: 4 chains, dense mass matrix,
 target acceptance 0.9), on the official folds (replayed from the official index, so a unit sits in the fold it has
-on Sherlock). What differs from the official run: the corpus lacks Mayn & Demberg 2022 and 2023 (no licence; never
-fetched here), and the default here is 500 + 500 iterations per chain where Sherlock ran 1000 + 1000.
+on Sherlock). What differs from the official run: the corpus lacks Mayn & Demberg 2022 and 2023 (no licence at the
+time of the challenge, so never fetched here), and the default here is 500 + 500 iterations per chain where Sherlock ran 1000 + 1000.
 
 Writes `<name>.nuts.npz` (per-trial out-of-fold lpd, local trial order) and `<name>.nuts.json` (each fold's
 convergence and posterior summaries), after every fold.

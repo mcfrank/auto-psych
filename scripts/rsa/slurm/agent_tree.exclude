@@ -30,7 +30,8 @@ node_modules
 # --- data: every directory named data, at any depth ------------------------------
 # /data/ (downloads in data/rsa/external, smoke-test outputs, earlier runs) and
 # the committed real trials in src/pipelines/outer_loop/projects/rsa_reference/data/
-# (pragmods, Mayn & Demberg 2026, Sikos 2021 and their reference tables). The
+# (every literature source and their reference tables; Mayn & Demberg 2022 and
+# 2023 too since 2026-12-10, when they were licensed and committed). The
 # committed trials include the rows the split holds out, so an agent that read
 # them would see the test set. The agents get their cell's train.csv only, as
 # the loop's results/responses.csv.

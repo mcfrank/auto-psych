@@ -1,7 +1,7 @@
 {
   "source": "mayn_demberg_2023",
   "citation": "Mayn, A., & Demberg, V. (2023). High performance on a pragmatic task may not be the result of successful reasoning: On the importance of eliciting participants' reasoning strategies. Open Mind, 7, 156-178. https://doi.org/10.1162/opmi_a_00077",
-  "licence": "none stated (GitHub repository without a licence file): derived CSV is not committed",
+  "licence": "CC-BY-4.0 (stated in the repository's README since commit 1cefcf4227fda062845bde6d711ab9e9b6732d7a, 2026-12-10; the data files are the pinned commit's, which that commit does not change)",
   "landing_url": "https://github.com/sashamayn/refgame_stimuli_methods",
   "pinned_commit": "d7d4aecb55b0460bc32e366d3e0b2e4552b6015c",
   "generation_command": "uv run python -m src.rsa.ingest.run --sources mayn_demberg_2026 mayn_demberg_2023 mayn_demberg_2022 sikos_2021",
@@ -20,8 +20,8 @@
     }
   ],
   "output": {
-    "path": "<cache>/mayn_demberg_2023/mayn_demberg_2023_trials.csv",
-    "committed": false,
+    "path": "src/pipelines/outer_loop/projects/rsa_reference/data/mayn_demberg_2023_trials.csv",
+    "committed": true,
     "rows": 15642,
     "included_rows": 15048,
     "participants": 237,

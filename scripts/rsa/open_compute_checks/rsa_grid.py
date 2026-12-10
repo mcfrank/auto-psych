@@ -185,10 +185,12 @@ def fit_one(corpus: Path, grid_dir: Path, index: int, out: Path, folds: int, war
     print(f"[grid fit] {name}: converged {cv.converged}, {(time.time() - t) / 60:.1f} min", flush=True)
 
 
-# Sources without a licence (fetched on Sherlock, docs/auto_rsa/DATASETS.md): their trial-level data, and anything
-# that reveals a trial's response, are never committed. Their scores are exported summed per unit (display or
-# condition: an aggregate over people), which is all the elpd sums and clustered SEs need.
-RESTRICTED_STUDIES = ("mayn_demberg_2022", "mayn_demberg_2023")
+# Sources without a licence (docs/auto_rsa/DATASETS.md): their trial-level data, and anything that reveals a trial's
+# response, are never committed. Their scores are exported summed per unit (display or condition: an aggregate over
+# people), which is all the elpd sums and clustered SEs need. None today: Mayn & Demberg 2022 and 2023 were the two,
+# until their author licensed them CC-BY on 2026-12-10. An export made before then holds their scores as unit sums
+# and names them in its own `restricted_studies`; readers go by that field, not by this constant.
+RESTRICTED_STUDIES: tuple = ()
 
 
 def export_scores(corpus: Path, fits: Path, out: Path, theories=None) -> None:

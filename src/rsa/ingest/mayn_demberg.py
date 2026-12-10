@@ -7,13 +7,20 @@ Three sources, one trial coding:
   5ab3f (CC-BY 4.0). Shapes and colours, 300 + 6 participants x 66 trials.
 * ``mayn_demberg_2023`` — Mayn & Demberg (2023), Open Mind 7: 156-178,
   "High performance on a pragmatic task may not be the result of successful
-  reasoning", github.com/sashamayn/refgame_stimuli_methods (no licence).
+  reasoning", github.com/sashamayn/refgame_stimuli_methods (CC-BY 4.0 since
+  2026-12-10).
   Four experiments: replication (monsters), remapped message set, all
   messages available, shapes and colours.
 * ``mayn_demberg_2022`` — Mayn & Demberg (2022), CogSci 44: 3016-3022,
   "Individual differences in a pragmatic reference game",
-  github.com/sashamayn/refgame_cogsci22 (no licence). Monsters, a pilot (47)
-  and the main study (68).
+  github.com/sashamayn/refgame_cogsci22 (CC-BY 4.0 since 2026-12-10).
+  Monsters, a pilot (47) and the main study (68).
+
+The two GitHub repositories carried no licence until 2026-12-10, when their
+author added CC-BY 4.0 to each README (``MD2023_LICENCE_COMMIT``,
+``MD2022_LICENCE_COMMIT``). Until then their derived CSVs were built only in
+the gitignored cache. The data files are pinned at the earlier commits the
+campaigns fitted; the licence commits change only the READMEs.
 
 Every trial shows three objects, each one value on each of two dimensions
 (shape/creature, colour/accessory), and one message naming a feature. Some
@@ -356,11 +363,12 @@ MAYN_DEMBERG_2026 = Source(
 
 
 # --------------------------------------------------------------------------
-# Mayn & Demberg 2023 (Open Mind; GitHub refgame_stimuli_methods; no licence)
+# Mayn & Demberg 2023 (Open Mind; GitHub refgame_stimuli_methods; CC-BY 4.0)
 # --------------------------------------------------------------------------
 
 MD2023_REPO = "https://github.com/sashamayn/refgame_stimuli_methods"
 MD2023_COMMIT = "d7d4aecb55b0460bc32e366d3e0b2e4552b6015c"
+MD2023_LICENCE_COMMIT = "1cefcf4227fda062845bde6d711ab9e9b6732d7a"  # "Add CC-BY license", 2026-12-10: README only
 _MD2023_RAW = f"https://raw.githubusercontent.com/sashamayn/refgame_stimuli_methods/{MD2023_COMMIT}"
 MD2023_FILES = (
     SourceFile(
@@ -427,21 +435,25 @@ MAYN_DEMBERG_2023 = Source(
         "successful reasoning: On the importance of eliciting participants' reasoning strategies. "
         "Open Mind, 7, 156-178. https://doi.org/10.1162/opmi_a_00077"
     ),
-    licence="none stated (GitHub repository without a licence file): derived CSV is not committed",
+    licence=(
+        f"CC-BY-4.0 (stated in the repository's README since commit {MD2023_LICENCE_COMMIT}, 2026-12-10; "
+        "the data files are the pinned commit's, which that commit does not change)"
+    ),
     landing_url=MD2023_REPO,
     files=MD2023_FILES,
     build=build_2023,
-    commit_csv=False,
+    commit_csv=True,
     pinned_commit=MD2023_COMMIT,
 )
 
 
 # --------------------------------------------------------------------------
-# Mayn & Demberg 2022 (CogSci; GitHub refgame_cogsci22; no licence)
+# Mayn & Demberg 2022 (CogSci; GitHub refgame_cogsci22; CC-BY 4.0)
 # --------------------------------------------------------------------------
 
 MD2022_REPO = "https://github.com/sashamayn/refgame_cogsci22"
 MD2022_COMMIT = "b3a2b5e033cd703e8dc437466c066761d4f41672"
+MD2022_LICENCE_COMMIT = "da9eb84b7a81c7b3ab6fd285bfedaed01797e1dd"  # "Add CC-BY license", 2026-12-10: README only
 MD2022_FILES = (
     SourceFile(
         "main_task_data.csv",
@@ -489,10 +501,13 @@ MAYN_DEMBERG_2022 = Source(
         "Mayn, A., & Demberg, V. (2022). Individual differences in a pragmatic reference game. "
         "Proceedings of the Annual Meeting of the Cognitive Science Society, 44, 3016-3022."
     ),
-    licence="none stated (GitHub repository without a licence file): derived CSV is not committed",
+    licence=(
+        f"CC-BY-4.0 (stated in the repository's README since commit {MD2022_LICENCE_COMMIT}, 2026-12-10; "
+        "the data files are the pinned commit's, which that commit does not change)"
+    ),
     landing_url=MD2022_REPO,
     files=MD2022_FILES,
     build=build_2022,
-    commit_csv=False,
+    commit_csv=True,
     pinned_commit=MD2022_COMMIT,
 )

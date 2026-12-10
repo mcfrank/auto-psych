@@ -5,12 +5,12 @@
   23 and 15 of those excluded for misunderstood_instr / odd_one_out, N = 254),
   its strategy-annotation counts and its "70% vs 30%" around the diagonal of
   Fig 3; these run in CI.
-* 2023 (Open Mind) and 2022 (CogSci), whose repositories have no licence: the
-  CSV lives only in the gitignored cache, so these skip unless it was built
-  (``uv run python -m src.rsa.ingest.run --sources ...``) or
-  ``RSA_INGEST_FETCH=1``.
+* 2023 (Open Mind) and 2022 (CogSci): CC-BY since 2026-12-10 and committed
+  from then on, so these run in CI too. Before that their repositories had
+  no licence, the CSV lived only in the gitignored cache and these skipped.
 * Rebuilding any of them from the pinned raw files reproduces the pinned
-  sha256 (skips without the raw files, the same way).
+  sha256 (skips unless the cache holds the raw files or
+  ``RSA_INGEST_FETCH=1``).
 """
 
 from __future__ import annotations

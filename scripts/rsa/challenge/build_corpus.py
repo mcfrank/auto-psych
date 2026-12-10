@@ -4,8 +4,8 @@
 
 Built from the committed literature (pragmods, Sikos et al. 2021, Mayn & Demberg 2026) and the de-identified live
 trials (`data/rsa_shared/`), in the official corpus's block layout (`data/rsa_open/grid/all_studies/per_trial/`):
-E, closed, pilot1_exp1, pilot1_exp2, s1_open_exp1..3, s1_fixed. Mayn & Demberg 2022 and 2023 (no licence) are not
-in it: 100,515 of the official 123,153 trials. **Open pilot 1's experiment 3 is never read** (the challenge's
+E, closed, pilot1_exp1, pilot1_exp2, s1_open_exp1..3, s1_fixed. Mayn & Demberg 2022 and 2023 (no licence at the time
+of the challenge; CC-BY and committed since 2026-12-10) are not in it: 100,515 of the official 123,153 trials. **Open pilot 1's experiment 3 is never read** (the challenge's
 untouched held-out set).
 
 Then checks the result against the official index: every block's trial count, and each study's multiset of units.

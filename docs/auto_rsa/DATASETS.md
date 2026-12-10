@@ -9,9 +9,16 @@ gaps: `src/pipelines/outer_loop/projects/rsa_reference/data/README.md`.
 | source | data | licence | in repo | participants (included) | paper's N reproduced |
 |---|---|---|---|---|---|
 | `mayn_demberg_2026` (PLoS One) | OSF 5ab3f | CC-BY 4.0 | CSV + pin | 306 (254) | yes: 300/8/292/23/15/254 |
-| `mayn_demberg_2023` (Open Mind) | GitHub refgame_stimuli_methods @ d7d4aec | none | pin only (CSV in `data/rsa/external/`) | 237 (57/55/56/60) | yes (Table 1) |
-| `mayn_demberg_2022` (CogSci) | GitHub refgame_cogsci22 @ b3a2b5e | none | pin only | 115 (47 pilot + 68 main) | main 68 (cited in the 2026 paper); paper not retrievable |
+| `mayn_demberg_2023` (Open Mind) | GitHub refgame_stimuli_methods @ d7d4aec | CC-BY 4.0 since 2026-12-10 (README @ 1cefcf4); none before | CSV + pin since 2026-12-10; pin only before | 237 (57/55/56/60) | yes (Table 1) |
+| `mayn_demberg_2022` (CogSci) | GitHub refgame_cogsci22 @ b3a2b5e | CC-BY 4.0 since 2026-12-10 (README @ da9eb84); none before | CSV + pin since 2026-12-10; pin only before | 115 (47 pilot + 68 main) | main 68 (cited in the 2026 paper); paper not retrievable |
 | `sikos_2021` (PLoS One) | supporting files S1-S3 | CC-BY 4.0 | CSV + pin | 7,488 (5,625) | yes, every N and exclusion count |
+
+**Update, 2026-12-10** (Claude, cloud session; not reviewed by a person). The author of the two GitHub repositories
+added CC-BY 4.0 to their READMEs that day, and the PI decided their trials can be committed. The licence commits
+change only the READMEs, so the pinned data files are the same, and the committed CSVs have the sha256 the pin files
+recorded while the data were only cached. Everything written before this date (campaign logs, handoffs, reports,
+the per-trial score exports) treats these two studies as unlicensed: trials kept off the repository, scores as
+per-unit sums.
 
 Not ingested: **Duff, Mayn & Demberg 2026** (OSF 7uwx9/ad685): participants got
 feedback after every reference-game trial and a speaker pre-training, so the

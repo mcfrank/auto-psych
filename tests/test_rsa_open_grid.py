@@ -181,9 +181,8 @@ def test_drop_second_refuses_unknown_blocks_and_single_measures():
         drop_second_measures([single], ["pilot1_exp2"])
 
 
-def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path):
-    """Sources without a licence (Mayn & Demberg 2022, 2023) leave only per-unit sums, which still give every elpd
-    sum and clustered SE; every other study keeps its per-trial scores."""
+def _export_six_trials(tmp_path, sources):
+    """Export one theory's scores on a six-trial block whose trials come from ``sources``."""
     import gzip
     import json
     import sys
@@ -195,7 +194,6 @@ def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path):
     from src.rsa_open.loop.fitting import write_corpus
 
     contexts = tuple(_pool(6))
-    sources = ("sikos_2021", "sikos_2021", "mayn_demberg_2022", "mayn_demberg_2022", "mayn_demberg_2023", "sikos_2021")
     units = ("a", "b", "m1", "m1", "m2", "c")
     block = Block("E", likelihood("choice"), contexts, tuple({"choice": 0} for _ in contexts), units, sources, ())
     write_corpus(tmp_path / "corpus.json", [block])
@@ -204,12 +202,42 @@ def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path):
     np.savez(tmp_path / "fits" / "t.npz", E=lpd)
     export_scores(tmp_path / "corpus.json", tmp_path / "fits", tmp_path / "out")
     scores = dict(np.load(tmp_path / "out" / "t.npz"))
-    index = json.load(gzip.open(tmp_path / "out" / "index.json.gz", "rt"))["blocks"]["E"]
+    whole = json.load(gzip.open(tmp_path / "out" / "index.json.gz", "rt"))
+    return lpd, scores, whole
+
+
+def test_exported_scores_keep_restricted_studies_only_as_unit_sums(tmp_path, monkeypatch):
+    """A source without a licence leaves only per-unit sums, which still give every elpd sum and clustered SE;
+    every other study keeps its per-trial scores. No real study is restricted today, so two stand-ins are."""
+    import sys
+
+    sys.path.insert(0, "scripts/rsa/open_compute_checks")
+    import rsa_grid
+
+    monkeypatch.setattr(rsa_grid, "RESTRICTED_STUDIES", ("no_licence_a", "no_licence_b"))
+    sources = ("sikos_2021", "sikos_2021", "no_licence_a", "no_licence_a", "no_licence_b", "sikos_2021")
+    lpd, scores, whole = _export_six_trials(tmp_path, sources)
+    index = whole["blocks"]["E"]
+    assert whole["restricted_studies"] == ["no_licence_a", "no_licence_b"]
     assert index["trial_study"] == ["sikos_2021", "sikos_2021", "sikos_2021"]
     np.testing.assert_allclose(scores["E"], [-1.0, -2.0, -4.0])
     assert index["unit_sum_names"] == ["m1", "m2"]
     np.testing.assert_allclose(scores["E__unit_sums"], [-0.75, -3.0])
     assert np.isclose(scores["E"].sum() + scores["E__unit_sums"].sum(), lpd.sum())
+
+
+def test_mayn_demberg_2022_and_2023_scores_are_exported_per_trial(tmp_path):
+    """Both studies are CC-BY since 2026-12-10 (docs/auto_rsa/DATASETS.md), so an export made from now on keeps
+    their scores per trial like every other study's. Exports made before that date hold them as unit sums, and
+    say so in their own `restricted_studies`."""
+    sources = ("sikos_2021", "sikos_2021", "mayn_demberg_2022", "mayn_demberg_2022", "mayn_demberg_2023", "sikos_2021")
+    lpd, scores, whole = _export_six_trials(tmp_path, sources)
+    index = whole["blocks"]["E"]
+    assert whole["restricted_studies"] == []
+    assert index["trial_study"] == list(sources)
+    assert index["trial_unit"] == ["a", "b", "m1", "m1", "m2", "c"]
+    assert index["unit_sum_names"] == [] and "E__unit_sums" not in scores
+    np.testing.assert_allclose(scores["E"], lpd)
 
 
 def test_fit_seed_changes_only_the_sampler_seed(tmp_path, monkeypatch):

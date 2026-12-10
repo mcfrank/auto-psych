@@ -602,10 +602,12 @@ decision with its reason, how it differs from main (§3), and every run in order
 - **Data**: the canonical trial schema and every coding decision are in
   `src/pipelines/outer_loop/projects/rsa_reference/data/README.md`; licences
   in `docs/auto_rsa/DATASETS.md`. CC-BY sources and pragmods are committed
-  there; sources without a licence are fetched by `src.rsa.ingest` into the
-  gitignored `data/rsa/external/`, with only their pin files committed. Never
-  commit trial-level data from an unlicensed or NC-ND source (aggregates are
-  fine).
+  there: all five today, Mayn & Demberg 2022 and 2023 since 2026-12-10, when
+  their author licensed them CC-BY (documents and score exports from before
+  that date treat the two as unlicensed, scores as per-unit sums). A source
+  without a licence is fetched by `src.rsa.ingest` into the gitignored
+  `data/rsa/external/`, with only its pin file committed. Never commit
+  trial-level data from an unlicensed or NC-ND source (aggregates are fine).
 - **Inner loop** (`src/rsa/loop/`): candidate agents write memo files under
   the import gate's RSA allowlist and with **no network**
   (`src/rsa/loop/no_network.py`); selection is by **grouped cross-validation**

@@ -257,17 +257,24 @@ uv run python -m src.rsa.ingest.combine --sources pragmods mayn_demberg_2026 sik
 ```
 
 Downloads are cached in the gitignored `data/rsa/external/<source>/raw/`.
-**What is committed depends on the licence** (PI decision): the CC-BY sources'
-CSVs (`mayn_demberg_2026_trials.csv`, `sikos_2021_trials.csv`) are committed
-here; the sources whose repositories carry no licence (`mayn_demberg_2023`,
-`mayn_demberg_2022`) are written only to
-`data/rsa/external/<source>/<source>_trials.csv`, and only their pin file is
-committed. Every source has a `<source>_trials.provenance.json` here: citation,
-licence, the pinned files (URL, bytes, sha256), the GitHub commit where there
-is one, the command, and the derived CSV's row/participant counts and sha256.
-The tests (`tests/test_rsa_ingest_*.py`) need nothing but the committed files;
-those about the uncommitted sources, and the byte-for-byte rebuilds, skip
-unless the cache is built or `RSA_INGEST_FETCH=1` lets them fetch.
+**What is committed depends on the licence** (PI decision): a CC-BY source's
+CSV is committed here; a source whose repository carries no licence is
+written only to `data/rsa/external/<source>/<source>_trials.csv`, and only its
+pin file is committed. **All four sources are CC-BY 4.0 and committed.** Two
+of them, `mayn_demberg_2023` and `mayn_demberg_2022`, had no licence until
+2026-12-10, when their author added CC-BY 4.0 to each repository's README;
+until then only their pin files were here. The CSVs committed that day are
+byte for byte the ones every earlier fit read (same sha256 as the old pin
+files; `tests/test_rsa_ingest_common.py`). Every source has a
+`<source>_trials.provenance.json` here: citation, licence, the pinned files
+(URL, bytes, sha256), the GitHub commit where there is one, the command, and
+the derived CSV's row/participant counts and sha256. The tests
+(`tests/test_rsa_ingest_*.py`) need nothing but the committed files; the
+byte-for-byte rebuilds skip unless the cache holds the raw files or
+`RSA_INGEST_FETCH=1` lets them fetch.
+
+Cite the original papers when using any of these tables (each provenance
+file has the citation).
 
 `combine` concatenates any of the sources (pragmods included) and checks
 that each meets the column contract and that experiment names and participant
@@ -301,13 +308,17 @@ row is an excluded participant's *dropped* data: every response is kept and
 * **2023** — Mayn & Demberg, "High performance on a pragmatic task may not be
   the result of successful reasoning", Open Mind 7: 156-178.
   github.com/sashamayn/refgame_stimuli_methods @ `d7d4aec`
-  (`data/all_experiments.csv`, `data/all_annotations.csv`), **no licence**.
+  (`data/all_experiments.csv`, `data/all_annotations.csv`), **CC-BY 4.0**
+  (stated in the repository's README since commit `1cefcf4`, 2026-12-10,
+  which changes no data file).
   237 participants (59/59/59/60), 15,642 rows; 228 included (57/55/56/60).
   Experiments `md2023_e1_replication` (monsters), `md2023_e2_remapped`,
   `md2023_e3_all_messages`, `md2023_e4_shapes`.
 * **2022** — Mayn & Demberg, "Individual differences in a pragmatic reference
   game", CogSci 44: 3016-3022. github.com/sashamayn/refgame_cogsci22 @
-  `b3a2b5e` (`main_task_data.csv`), **no licence**. 115 participants (pilot
+  `b3a2b5e` (`main_task_data.csv`), **CC-BY 4.0** (stated in the
+  repository's README since commit `da9eb84`, 2026-12-10, which changes no
+  data file). 115 participants (pilot
   47, main 68; `batch` = the file's `study`), 7,590 rows, all included.
   Experiments `md2022_pilot`, `md2022_main`.
 

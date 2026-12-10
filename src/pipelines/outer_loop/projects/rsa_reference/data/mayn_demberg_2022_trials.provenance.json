@@ -1,7 +1,7 @@
 {
   "source": "mayn_demberg_2022",
   "citation": "Mayn, A., & Demberg, V. (2022). Individual differences in a pragmatic reference game. Proceedings of the Annual Meeting of the Cognitive Science Society, 44, 3016-3022.",
-  "licence": "none stated (GitHub repository without a licence file): derived CSV is not committed",
+  "licence": "CC-BY-4.0 (stated in the repository's README since commit da9eb84b7a81c7b3ab6fd285bfedaed01797e1dd, 2026-12-10; the data files are the pinned commit's, which that commit does not change)",
   "landing_url": "https://github.com/sashamayn/refgame_cogsci22",
   "pinned_commit": "b3a2b5e033cd703e8dc437466c066761d4f41672",
   "generation_command": "uv run python -m src.rsa.ingest.run --sources mayn_demberg_2026 mayn_demberg_2023 mayn_demberg_2022 sikos_2021",
@@ -14,8 +14,8 @@
     }
   ],
   "output": {
-    "path": "<cache>/mayn_demberg_2022/mayn_demberg_2022_trials.csv",
-    "committed": false,
+    "path": "src/pipelines/outer_loop/projects/rsa_reference/data/mayn_demberg_2022_trials.csv",
+    "committed": true,
     "rows": 7590,
     "included_rows": 7590,
     "participants": 115,

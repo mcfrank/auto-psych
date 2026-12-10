@@ -16,7 +16,8 @@ What it does, and refuses:
 - redacts e-mail addresses and Prolific ids (24 hexadecimal characters) from every text file outside `data/live/`
   (the shared trial data have their own checked de-identification, `scripts/rsa/share_trials.py`);
 - then scans the result and raises on any e-mail address, any Prolific-like id outside `data/live/`, any file over
-  50 MB, or any source from the unlicensed ingest cache (`data/rsa/external/`);
+  50 MB, or any source from the ingest cache (`data/rsa/external/`: raw downloads, and the trials of any source
+  without a licence; none today, Mayn & Demberg 2022 and 2023 being CC-BY and committed since 2026-12-10);
 - refuses to run when an exported source has uncommitted changes, unless `--allow-dirty` (recorded);
 - records the auto-psych commit, every source -> destination rule, and every file's sha256 in `EXPORT.json`.
 """
@@ -43,6 +44,9 @@ RULES = [
     (f"{LIT}/pragmods_trials.csv", "data/literature/pragmods_trials.csv"),
     (f"{LIT}/sikos_2021_trials.csv", "data/literature/sikos_2021_trials.csv"),
     (f"{LIT}/mayn_demberg_2026_trials.csv", "data/literature/mayn_demberg_2026_trials.csv"),
+    # CC-BY since 2026-12-10 (docs/auto_rsa/DATASETS.md); before that only their pin files were exported
+    (f"{LIT}/mayn_demberg_2023_trials.csv", "data/literature/mayn_demberg_2023_trials.csv"),
+    (f"{LIT}/mayn_demberg_2022_trials.csv", "data/literature/mayn_demberg_2022_trials.csv"),
     (f"{LIT}/pragmods_trials.provenance.json", "data/literature/pragmods_trials.provenance.json"),
     (f"{LIT}/sikos_2021_trials.provenance.json", "data/literature/sikos_2021_trials.provenance.json"),
     (f"{LIT}/mayn_demberg_2026_trials.provenance.json", "data/literature/mayn_demberg_2026_trials.provenance.json"),
@@ -169,7 +173,7 @@ def copy_file(src: Path, dest_root: Path, rel: str, redactions: dict) -> None:
 def export(dest: Path, allow_dirty: bool = False) -> dict:
     sources = [s for s, _ in RULES]
     if any("data/rsa/external" in s for s in sources):
-        raise ValueError("the unlicensed ingest cache (data/rsa/external) is never exported")
+        raise ValueError("the ingest cache (data/rsa/external: raw downloads, unlicensed sources) is never exported")
     missing = [s for s in sources if not (REPO / s).exists()]
     if missing:
         raise FileNotFoundError(f"export sources missing: {missing}")

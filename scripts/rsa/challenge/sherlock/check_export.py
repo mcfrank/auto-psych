@@ -21,6 +21,12 @@ def check(cond, msg):
     print(("ok   " if cond else "FAIL ") + msg)
 
 
+# The studies this export holds only as per-unit sums (sources without a licence when it was made). None since
+# 2026-12-10, when Mayn & Demberg 2022 and 2023 were licensed CC-BY; before that, those two.
+RESTRICTED = tuple(idx["restricted_studies"])
+is_restricted = lambda s: bool(RESTRICTED) and s.startswith(RESTRICTED)
+check(RESTRICTED == tuple(rsa_grid.RESTRICTED_STUDIES),
+      f"the export's restricted studies {list(RESTRICTED)} are the code's {list(rsa_grid.RESTRICTED_STUDIES)}")
 if sys.argv[4] != "-":
     check(len(names) == int(sys.argv[4]), f"{len(names)} theories exported, {sys.argv[4]} expected")
 for b in blocks:
@@ -29,14 +35,15 @@ for b in blocks:
     restricted = collections.Counter(e["unit_sum_study"])
     print(f"{b.name}: {b.n} trials; per trial {dict(per_trial)}; unit sums (units) {dict(restricted)}")
     print("   raw sources in corpus:", dict(collections.Counter(rsa_grid.b_sources(b))))
-    check(not any("2022" in s or "2023" in s for s in per_trial), f"{b.name}: no 2022/2023 study among the per-trial ones")
+    check(not any(is_restricted(s) for s in per_trial), f"{b.name}: no restricted study among the per-trial ones")
     raw = np.asarray(rsa_grid.b_sources(b), dtype=str)
-    m = np.asarray([("2022" in s or "2023" in s) for s in raw])
-    check(len(e["trial_unit"]) == int((~m).sum()), f"{b.name}: per-trial rows = trials outside the unlicensed studies")
+    m = np.asarray([is_restricted(s) for s in raw], dtype=bool)
+    check(len(e["trial_unit"]) == int((~m).sum()), f"{b.name}: per-trial rows = trials outside the restricted studies")
+    check(bool(restricted) == bool(m.any()), f"{b.name}: unit sums exactly when it has restricted trials")
     if m.any():
         sizes = collections.Counter(np.asarray([str(u) for u in b.units])[m])
-        check(set(restricted) == {"mayn_demberg_2022", "mayn_demberg_2023"}, f"{b.name}: both are unit sums")
-        check(min(sizes.values()) >= 5, f"{b.name}: unlicensed units {len(sizes)}, trials per unit min {min(sizes.values())}, "
+        check(set(restricted) <= set(RESTRICTED), f"{b.name}: every unit sum is of a restricted study")
+        check(min(sizes.values()) >= 5, f"{b.name}: restricted units {len(sizes)}, trials per unit min {min(sizes.values())}, "
               f"median {int(np.median(list(sizes.values())))}")
     # anything that looks like a Prolific id (24 hex) or an MTurk worker id in a unit label
     labels = set(e["trial_unit"]) | set(e["unit_sum_names"])
