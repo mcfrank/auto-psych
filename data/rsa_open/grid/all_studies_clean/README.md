@@ -31,5 +31,5 @@ comparison with fix A had finished; A then failed its third test, so the rule wo
     differences, convergence), the numbers behind both reports and `write_pairwise.py`; `se_new.json`: the entry
     against `closed_c0e1` and `closed_c0e2` (C3).
 - **The fit files and corpus** (each theory's `.npz` of out-of-fold trial scores, every `.json`, and
-  `corpus_drop2.json`) are in the private Redivis dataset `mcfrank.rsa_open_clean_refit_fits:8xhn` (v1.0), listed
-  with md5s in `redivis_manifest.csv`. They hold trial-level data of the unlicensed studies: keep the dataset private.
+  `corpus_drop2.json`) are in the Redivis dataset `mcfrank.rsa_open_clean_refit_fits:8xhn` (v1.0), listed with md5s in
+  `redivis_manifest.csv`; it is public since 2026-12-10. The corpus is also in `../corpus/`.

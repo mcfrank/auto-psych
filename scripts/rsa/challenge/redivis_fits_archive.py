@@ -73,8 +73,9 @@ USAGE = (
     "cite the original papers: each source's citation, licence and pinned files are in github.com/mcfrank/auto-psych "
     "(branch auto-psych-open) under src/pipelines/outer_loop/projects/rsa_reference/data/ (the *.provenance.json "
     "files).\n\n"
-    "**Reading the files.** corpus_drop2.json is `{format, blocks: [{name, link, trials: [{scene, response, unit, "
-    "source}]}]}`. Each <theory>.npz has one float64 array per block, keyed by the block's name, in the order of "
+    "**Reading the files.** corpus_drop2.json is `{format, blocks: [{name, link, fixed, trials: [{scene, response, "
+    "unit, source}]}]}` (`fixed`, the parameters a block holds fixed, only in block `E`). Each <theory>.npz has one "
+    "float64 array per block, keyed by the block's name, in the order of "
     "that block's trials. `unit` is the group (a display or a condition) that cross-validation held out whole, and "
     "the group to cluster standard errors on. No file holds a participant identifier."
 )

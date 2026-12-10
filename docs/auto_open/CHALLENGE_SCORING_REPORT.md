@@ -231,3 +231,7 @@ asymmetry that the entry was designed with every study and every other theory in
   (the rule applied, which the committed tables use), `counted_analysis.json` and `clean_analysis.json` (seed 0),
   `se_new.json`, `heldout/`. Not committed: the corpora (`corpus_drop2.json`, `corpus_heldout.json`) and the raw fit
   `.npz` files, which hold the unlicensed trials.
+- *Update 2026-12-10:* `refits_1203/` was deleted on 2026-12-09; `counted_analysis.json` and `se_new.json` are in
+  `data/rsa_open/grid/all_studies_clean/`, the fits as reported and `corpus_drop2.json` in the Redivis dataset
+  `mcfrank.rsa_open_clean_refit_fits:8xhn` (public since 2026-12-10), and the corpus also in
+  `data/rsa_open/grid/corpus/` (Mayn & Demberg 2022 and 2023 are CC BY 4.0 since 2026-12-10).

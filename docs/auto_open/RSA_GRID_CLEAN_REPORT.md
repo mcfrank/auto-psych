@@ -57,6 +57,9 @@ finished on 2026-12-09, not converged. The challenge entry's scoring is in `CHAL
   - `second_seed/`: the second-seed records and `compare_seeds.json` (§2); `challenge/`: the entry's pairwise
     differences and the held-out test (`CHALLENGE_SCORING_REPORT.md`).
   - `fixed3` is committed at seed 1 (the report, page, its json and per-trial scores), every other theory at seed 0.
+  - *Update 2026-12-10:* Mayn & Demberg 2022 and 2023 are CC BY 4.0 since that day; `per_trial/` was re-exported with
+    their trials one by one (same totals), the corpus is in `data/rsa_open/grid/corpus/`, and the fit files are in
+    the Redivis dataset `mcfrank.rsa_open_clean_refit_fits:8xhn`, public since that day.
 
 ## 2. Convergence
 
