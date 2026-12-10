@@ -58,19 +58,21 @@ DESCRIPTION = (
     "theory, an .npz of every trial's out-of-fold log predictive density and a .json of convergence, settings and "
     "posterior summaries. Table second_seed: three flagged theories refitted with sampler seed 1, and one replaced "
     "seed-0 fit. Table corpus: corpus_drop2.json, the corpus every fit used; the npz arrays follow its block and "
-    "trial order. Aggregates, reports and the theories' code: github.com/mcfrank/auto-rsa (results/grid/"
-    "all_studies_clean/, where redivis_manifest.csv lists every file here with its md5, size, seed and "
-    "convergence). Private until 2026-12-10, when the last two of the corpus's published sources (Mayn & Demberg "
+    "trial order. Aggregates, reports and the theories' code: github.com/mcfrank/auto-psych, branch auto-psych-open "
+    "(data/rsa_open/grid/all_studies_clean/, where redivis_manifest.csv lists every file here with its md5, size, "
+    "seed and convergence; docs/auto_open/RSA_GRID_CLEAN_REPORT.md). Private until 2026-12-10, when the last two of the corpus's published sources (Mayn & Demberg "
     "2022, 2023) were licensed CC BY 4.0. Archived by Claude (an AI model) for Michael C. Frank; not reviewed by a "
     "person."
 )
-# Shown on the dataset's page as its usage notes.
+# Shown on the dataset's page as its usage notes. It states the sources' licences and where the project's own terms
+# are; it grants no licence of its own (an explicit one for the project's data is the PI's to add).
 USAGE = (
-    "**Licence.** The fit files, and the trials of this project's own studies in the corpus (every block but `E`), "
-    "are released under CC BY 4.0. Block `E` of the corpus holds published trials under their sources' licences: "
-    "pragmods (MIT), and Sikos et al. (2021) and Mayn & Demberg (2022, 2023, 2026) (CC BY 4.0). If you use them, "
-    "cite the original papers: each source's citation, licence and pinned files are in "
-    "github.com/mcfrank/auto-rsa under data/literature/ (the *.provenance.json files).\n\n"
+    "**Terms.** Block `E` of the corpus holds published trials under their sources' licences: pragmods (MIT), and "
+    "Sikos et al. (2021) and Mayn & Demberg (2022, 2023, 2026) (CC BY 4.0). If you use them, cite the original "
+    "papers: each source's citation, licence and pinned files are in github.com/mcfrank/auto-psych (branch "
+    "auto-psych-open) under src/pipelines/outer_loop/projects/rsa_reference/data/ (the *.provenance.json files). "
+    "The other blocks and the fit files are this project's own; the corpus and the aggregates are also in that "
+    "repository, under its licence.\n\n"
     "**Reading the files.** corpus_drop2.json is `{format, blocks: [{name, link, trials: [{scene, response, unit, "
     "source}]}]}`. Each <theory>.npz has one float64 array per block, keyed by the block's name, in the order of "
     "that block's trials. `unit` is the group (a display or a condition) that cross-validation held out whole, and "
