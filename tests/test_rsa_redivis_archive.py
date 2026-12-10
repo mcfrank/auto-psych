@@ -144,6 +144,9 @@ def test_the_public_texts_say_nothing_of_a_private_or_unlicensed_dataset(archive
         lowered = text.lower()
         assert not any(w in lowered for w in ("private:", "no licence", "do not make", "outside the lab", "must stay"))
     assert "CC BY 4.0" in mod.USAGE and "Mayn & Demberg" in mod.USAGE and "cite" in mod.USAGE
+    # the project's own trials and fit files carry an explicit licence (PI, 2026-12-10), apart from the sources'
+    own, sources = mod.USAGE.split("\n\n")[0].split("Block `E`")
+    assert "this project's own" in own and "CC BY 4.0" in own and "MIT" in sources
 
 
 def test_open_rewords_the_archive_and_only_then_makes_it_public(archive):

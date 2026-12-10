@@ -64,15 +64,15 @@ DESCRIPTION = (
     "2022, 2023) were licensed CC BY 4.0. Archived by Claude (an AI model) for Michael C. Frank; not reviewed by a "
     "person."
 )
-# Shown on the dataset's page as its usage notes. It states the sources' licences and where the project's own terms
-# are; it grants no licence of its own (an explicit one for the project's data is the PI's to add).
+# Shown on the dataset's page as its usage notes. CC BY 4.0 for the project's own data is the PI's decision
+# (2026-12-10: "we can do CC-BY on our data"); the published sources keep their own licences.
 USAGE = (
-    "**Terms.** Block `E` of the corpus holds published trials under their sources' licences: pragmods (MIT), and "
-    "Sikos et al. (2021) and Mayn & Demberg (2022, 2023, 2026) (CC BY 4.0). If you use them, cite the original "
-    "papers: each source's citation, licence and pinned files are in github.com/mcfrank/auto-psych (branch "
-    "auto-psych-open) under src/pipelines/outer_loop/projects/rsa_reference/data/ (the *.provenance.json files). "
-    "The other blocks and the fit files are this project's own; the corpus and the aggregates are also in that "
-    "repository, under its licence.\n\n"
+    "**Licence.** The fit files, and the trials of this project's own studies in the corpus (every block but `E`), "
+    "are released under CC BY 4.0. Block `E` of the corpus holds published trials under their sources' licences: "
+    "pragmods (MIT), and Sikos et al. (2021) and Mayn & Demberg (2022, 2023, 2026) (CC BY 4.0). If you use them, "
+    "cite the original papers: each source's citation, licence and pinned files are in github.com/mcfrank/auto-psych "
+    "(branch auto-psych-open) under src/pipelines/outer_loop/projects/rsa_reference/data/ (the *.provenance.json "
+    "files).\n\n"
     "**Reading the files.** corpus_drop2.json is `{format, blocks: [{name, link, trials: [{scene, response, unit, "
     "source}]}]}`. Each <theory>.npz has one float64 array per block, keyed by the block's name, in the order of "
     "that block's trials. `unit` is the group (a display or a condition) that cross-validation held out whole, and "

@@ -603,11 +603,16 @@ decision with its reason, how it differs from main (§3), and every run in order
   `src/pipelines/outer_loop/projects/rsa_reference/data/README.md`; licences
   in `docs/auto_rsa/DATASETS.md`. CC-BY sources and pragmods are committed
   there: all five today, Mayn & Demberg 2022 and 2023 since 2026-12-10, when
-  their author licensed them CC-BY (documents and score exports from before
-  that date treat the two as unlicensed, scores as per-unit sums). A source
+  their author licensed them CC-BY (documents from before that date treat
+  the two as unlicensed; the per-trial score exports, which held their scores
+  as per-unit sums, were made again at trial level that day). A source
   without a licence is fetched by `src.rsa.ingest` into the gitignored
   `data/rsa/external/`, with only its pin file committed. Never commit
   trial-level data from an unlicensed or NC-ND source (aggregates are fine).
+  The corpus the December 2026 clean refit read (every study's modelled
+  trials, in the order of the per-trial scores) is committed since the same
+  day in `data/rsa_open/grid/corpus/`; its fit files are on Redivis
+  (`scripts/rsa/challenge/redivis_fits_archive.py`).
 - **Inner loop** (`src/rsa/loop/`): candidate agents write memo files under
   the import gate's RSA allowlist and with **no network**
   (`src/rsa/loop/no_network.py`); selection is by **grouped cross-validation**

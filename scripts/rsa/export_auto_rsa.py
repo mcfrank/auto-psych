@@ -56,6 +56,9 @@ RULES = [
     (f"{LIT}/reference", "data/literature/reference"),
     ("docs/auto_rsa/DATASETS.md", "data/literature/DATASETS.md"),
     ("data/rsa_shared", "data/live"),
+    # the corpus every fit of the December clean refit read: all of the above as the fits saw them, in the order of
+    # the per-trial scores (committed 2026-12-10, once every literature source had a licence)
+    ("data/rsa_open/grid/corpus", "data/corpus"),
     # theories beyond the grid (the grid is written from src.rsa_open.grid)
     ("data/rsa_open/grid/discovered", "theories/seeds_and_discovered"),
     # the closed campaign's records

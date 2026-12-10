@@ -64,8 +64,9 @@ It was kept out of the repository until 2026-12-10 because block `E` holds the t
 ## Licences
 
 Block `E` keeps its sources' licences (pragmods: MIT; the other four: CC BY 4.0); cite the original papers
-(`docs/auto_rsa/DATASETS.md`). The other blocks are this project's own studies; their trials are also in the
-de-identified tables of `data/rsa_shared/`.
+(`docs/auto_rsa/DATASETS.md`). The other blocks are this project's own studies, released under CC BY 4.0 (the
+PI's decision, 2026-12-10, for the project's own data in this corpus and in the Redivis archive); their trials are
+also in the de-identified tables of `data/rsa_shared/`.
 
 Like every `data` folder, this one is left out of agent trees (`scripts/rsa/slurm/agent_tree.exclude`): the corpus
 holds every study's trials, held-out ones included.

@@ -5,6 +5,12 @@ Written by Claude (cloud session); not reviewed by a person. For the local sessi
 **Updated later on 2026-12-10:** the PI decided the two questions the first version left open ("Let's open the
 Redivis and add the corpus"). Steps 4 and 5 are now tasks, and step 5 makes a dataset public.
 
+**State, 2026-12-10 evening:** steps 1 to 4 are done (Sherlock, commit `4e8fdf38`: tables identical, the three
+exports at trial level, the corpus committed and checked). **Steps 5 and 6 remain.** Pull first: since `fd5254f`
+the usage notes of step 5 state CC BY 4.0 for the project's own data (the PI: "we can do CC-BY on our data").
+If `open` already ran with the earlier texts, run the same command again: it replaces the texts and leaves the
+access as it is.
+
 **Nothing here refits a theory, runs an agent or recruits anyone.** It is one export of scores that already exist,
 three times, one file copied into the repository, one change of a Redivis dataset's descriptions and access, and
 some wording. About an hour of a small interactive job.
@@ -151,8 +157,8 @@ In this order, so that a failure leaves the dataset private:
 It uploads and deletes nothing. Read `DESCRIPTION` and `USAGE` in the script before running it: they were written
 without the files in view, and are about to be public. Correct a wrong fact there (and say so in the commit);
 leave the wording otherwise. They point to auto-psych, which is public, not to auto-rsa, which is not yet. `USAGE`
-states the sources' licences and grants none for the project's own data: adding one is the PI's decision, and
-`open` can be run again to change the texts.
+states CC BY 4.0 for the project's own trials and fit files (the PI's decision, 2026-12-10) and the published
+sources' own licences. `open` can be run again to change the texts.
 
 **If it stops at step 2** because Redivis will not change a released table (its documentation does not say): the
 dataset is still private, with its old description; at most a table's description changed. Then, and only then:
