@@ -5,11 +5,12 @@ Written by Claude (cloud session); not reviewed by a person. For the local sessi
 **Updated later on 2026-12-10:** the PI decided the two questions the first version left open ("Let's open the
 Redivis and add the corpus"). Steps 4 and 5 are now tasks, and step 5 makes a dataset public.
 
-**State, 2026-12-10 evening:** steps 1 to 4 are done (Sherlock, commit `4e8fdf38`: tables identical, the three
-exports at trial level, the corpus committed and checked). **Steps 5 and 6 remain.** Pull first: since `fd5254f`
-the usage notes of step 5 state CC BY 4.0 for the project's own data (the PI: "we can do CC-BY on our data").
-If `open` already ran with the earlier texts, run the same command again: it replaces the texts and leaves the
-access as it is.
+**Closed, 2026-12-10.** Every step is done. Steps 1 to 4: Sherlock, commit `4e8fdf38` (tables identical, the
+three exports at trial level, the corpus committed and checked). Steps 5 and 6: Sherlock, commit `b7c57c8a` (the
+archive opened at v1.0 with no new version; the READMEs and both reports say so). The cloud session then read
+the dataset without credentials: public access `data`, the new description, the usage notes stating CC BY 4.0 for
+the project's own data (the PI: "we can do CC-BY on our data"), and no table description saying "no licence".
+What follows is kept as the record of what was asked.
 
 **Nothing here refits a theory, runs an agent or recruits anyone.** It is one export of scores that already exist,
 three times, one file copied into the repository, one change of a Redivis dataset's descriptions and access, and
