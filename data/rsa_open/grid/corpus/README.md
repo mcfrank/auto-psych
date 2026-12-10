@@ -2,10 +2,6 @@
 
 Written by Claude (cloud session); not reviewed by a person.
 
-**Status, 2026-12-10:** the PI decided today to commit the corpus. `corpus_drop2.json` is on Sherlock and is added
-here by the local session (`docs/auto_open/HANDOFF_md_licence.md`, step 4); until that commit this folder holds
-only this file.
-
 `corpus_drop2.json` is the corpus every fit of the December 2026 clean refit read (`../all_studies_clean/`):
 123,153 trials in 8 blocks, in one JSON file of 44,776,722 bytes, md5 `1b8f44f9e1bc6c760a769078914c36e5`. It is
 the file in table `corpus` of the Redivis dataset `mcfrank.rsa_open_clean_refit_fits`, and the `corpus` row of
